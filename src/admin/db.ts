@@ -1,0 +1,121 @@
+// Lagringslag mot Cloudflare D1 (bindingen DB i wrangler.jsonc). I testene brukes en SQLite-variant med samme API.
+//
+// Første gang /admin brukes, kjøres migrations/0001_init.sql (alt er IF NOT EXISTS) og seed/seed.sql
+// (53 arrangører, INSERT ... WHERE NOT EXISTS). Seed kjøres bare én gang, så slettede arrangører kommer ikke tilbake.
+import MIGRATION_SQL from "../../migrations/0001_init.sql?raw";
+import SEED_SQL from "../../seed/seed.sql?raw";
+
+export type Param = string | number | null;
+
+/** Det lille utsnittet av D1-API-et vi bruker. */
+export interface D1Statement {
+  bind(...values: Param[]): D1Statement;
+  all<T = unknown>(): Promise<{ results?: T[] }>;
+  first<T = unknown>(): Promise<T | null>;
+  run(): Promise<{ meta?: { last_row_id?: number | null } }>;
+}
+export interface D1Like {
+  prepare(sql: string): D1Statement;
+  batch(statements: D1Statement[]): Promise<unknown>;
+}
+
+export const SCHEMA_VERSION = "1";
+
+export class Db {
+  constructor(readonly d1: D1Like) {}
+
+  private stmt(sql: string, params: Param[]): D1Statement {
+    const s = this.d1.prepare(sql);
+    return params.length ? s.bind(...params) : s;
+  }
+
+  async all<T>(sql: string, params: Param[] = []): Promise<T[]> {
+    const r = await this.stmt(sql, params).all<T>();
+    return r.results ?? [];
+  }
+
+  async one<T>(sql: string, params: Param[] = []): Promise<T | null> {
+    return (await this.stmt(sql, params).first<T>()) ?? null;
+  }
+
+  async run(sql: string, params: Param[] = []): Promise<number> {
+    const r = await this.stmt(sql, params).run();
+    return Number(r.meta?.last_row_id ?? 0);
+  }
+
+  async batch(list: string[]): Promise<void> {
+    if (list.length) await this.d1.batch(list.map((sql) => this.d1.prepare(sql)));
+  }
+}
+
+/** Deler et SQL-skript i enkeltsetninger. Fjerner kommentarer og respekterer '...'-strenger. */
+export function splitSql(script: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let inStr = false;
+  for (let i = 0; i < script.length; i++) {
+    const ch = script[i];
+    if (inStr) {
+      cur += ch;
+      if (ch === "'") inStr = false;
+      continue;
+    }
+    if (ch === "'") {
+      inStr = true;
+      cur += ch;
+    } else if (ch === "-" && script[i + 1] === "-") {
+      while (i < script.length && script[i] !== "\n") i++;
+      cur += "\n";
+    } else if (ch === ";") {
+      if (cur.trim()) out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+const ready = new WeakMap<object, Promise<void>>();
+
+export function ensureSchema(db: Db): Promise<void> {
+  let p = ready.get(db.d1);
+  if (!p) {
+    p = migrate(db).catch((e: unknown) => {
+      ready.delete(db.d1);
+      throw e;
+    });
+    ready.set(db.d1, p);
+  }
+  return p;
+}
+
+async function migrate(db: Db): Promise<void> {
+  let meta: { value: string } | null = null;
+  try {
+    meta = await db.one<{ value: string }>("SELECT value FROM admin_meta WHERE key = 'schema'");
+  } catch {
+    meta = null; // tabellen finnes ikke ennå
+  }
+  if (meta?.value === SCHEMA_VERSION) return;
+  const stmts = splitSql(MIGRATION_SQL);
+  const seeded = meta !== null;
+  if (!seeded) stmts.push(...splitSql(SEED_SQL));
+  stmts.push(
+    `INSERT INTO admin_meta (key, value) VALUES ('schema', '${SCHEMA_VERSION}') ` +
+      "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  );
+  await db.batch(stmts);
+}
+
+// ---- tid (alltid UTC, samme format som i databasen) ----
+
+function fmt(d: Date): string {
+  return d.toISOString().slice(0, 19).replace("T", " ");
+}
+export const now = (): string => fmt(new Date());
+export const ago = (ms: { days?: number; minutes?: number }): string =>
+  fmt(new Date(Date.now() - ((ms.days ?? 0) * 86400 + (ms.minutes ?? 0) * 60) * 1000));
+export const today = (): string => new Date().toISOString().slice(0, 10);
+export const parseTs = (ts: string): number => Date.parse(ts.replace(" ", "T") + "Z");

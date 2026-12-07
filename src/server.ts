@@ -47,8 +47,18 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
+// Skjult adminpanel på /admin (ikke lenket, noindex). Lastes bare ved behov og berører ikke resten av siden.
+function isAdminPath(request: Request): boolean {
+  const { pathname } = new URL(request.url);
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (isAdminPath(request)) {
+      const { handleAdmin } = await import("./admin/app");
+      return handleAdmin(request, (env ?? {}) as Record<string, unknown>);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -5,5 +5,16 @@
   "compatibility_flags": ["nodejs_compat"],
   // Custom server entry wrapping @tanstack/react-start/server-entry
   "main": "src/server.ts",
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Database for /admin. Uten database_id: wrangler kobler seg til D1-databasen med dette navnet,
+  // eller oppretter den automatisk ved første deploy. Tabeller og seed lages automatisk første gang /admin åpnes.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nordshuffle-db",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Secrets settes i Cloudflare-dashbordet (aldri i git): ADMIN_PASSWORD_HASH (påkrevd),
+  // senere RESEND_API_KEY eller SMTP_PASSWORD for å slå på e-postsending.
 }
