@@ -6,6 +6,7 @@ import { availableMonths } from "@/lib/band-filters";
 import { LLink } from "@/components/site/LLink";
 import { PlaceholderImage } from "@/components/site/PlaceholderImage";
 import { ShuffleBeat, ShuffleDivider } from "@/components/site/ShuffleBeat";
+import { Marquee } from "@/components/site/Marquee";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +18,13 @@ function mailto(band: Band, lang: Lang) {
   return `mailto:${band.contactEmail}?${q}`;
 }
 
-function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-6 text-5xl uppercase">{children}</h2>;
+function H2({ children, n }: { children: React.ReactNode; n: string }) {
+  return (
+    <div className="mb-8 flex items-end gap-4 border-b-2 border-foreground pb-3" data-reveal>
+      <span className="font-display text-6xl leading-none text-outline-accent md:text-8xl" aria-hidden="true">{n}</span>
+      <h2 className="pb-1 text-5xl uppercase tracking-tight md:text-7xl">{children}</h2>
+    </div>
+  );
 }
 
 export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
@@ -35,39 +41,57 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-ember">
-        <div className="halftone absolute inset-0 opacity-25" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 md:pb-20">
-          <LLink lang={lang} to="/bands" className="text-sm text-muted-foreground hover:text-accent">← {b.back}</LLink>
-          {band.placeholder && (
-            <p className="mt-6 block w-fit border border-accent px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-accent">{d.common.placeholder}</p>
-          )}
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {band.genres.map((g) => <li key={g} className="bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">{d.genres[g]}</li>)}
-          </ul>
-          <h1 className="mt-4 text-6xl uppercase sm:text-7xl md:text-9xl">{band.name}</h1>
-          <p className="mt-3 text-lg text-foreground/85">{b.from} {band.hometown}</p>
-          <ShuffleBeat className="mt-6" />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={mailto(band, lang)} className="inline-flex items-center gap-2 bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">
-              <Mail className="h-5 w-5" aria-hidden="true" /> {b.contact}
-            </a>
-            {band.website && (
-              <a href={band.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-foreground/40 px-6 py-3 font-display text-2xl tracking-wider hover:border-accent hover:text-accent">
-                <Globe className="h-5 w-5" aria-hidden="true" /> {b.website}
-              </a>
-            )}
+      <section className="relative overflow-hidden border-b-2 border-foreground">
+        <div className="absolute inset-0 opacity-60" aria-hidden="true">
+          <div className="absolute -inset-y-24 inset-x-0" data-parallax="0.12">
+            <PlaceholderImage label={`${d.common.placeholder} · live`} />
           </div>
-          <p className="mt-3 max-w-lg text-sm text-muted-foreground">{b.contactNote}</p>
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/20" />
+        </div>
+        <div className="relative px-4 pb-12 pt-8 md:px-8 md:pb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <LLink lang={lang} to="/bands" className="text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-accent">← {b.back}</LLink>
+            <div className="flex gap-3">
+              <span className="stamp text-xl text-primary">{b.liveShot}</span>
+              {band.placeholder && <span className="stamp text-xl text-accent">{d.common.placeholder}</span>}
+            </div>
+          </div>
+          <p className="mt-16 text-xs font-bold uppercase tracking-[0.35em] text-accent md:mt-28">{band.hometown}</p>
+          <h1 className="mt-3 font-display text-[clamp(3.5rem,13vw,14rem)] uppercase leading-[0.8] tracking-tight" data-reveal>{band.name}</h1>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {band.genres.map((g) => <li key={g} className="border-2 border-foreground px-2.5 py-0.5 font-display text-xl uppercase tracking-wide">{d.genres[g]}</li>)}
+          </ul>
+          <div className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <div>
+              <ShuffleBeat beats={6} />
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={mailto(band, lang)} className="inline-flex items-center gap-2 bg-primary px-7 py-4 font-display text-3xl tracking-wide text-primary-foreground hover:-rotate-2 hover:bg-accent hover:text-accent-foreground">
+                  <Mail className="h-6 w-6" aria-hidden="true" /> {b.contact}
+                </a>
+                {band.website && (
+                  <a href={band.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-2 border-foreground px-7 py-4 font-display text-3xl tracking-wide hover:bg-foreground hover:text-background">
+                    <Globe className="h-6 w-6" aria-hidden="true" /> {b.website}
+                  </a>
+                )}
+              </div>
+              <p className="mt-3 max-w-lg text-sm text-muted-foreground">{b.contactNote}</p>
+            </div>
+            <dl className="grid grid-cols-3 border-2 border-foreground bg-background/70 text-center">
+              <div className="border-r-2 border-foreground px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{b.members}</dt><dd className="font-display text-5xl">{band.members.count}</dd></div>
+              <div className="border-r-2 border-foreground px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{b.setLength}</dt><dd className="whitespace-nowrap pt-2 font-display text-3xl">{loc(band.setLength, lang).split(" (")[0]}</dd></div>
+              <div className="px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">2027</dt><dd className="font-display text-5xl text-accent">{months.size}<span className="text-xl">/12</span></dd></div>
+            </dl>
+          </div>
         </div>
       </section>
+      <Marquee />
 
-      <div className="mx-auto max-w-6xl space-y-20 px-4 py-16">
+      <div className="mx-auto max-w-7xl space-y-28 px-4 py-20 md:px-8">
         {showNote && <p className="border-l-4 border-accent bg-card px-4 py-2 text-sm text-muted-foreground">{b.placeholderNote}</p>}
 
         <section className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
-            <H2>{b.bio}</H2>
+            <H2 n="01">{b.bio}</H2>
             <p className="text-lg text-foreground/90">{loc(band.shortBio, lang)}</p>
             <div id="long-bio" hidden={!bioOpen} className="mt-4 space-y-4 text-foreground/80">
               {loc(band.longBio, lang).split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
@@ -76,7 +100,8 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
               {bioOpen ? b.readLess : b.readMore} {bioOpen ? "↑" : "↓"}
             </button>
           </div>
-          <aside className="h-fit border border-border bg-card p-6">
+          <aside className="relative h-fit border-2 border-foreground bg-card p-6" data-reveal>
+            <span className="tape -top-3 right-8 rotate-2" aria-hidden="true" />
             <h2 className="mb-4 text-3xl uppercase text-accent">{b.facts}</h2>
             <dl className="space-y-4 text-sm">
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.members}</dt><dd className="mt-1"><span className="font-display text-2xl">{band.members.count}</span> — {loc(band.members.roles, lang)}</dd></div>
@@ -91,7 +116,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <section>
-          <H2>{b.videos}</H2>
+          <H2 n="02">{b.videos}</H2>
           <p className="-mt-4 mb-6 text-xs text-muted-foreground">{b.privacyNote}</p>
           <h3 className="mb-4 text-3xl text-accent">{b.liveVideos}</h3>
           <div className="grid gap-6 md:grid-cols-2">{live.map((v) => <YouTube key={v.youtubeId} video={v} lang={lang} />)}</div>
@@ -104,7 +129,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <section>
-          <H2>{b.gallery}</H2>
+          <H2 n="03">{b.gallery}</H2>
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {band.photos.map((p, i) => (
               <li key={p.id} className={cn(p.orientation === "landscape" && "col-span-2")}>
@@ -138,7 +163,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <section>
-          <H2>{b.availability}</H2>
+          <H2 n="04">{b.availability}</H2>
           <p className="-mt-3 mb-6 text-muted-foreground">{b.availabilityIntro}</p>
           <ol className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 md:grid-cols-12">
             {d.months.map((name, i) => {
@@ -157,13 +182,13 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <section>
-          <H2>{b.press}</H2>
+          <H2 n="05">{b.press}</H2>
           {band.placeholder && <p className="-mt-3 mb-6 font-mono text-[11px] uppercase tracking-widest text-accent">{d.common.placeholder}</p>}
           <div className="grid gap-6 md:grid-cols-2">
             {band.quotes.map((q) => (
-              <blockquote key={q.source} className="border-l-4 border-primary bg-card p-6">
-                <p className="font-display text-3xl leading-tight">{loc(q.text, lang)}</p>
-                <footer className="mt-3 text-sm text-muted-foreground">— {q.source}</footer>
+              <blockquote key={q.source} className="torn bg-foreground p-8 text-ink" data-reveal>
+                <p className="font-display text-4xl leading-[0.95] md:text-5xl">{loc(q.text, lang)}</p>
+                <footer className="mt-4 text-sm font-bold uppercase tracking-widest text-primary">— {q.source}</footer>
               </blockquote>
             ))}
           </div>
@@ -174,7 +199,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <section>
-          <H2>{b.epk}</H2>
+          <H2 n="06">{b.epk}</H2>
           <p className="-mt-3 mb-6 text-muted-foreground">{b.epkIntro}</p>
           <ul className="flex flex-wrap gap-2">
             {LANGS.map((l) => {
@@ -192,10 +217,11 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
         </section>
 
         <ShuffleDivider />
-        <section className="bg-primary p-8 text-primary-foreground md:p-12">
-          <h2 className="text-5xl uppercase md:text-6xl">{b.contact}</h2>
-          <p className="mt-3 max-w-xl">{b.contactNote}</p>
-          <a href={mailto(band, lang)} className="mt-6 inline-flex items-center gap-2 bg-ink px-6 py-3 font-display text-2xl tracking-wider text-foreground hover:bg-card">
+        <section className="relative overflow-hidden bg-primary p-8 text-primary-foreground md:p-14" data-reveal>
+          <div className="halftone absolute inset-0 opacity-30" aria-hidden="true" />
+          <h2 className="relative text-7xl uppercase leading-[0.85] md:text-9xl">{b.contact}</h2>
+          <p className="relative mt-3 max-w-xl">{b.contactNote}</p>
+          <a href={mailto(band, lang)} className="relative mt-6 inline-flex items-center gap-2 bg-ink px-6 py-3 font-display text-2xl tracking-wider text-foreground hover:bg-card">
             <Mail className="h-5 w-5" aria-hidden="true" /> {band.contactEmail}
           </a>
         </section>

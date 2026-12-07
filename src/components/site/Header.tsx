@@ -17,12 +17,13 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+    <>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-foreground">
         {d.nav.skip}
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <LLink lang={lang} to="/" className="font-display text-3xl tracking-wide text-foreground" onClick={() => setOpen(false)}>
+        <LLink lang={lang} to="/" className="font-display text-3xl tracking-tight text-foreground" onClick={() => setOpen(false)}>
           NORD<span className="text-primary">SHUFFLE</span>
         </LLink>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
@@ -43,19 +44,23 @@ export function Header() {
           {open ? <X /> : <Menu />}
         </button>
       </div>
+    </header>
       {open && (
-        <nav className="border-t border-border px-4 pb-6 pt-2 md:hidden" aria-label="Main">
-          {nav.map((n) => (
-            <LLink key={n.to} lang={lang} to={n.to} onClick={() => setOpen(false)} className="block py-3 font-display text-3xl tracking-wider">
-              {n.label}
+        <nav className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col justify-between overflow-y-auto bg-ink px-4 pb-10 pt-6 md:hidden" aria-label="Main">
+          <div className="halftone pointer-events-none absolute inset-0 opacity-15" aria-hidden="true" />
+          <div className="relative">
+          {[{ to: "/", label: d.nav.home }, ...nav].map((n, i) => (
+            <LLink key={n.to} lang={lang} to={n.to} onClick={() => setOpen(false)} className="flex items-baseline gap-3 border-b border-border py-2 font-display text-7xl uppercase leading-none tracking-tight hover:text-primary">
+              <span className="text-base text-accent">0{i + 1}</span>{n.label}
             </LLink>
           ))}
-          <div className="mt-4">
+          </div>
+          <div className="relative mt-8">
             <LangSwitcher current={lang} rest={rest} label={d.nav.language} onPick={() => setOpen(false)} />
           </div>
         </nav>
       )}
-    </header>
+    </>
   );
 }
 

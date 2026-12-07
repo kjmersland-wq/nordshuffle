@@ -77,7 +77,7 @@ export function JoinPage({ lang }: { lang: Lang }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{j.kicker}</p>
-      <h1 className="mt-2 text-6xl uppercase md:text-8xl">{j.title}</h1>
+      <h1 className="mt-2 max-w-5xl text-7xl uppercase leading-[0.82] tracking-tight md:text-[10rem]">{j.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-foreground/85">{j.intro}</p>
 
       <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

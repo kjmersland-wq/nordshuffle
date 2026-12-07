@@ -33,10 +33,10 @@ export function BandsPage({ lang }: { lang: Lang }) {
     <div className="mx-auto max-w-6xl px-4 py-14">
       <ShuffleBeat className="mb-4" animated={false} />
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{d.bands.kicker}</p>
-      <h1 className="mt-2 text-7xl uppercase md:text-8xl">{d.bands.title}</h1>
+      <h1 className="mega mt-2 -ml-[0.04em] uppercase">{d.bands.title}</h1>
       <p className="mt-4 max-w-2xl text-foreground/85">{d.bands.intro}</p>
 
-      <section aria-label={d.bands.filters} className="mt-10 space-y-6 border border-border bg-card p-5">
+      <section aria-label={d.bands.filters} className="mt-10 space-y-6 border-2 border-foreground bg-card p-5 md:p-7">
         <fieldset>
           <legend className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">{d.bands.genre}</legend>
           <div className="flex flex-wrap gap-2">
@@ -78,8 +78,8 @@ export function BandsPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {results.map((b) => <BandCard key={b.slug} band={b} lang={lang} />)}
+      <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {results.map((b, i) => <BandCard key={b.slug} band={b} lang={lang} index={i} />)}
         {results.length === 0 && (
           <div className="border border-dashed border-primary p-8 sm:col-span-2 lg:col-span-2">
             <h2 className="text-4xl uppercase">{d.bands.emptyTitle}</h2>

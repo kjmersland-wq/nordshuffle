@@ -176,3 +176,110 @@
 @media (prefers-reduced-motion: reduce) {
   .shuffle-bar { animation: none; transform: none; opacity: 0.85; }
 }
+
+/* ===== Gig-poster / Nordic brutalism layer ===== */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--foreground);
+}
+@utility text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--primary);
+}
+@utility mega {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 19vw, 22rem);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+@utility mega-xl {
+  font-family: var(--font-display);
+  font-size: 37vw;
+  line-height: 0.76;
+  letter-spacing: -0.03em;
+}
+@utility torn {
+  clip-path: polygon(0 2%, 6% 0, 14% 1.5%, 22% 0.2%, 31% 1.8%, 40% 0, 52% 1.2%, 63% 0.1%, 71% 1.7%, 80% 0.3%, 90% 1.6%, 100% 0, 100% 98%, 93% 100%, 84% 98.4%, 75% 99.8%, 66% 98.2%, 55% 100%, 44% 98.6%, 33% 99.9%, 24% 98.3%, 13% 99.7%, 5% 98.5%, 0 100%);
+}
+@utility stamp {
+  display: inline-block;
+  border: 3px double currentColor;
+  padding: 0.15em 0.55em;
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  mix-blend-mode: screen;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@utility tape {
+  position: absolute;
+  width: 7rem;
+  height: 1.6rem;
+  background: color-mix(in oklab, var(--accent) 55%, transparent);
+  opacity: 0.75;
+  clip-path: polygon(3% 0, 97% 4%, 100% 100%, 0 92%);
+}
+
+/* dust flicker on the grain */
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 0.12; }
+  93% { opacity: 0.2; }
+  95% { opacity: 0.08; }
+}
+body::after {
+  inset: -10% !important;
+  opacity: 0.12 !important;
+  animation: grain-shift 0.9s steps(4) infinite, flicker 6s infinite;
+}
+
+/* marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* kinetic hero letters */
+@keyframes letter-in {
+  from { transform: translateY(105%) skewY(8deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.kinetic > span { display: inline-block; overflow: hidden; vertical-align: top; }
+.kinetic > span > span { display: inline-block; animation: letter-in 0.9s cubic-bezier(.2,.8,.2,1) both; }
+
+/* scroll reveal (class toggled by useReveal) */
+.js [data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* page transition */
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.5s ease both; }
+
+/* band card ink-bleed + glitch */
+.card-poster { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+.card-poster:hover, .card-poster:focus-visible { transform: rotate(-1.2deg) translateY(-6px); }
+.card-poster .ink { filter: grayscale(1) contrast(1.4); transition: filter 0.5s ease, transform 0.6s ease; }
+.card-poster:hover .ink { filter: grayscale(0) contrast(1.1) saturate(1.3); transform: scale(1.06); }
+@keyframes glitch {
+  0%, 100% { text-shadow: none; transform: none; }
+  20% { text-shadow: -3px 0 var(--primary), 3px 0 var(--accent); transform: translateX(2px); }
+  40% { text-shadow: 3px 0 var(--primary), -3px 0 var(--accent); transform: translateX(-2px); }
+  60% { text-shadow: none; transform: none; }
+}
+.card-poster:hover .glitch { animation: glitch 0.45s steps(2) 1; }
+
+*:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .marquee-track, .kinetic > span > span, .page-in { animation: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .card-poster, .card-poster .ink { transition: none; }
+  .card-poster:hover .glitch { animation: none; }
+}

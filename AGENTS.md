@@ -35,3 +35,4 @@ use the editor.
 - Bands come only from `src/data/bands.ts`; text fields are `Localized` (en required, others fall back). Why: adding a band is one data edit.
 - Internal links use `LLink` (lang + lang-neutral path); page heads use `pageHead()` in `src/lib/seo.ts` for canonical + hreflang. Why: keeps every language consistent.
 - Forms are front-end only (TODO in JoinPage) until a backend is approved. YouTube embeds are click-to-load youtube-nocookie. Why: owner's draft rules — no backend, no tracking.
+- Motion: CSS keyframes plus one IntersectionObserver/rAF hook (`src/hooks/use-motion.ts`, `data-reveal`, `data-parallax`); no animation libraries, and every effect is switched off under prefers-reduced-motion. Why: owner wants bold motion but a fast, accessible site.
