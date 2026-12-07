@@ -1,4 +1,4 @@
-import { LANGS, OG_LOCALE, SITE_URL, localePath, type Lang } from "@/i18n/config";
+import { HTML_LANG, LANGS, OG_LOCALE, SITE_URL, localePath, type Lang } from "@/i18n/config";
 
 /** Per-page head: title, description, og tags, canonical and hreflang alternates. */
 export function pageHead(lang: Lang, path: string, title: string, desc: string, type = "website") {
@@ -18,7 +18,8 @@ export function pageHead(lang: Lang, path: string, title: string, desc: string, 
     ],
     links: [
       { rel: "canonical", href: url },
-      ...LANGS.map((l) => ({ rel: "alternate", hrefLang: l, href: SITE_URL + localePath(l, path) })),
+      ...LANGS.map((l) => ({ rel: "alternate", hrefLang: HTML_LANG[l], href: SITE_URL + localePath(l, path) })),
+      { rel: "alternate", hrefLang: "no", href: SITE_URL + localePath("no", path) },
       { rel: "alternate", hrefLang: "x-default", href: SITE_URL + localePath("en", path) },
     ],
   };

@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
-import { splitPath } from "../i18n/config";
+import { HTML_LANG, splitPath } from "../i18n/config";
 import { useMotion } from "../hooks/use-motion";
 
 import appCss from "../styles.css?url";
@@ -114,7 +114,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { lang } = splitPath(pathname);
   return (
-    <html lang={lang}>
+    <html lang={HTML_LANG[lang]}>
       <head>
         <HeadContent />
       </head>

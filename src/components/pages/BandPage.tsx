@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Mail, Globe, Play } from "lucide-react";
 import { type Band, type Video, isFallback, loc } from "@/data/bands";
-import { LANGS, fill, t, type Lang } from "@/i18n";
+import { HTML_LANG, LANGS, fill, t, type Lang } from "@/i18n";
 import { availableMonths } from "@/lib/band-filters";
 import { LLink } from "@/components/site/LLink";
 import { PlaceholderImage } from "@/components/site/PlaceholderImage";
@@ -210,7 +210,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
               if (!href) return null;
               return (
                 <li key={l}>
-                  <a href={href} download hrefLang={l} className={cn("inline-flex items-center gap-2 border px-4 py-2 text-sm font-bold uppercase", l === lang ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent hover:text-accent")}>
+                  <a href={href} download hrefLang={HTML_LANG[l]} className={cn("inline-flex items-center gap-2 border px-4 py-2 text-sm font-bold uppercase", l === lang ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent hover:text-accent")}>
                     <Download className="h-4 w-4" aria-hidden="true" /> EPK {l.toUpperCase()}
                   </a>
                 </li>

@@ -1,4 +1,4 @@
-export const LANGS = ["en", "pl", "et", "lv", "lt", "de"] as const;
+export const LANGS = ["en", "pl", "et", "lv", "lt", "de", "no"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "en";
 // Absolute site origin used for canonical/hreflang URLs.
@@ -11,7 +11,11 @@ export const OG_LOCALE: Record<Lang, string> = {
   lv: "lv_LV",
   lt: "lt_LT",
   de: "de_DE",
+  no: "nb_NO",
 };
+
+/** BCP 47 tag for <html lang> and hreflang (URL code "no" = Norwegian Bokmål "nb"). */
+export const HTML_LANG: Record<Lang, string> = { en: "en", pl: "pl", et: "et", lv: "lv", lt: "lt", de: "de", no: "nb" };
 
 export function isLang(v: string | undefined): v is Lang {
   return !!v && (LANGS as readonly string[]).includes(v);

@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Nordshuffle architecture
-- i18n: English at `/`, other languages under `/$lang` (pl, et, lv, lt, de). Each page exists as a static English route file plus a `$lang.*` twin rendering the same page component from `src/components/pages/`. Why: static English URLs without an optional prefix clashing with `/`.
+- i18n: English at `/`, other languages under `/$lang` (pl, et, lv, lt, de, no); URL code `no` maps to `nb` for html lang/hreflang via `HTML_LANG` (plus an extra `no` alternate). Each page exists as a static English route file plus a `$lang.*` twin rendering the same page component from `src/components/pages/`. Why: static English URLs without an optional prefix clashing with `/`.
 - All UI strings live in `src/i18n/<lang>.ts` typed by `Dict` in `src/i18n/types.ts`; add a key to every language. Why: TypeScript catches a missing translation.
 - Bands come only from `src/data/bands.ts`; text fields are `Localized` (en required, others fall back). Why: adding a band is one data edit.
 - Internal links use `LLink` (lang + lang-neutral path); page heads use `pageHead()` in `src/lib/seo.ts` for canonical + hreflang. Why: keeps every language consistent.

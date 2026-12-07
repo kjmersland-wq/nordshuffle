@@ -1,7 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { LANGS, localePath, splitPath, t } from "@/i18n";
+import { HTML_LANG, LANGS, localePath, splitPath, t } from "@/i18n";
 import { LLink } from "./LLink";
 import { Link } from "@tanstack/react-router";
 
@@ -71,8 +71,8 @@ function LangSwitcher({ current, rest, label, onPick }: { current: (typeof LANGS
         <li key={l}>
           <Link
             to={localePath(l, rest) as "/"}
-            hrefLang={l}
-            lang={l}
+            hrefLang={HTML_LANG[l]}
+            lang={HTML_LANG[l]}
             onClick={onPick}
             aria-current={l === current ? "true" : undefined}
             title={t(l).langName}

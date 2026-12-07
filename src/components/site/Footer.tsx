@@ -1,5 +1,5 @@
 import { useLocation, Link } from "@tanstack/react-router";
-import { LANGS, localePath, splitPath, t } from "@/i18n";
+import { HTML_LANG, LANGS, localePath, splitPath, t } from "@/i18n";
 import { LLink } from "./LLink";
 import { ShuffleDivider } from "./ShuffleBeat";
 
@@ -29,7 +29,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-1 text-sm">
               {LANGS.map((l) => (
                 <li key={l}>
-                  <Link to={localePath(l, rest) as "/"} hrefLang={l} lang={l} className="hover:text-accent">{t(l).langName}</Link>
+                  <Link to={localePath(l, rest) as "/"} hrefLang={HTML_LANG[l]} lang={HTML_LANG[l]} className="hover:text-accent">{t(l).langName}</Link>
                 </li>
               ))}
             </ul>

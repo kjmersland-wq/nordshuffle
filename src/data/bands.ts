@@ -88,6 +88,7 @@ export const bands: Band[] = [
       lv: "/files/placeholder-epk-lv.pdf",
       lt: "/files/placeholder-epk-lt.pdf",
       de: "/files/placeholder-epk-de.pdf",
+      no: "/files/placeholder-epk-no.pdf",
     },
     quotes: [
       { text: { en: "“A shuffle that could wake the fjords.” (placeholder quote)" }, source: "Newspaper Name (placeholder)" },
