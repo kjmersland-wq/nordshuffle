@@ -14,7 +14,7 @@ export type Dict = {
     whatKicker: string; whatTitle: string; whatBody1: string; whatBody2: string; whatPoints: string[];
     featuredTitle: string; featuredAll: string;
     orgKicker: string; orgTitle: string; steps: Step[];
-    festivalLine: string;
+    venueCols: { kicker: string; title: string; d: string; points: string[] }[];
     finalOrgTitle: string; finalOrgBody: string; finalOrgCta: string;
     finalBandTitle: string; finalBandBody: string; finalBandCta: string;
   };

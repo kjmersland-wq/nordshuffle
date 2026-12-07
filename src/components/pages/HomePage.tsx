@@ -87,7 +87,19 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-24 md:px-8 md:py-36">
         <SectionNum n="03" label={h.orgKicker} />
         <h2 className="max-w-4xl text-6xl uppercase leading-[0.85] tracking-tight md:text-8xl" data-reveal>{h.orgTitle}</h2>
-        <ol className="mt-14 grid border-2 border-foreground md:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {h.venueCols.map((c, i) => (
+            <article key={c.kicker} className={`torn p-8 md:p-10 ${i === 0 ? "bg-foreground text-ink" : "bg-primary text-primary-foreground"}`} data-reveal>
+              <p className="text-xs font-bold uppercase tracking-[0.3em]">{c.kicker}</p>
+              <h3 className="mt-3 text-5xl uppercase leading-[0.9] md:text-6xl">{c.title}</h3>
+              <p className="mt-4 max-w-md opacity-90">{c.d}</p>
+              <ul className="mt-6 space-y-2 border-t-2 border-current pt-4 text-sm font-bold uppercase tracking-wide">
+                {c.points.map((pt) => <li key={pt}>→ {pt}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <ol className="mt-10 grid border-2 border-foreground md:grid-cols-3">
           {h.steps.map((s, i) => (
             <li key={s.t} className="group relative border-foreground p-8 transition-colors hover:bg-foreground hover:text-background max-md:border-b-2 max-md:last:border-b-0 md:border-r-2 md:last:border-r-0" data-reveal>
               <span className="font-display text-[8rem] leading-none text-outline-accent group-hover:text-primary">{i + 1}</span>
@@ -96,7 +108,6 @@ export function HomePage({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
-        <p className="mt-8 flex items-center gap-3 text-sm uppercase tracking-widest text-muted-foreground" data-reveal><span className="h-px w-10 bg-accent" aria-hidden="true" />{h.festivalLine}</p>
       </section>
 
       <Marquee reverse outline />
