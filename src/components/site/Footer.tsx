@@ -1,0 +1,42 @@
+import { useLocation, Link } from "@tanstack/react-router";
+import { LANGS, localePath, splitPath, t } from "@/i18n";
+import { LLink } from "./LLink";
+import { ShuffleDivider } from "./ShuffleBeat";
+
+export function Footer() {
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const { lang, rest } = splitPath(pathname);
+  const d = t(lang);
+  return (
+    <footer className="mt-24 border-t border-border bg-ink pb-24 pt-10 md:pb-10">
+      <div className="mx-auto max-w-6xl px-4">
+        <ShuffleDivider className="mb-10" />
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <p className="font-display text-4xl">NORD<span className="text-primary">SHUFFLE</span></p>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{d.footer.line}</p>
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">{d.footer.contact}</p>
+            <ul className="space-y-1 text-sm">
+              <li><LLink lang={lang} to="/join" className="hover:text-accent">{d.nav.join}</LLink></li>
+              <li><LLink lang={lang} to="/about" className="hover:text-accent">{d.nav.about}</LLink></li>
+              <li><LLink lang={lang} to="/bands" className="hover:text-accent">{d.nav.bands}</LLink></li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">{d.footer.languages}</p>
+            <ul className="grid grid-cols-2 gap-1 text-sm">
+              {LANGS.map((l) => (
+                <li key={l}>
+                  <Link to={localePath(l, rest) as "/"} hrefLang={l} lang={l} className="hover:text-accent">{t(l).langName}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-10 text-xs text-muted-foreground">© 2026 Nordshuffle · Gąbin, Poland · {d.footer.draft}</p>
+      </div>
+    </footer>
+  );
+}

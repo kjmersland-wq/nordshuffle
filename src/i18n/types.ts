@@ -1,0 +1,51 @@
+export type Step = { t: string; d: string };
+export type Dict = {
+  langName: string;
+  nav: { home: string; bands: string; about: string; join: string; menu: string; close: string; language: string; skip: string };
+  meta: {
+    home: { title: string; desc: string };
+    bands: { title: string; desc: string };
+    about: { title: string; desc: string };
+    join: { title: string; desc: string };
+    band: { title: string; desc: string };
+  };
+  home: {
+    kicker: string; heroTitle: string; heroSub: string; heroCta: string; heroCta2: string;
+    whatKicker: string; whatTitle: string; whatBody1: string; whatBody2: string; whatPoints: string[];
+    featuredTitle: string; featuredAll: string;
+    orgKicker: string; orgTitle: string; steps: Step[];
+    finalOrgTitle: string; finalOrgBody: string; finalOrgCta: string;
+    finalBandTitle: string; finalBandBody: string; finalBandCta: string;
+  };
+  bands: {
+    kicker: string; title: string; intro: string; filters: string;
+    genre: string; lineup: string; availability: string; any: string; reset: string;
+    results: string; emptyTitle: string; emptyBody: string;
+    lineupOpts: { solo: string; trio: string; small: string; large: string };
+    seasonsLabel: string; monthsLabel: string;
+    seasons: { winter: string; spring: string; summer: string; autumn: string };
+    moreTitle: string; moreBody: string; moreCta: string; viewProfile: string; members: string;
+  };
+  genres: { blues: string; delta: string; bluesrock: string; roots: string; soul: string; americana: string };
+  months: string[];
+  band: {
+    placeholderNote: string; from: string; contact: string; contactNote: string; website: string;
+    bio: string; readMore: string; readLess: string;
+    gallery: string; liveShot: string; photo: string; openPhoto: string;
+    videos: string; liveVideos: string; studio: string; videoPlaceholder: string; playVideo: string; privacyNote: string;
+    facts: string; members: string; genre: string; setLength: string; stage: string;
+    techRider: string; downloadRider: string; epk: string; epkIntro: string;
+    press: string; quotes: string; festivals: string; awards: string;
+    availability: string; availabilityIntro: string; available: string; regions: string;
+    mailSubject: string; mailBody: string; back: string; close: string; prev: string; next: string; notFound: string;
+  };
+  about: { kicker: string; title: string; p1: string; p2: string; p3: string; whyTitle: string; whyP: string; notAgency: string; initialsNote: string };
+  join: {
+    kicker: string; title: string; intro: string; formTitle: string;
+    bandName: string; contactPerson: string; email: string; link: string; message: string; submit: string;
+    success: string; newsletterTitle: string; newsletterIntro: string; name: string; subscribe: string; newsletterSuccess: string;
+    errors: { required: string; email: string; url: string };
+  };
+  footer: { line: string; contact: string; languages: string; draft: string };
+  common: { placeholder: string; notFoundTitle: string; notFoundBody: string; goHome: string };
+};

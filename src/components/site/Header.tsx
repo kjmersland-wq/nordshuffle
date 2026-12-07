@@ -1,0 +1,85 @@
+import { useLocation } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { LANGS, localePath, splitPath, t } from "@/i18n";
+import { LLink } from "./LLink";
+import { Link } from "@tanstack/react-router";
+
+export function Header() {
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const { lang, rest } = splitPath(pathname);
+  const d = t(lang);
+  const [open, setOpen] = useState(false);
+  const nav = [
+    { to: "/bands", label: d.nav.bands },
+    { to: "/about", label: d.nav.about },
+    { to: "/join", label: d.nav.join },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-foreground">
+        {d.nav.skip}
+      </a>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <LLink lang={lang} to="/" className="font-display text-3xl tracking-wide text-foreground" onClick={() => setOpen(false)}>
+          NORD<span className="text-primary">SHUFFLE</span>
+        </LLink>
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+          {nav.map((n) => (
+            <LLink key={n.to} lang={lang} to={n.to} className="font-display text-xl tracking-wider text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "text-accent" }}>
+              {n.label}
+            </LLink>
+          ))}
+          <LangSwitcher current={lang} rest={rest} label={d.nav.language} />
+        </nav>
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center md:hidden"
+          aria-expanded={open}
+          aria-label={open ? d.nav.close : d.nav.menu}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+      {open && (
+        <nav className="border-t border-border px-4 pb-6 pt-2 md:hidden" aria-label="Main">
+          {nav.map((n) => (
+            <LLink key={n.to} lang={lang} to={n.to} onClick={() => setOpen(false)} className="block py-3 font-display text-3xl tracking-wider">
+              {n.label}
+            </LLink>
+          ))}
+          <div className="mt-4">
+            <LangSwitcher current={lang} rest={rest} label={d.nav.language} onPick={() => setOpen(false)} />
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function LangSwitcher({ current, rest, label, onPick }: { current: (typeof LANGS)[number]; rest: string; label: string; onPick?: () => void }) {
+  return (
+    <ul className="flex flex-wrap items-center gap-1" aria-label={label}>
+      {LANGS.map((l) => (
+        <li key={l}>
+          <Link
+            to={localePath(l, rest) as "/"}
+            hrefLang={l}
+            lang={l}
+            onClick={onPick}
+            aria-current={l === current ? "true" : undefined}
+            title={t(l).langName}
+            className={
+              "inline-block min-w-8 px-1.5 py-1 text-center text-xs font-bold uppercase tracking-wider transition-colors " +
+              (l === current ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")
+            }
+          >
+            {l}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -10,33 +10,160 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangAboutRouteImport } from './routes/$lang.about'
+import { Route as LangJoinRouteImport } from './routes/$lang.join'
+import { Route as BandsIndexRouteImport } from './routes/bands.index'
+import { Route as BandsSlugRouteImport } from './routes/bands.$slug'
+import { Route as LangBandsIndexRouteImport } from './routes/$lang.bands.index'
+import { Route as LangBandsSlugRouteImport } from './routes/$lang.bands.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangAboutRoute = LangAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangJoinRoute = LangJoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => LangRoute,
+} as any)
+const BandsIndexRoute = BandsIndexRouteImport.update({
+  id: '/bands/',
+  path: '/bands/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BandsSlugRoute = BandsSlugRouteImport.update({
+  id: '/bands/$slug',
+  path: '/bands/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangBandsIndexRoute = LangBandsIndexRouteImport.update({
+  id: '/bands/',
+  path: '/bands/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangBandsSlugRoute = LangBandsSlugRouteImport.update({
+  id: '/bands/$slug',
+  path: '/bands/$slug',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/about': typeof AboutRoute
+  '/join': typeof JoinRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/join': typeof LangJoinRoute
+  '/bands/$slug': typeof BandsSlugRoute
+  '/$lang/': typeof LangIndexRoute
+  '/bands/': typeof BandsIndexRoute
+  '/$lang/bands/$slug': typeof LangBandsSlugRoute
+  '/$lang/bands/': typeof LangBandsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/join': typeof JoinRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/join': typeof LangJoinRoute
+  '/bands/$slug': typeof BandsSlugRoute
+  '/$lang': typeof LangIndexRoute
+  '/bands': typeof BandsIndexRoute
+  '/$lang/bands/$slug': typeof LangBandsSlugRoute
+  '/$lang/bands': typeof LangBandsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/about': typeof AboutRoute
+  '/join': typeof JoinRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/join': typeof LangJoinRoute
+  '/bands/$slug': typeof BandsSlugRoute
+  '/$lang/': typeof LangIndexRoute
+  '/bands/': typeof BandsIndexRoute
+  '/$lang/bands/$slug': typeof LangBandsSlugRoute
+  '/$lang/bands/': typeof LangBandsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/about'
+    | '/join'
+    | '/$lang/about'
+    | '/$lang/join'
+    | '/bands/$slug'
+    | '/$lang/'
+    | '/bands/'
+    | '/$lang/bands/$slug'
+    | '/$lang/bands/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/join'
+    | '/$lang/about'
+    | '/$lang/join'
+    | '/bands/$slug'
+    | '/$lang'
+    | '/bands'
+    | '/$lang/bands/$slug'
+    | '/$lang/bands'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/about'
+    | '/join'
+    | '/$lang/about'
+    | '/$lang/join'
+    | '/bands/$slug'
+    | '/$lang/'
+    | '/bands/'
+    | '/$lang/bands/$slug'
+    | '/$lang/bands/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRoute: typeof LangRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  JoinRoute: typeof JoinRoute
+  BandsSlugRoute: typeof BandsSlugRoute
+  BandsIndexRoute: typeof BandsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +175,104 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/about': {
+      id: '/$lang/about'
+      path: '/about'
+      fullPath: '/$lang/about'
+      preLoaderRoute: typeof LangAboutRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/join': {
+      id: '/$lang/join'
+      path: '/join'
+      fullPath: '/$lang/join'
+      preLoaderRoute: typeof LangJoinRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/bands/': {
+      id: '/bands/'
+      path: '/bands'
+      fullPath: '/bands/'
+      preLoaderRoute: typeof BandsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bands/$slug': {
+      id: '/bands/$slug'
+      path: '/bands/$slug'
+      fullPath: '/bands/$slug'
+      preLoaderRoute: typeof BandsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/bands/': {
+      id: '/$lang/bands/'
+      path: '/bands'
+      fullPath: '/$lang/bands/'
+      preLoaderRoute: typeof LangBandsIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/bands/$slug': {
+      id: '/$lang/bands/$slug'
+      path: '/bands/$slug'
+      fullPath: '/$lang/bands/$slug'
+      preLoaderRoute: typeof LangBandsSlugRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface LangRouteChildren {
+  LangAboutRoute: typeof LangAboutRoute
+  LangJoinRoute: typeof LangJoinRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangBandsSlugRoute: typeof LangBandsSlugRoute
+  LangBandsIndexRoute: typeof LangBandsIndexRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangAboutRoute: LangAboutRoute,
+  LangJoinRoute: LangJoinRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangBandsSlugRoute: LangBandsSlugRoute,
+  LangBandsIndexRoute: LangBandsIndexRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRoute: LangRouteWithChildren,
+  AboutRoute: AboutRoute,
+  JoinRoute: JoinRoute,
+  BandsSlugRoute: BandsSlugRoute,
+  BandsIndexRoute: BandsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
