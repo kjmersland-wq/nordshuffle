@@ -37,7 +37,32 @@ export function Footer() {
         </div>
         <div className="mt-6 md:mt-10 flex flex-col gap-1 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>{d.footer.copyright}</p>
-          <p>{d.footer.draft}</p>
+          <p className="flex items-center gap-3">
+            <span>{d.footer.draft}</span>
+            {/* Plain <a>: /admin is served by the Worker, not the router, so it needs a full page load. */}
+            <a
+              href="/admin"
+              rel="nofollow"
+              aria-label="Admin"
+              className="inline-flex items-center gap-1 text-muted-foreground/60 transition-colors hover:text-muted-foreground"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="12"
+                height="12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span>Admin</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>
