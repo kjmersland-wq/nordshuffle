@@ -14,6 +14,7 @@ export type Dict = {
     whatKicker: string; whatTitle: string; whatBody1: string; whatBody2: string; whatPoints: string[];
     featuredTitle: string; featuredAll: string;
     orgKicker: string; orgTitle: string; steps: Step[];
+    festivalLine: string;
     finalOrgTitle: string; finalOrgBody: string; finalOrgCta: string;
     finalBandTitle: string; finalBandBody: string; finalBandCta: string;
   };
@@ -21,19 +22,20 @@ export type Dict = {
     kicker: string; title: string; intro: string; filters: string;
     genre: string; lineup: string; availability: string; any: string; reset: string;
     results: string; emptyTitle: string; emptyBody: string;
+    venue: string; venueOpts: { club: string; festival: string; both: string };
     lineupOpts: { solo: string; trio: string; small: string; large: string };
     seasonsLabel: string; monthsLabel: string;
     seasons: { winter: string; spring: string; summer: string; autumn: string };
     moreTitle: string; moreBody: string; moreCta: string; viewProfile: string; members: string;
   };
-  genres: { blues: string; delta: string; bluesrock: string; roots: string; soul: string; americana: string };
+  genres: { blues: string; jazz: string; bluesjazz: string; bluesrock: string; roots: string; soul: string; delta: string; americana: string };
   months: string[];
   band: {
     placeholderNote: string; from: string; contact: string; contactNote: string; website: string;
     bio: string; readMore: string; readLess: string;
     gallery: string; liveShot: string; photo: string; openPhoto: string;
     videos: string; liveVideos: string; studio: string; videoPlaceholder: string; playVideo: string; privacyNote: string;
-    facts: string; members: string; genre: string; setLength: string; stage: string;
+    facts: string; members: string; genre: string; setLength: string; stage: string; bestFor: string; compact: string; clubReady: string; festivalReady: string; no: string;
     techRider: string; downloadRider: string; epk: string; epkIntro: string;
     press: string; quotes: string; festivals: string; awards: string;
     availability: string; availabilityIntro: string; available: string; regions: string;

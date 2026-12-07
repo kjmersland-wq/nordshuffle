@@ -7,7 +7,8 @@
 import type { Lang } from "@/i18n/config";
 
 export type Localized = { en: string } & Partial<Record<Exclude<Lang, "en">, string>>;
-export type GenreKey = "blues" | "delta" | "bluesrock" | "roots" | "soul" | "americana";
+export type GenreKey = "blues" | "jazz" | "bluesjazz" | "bluesrock" | "roots" | "soul" | "delta" | "americana";
+export type Venue = "club" | "festival";
 export type Region = "PL" | "BALTICS" | "DACH";
 
 export type Photo = {
@@ -30,6 +31,8 @@ export type Band = {
   featured?: boolean;
   hometown: string;
   genres: GenreKey[];
+  venues: Venue[]; // "club" = club-ready, "festival" = festival-ready
+  compactSetup?: Localized; // compact club set-up, leave out if none
   members: { count: number; roles: Localized };
   shortBio: Localized;
   longBio: Localized;
@@ -54,7 +57,9 @@ export const bands: Band[] = [
     placeholder: true,
     featured: true,
     hometown: "Kristiansand, Norway",
-    genres: ["blues", "bluesrock", "roots"],
+    genres: ["blues", "bluesjazz", "roots"],
+    venues: ["club", "festival"],
+    compactSetup: { en: "Yes – stripped-down club set-up on a 3 × 3 m stage, small backline, quick load-in (placeholder)" },
     members: { count: 4, roles: { en: "Vocals & guitar, lead guitar, bass, drums (placeholder)" } },
     shortBio: {
       en: "PLACEHOLDER — A four-piece blues band from Kristiansand on Norway's south coast, playing heavy shuffles, slow-burning Chicago grooves and raw roots with a cold northern edge.",
@@ -73,8 +78,8 @@ export const bands: Band[] = [
       { youtubeId: "PLACEHOLDER_LIVE_2", kind: "live", placeholder: true, title: { en: "Festival set (placeholder)" } },
       { youtubeId: "PLACEHOLDER_STUDIO_1", kind: "studio", placeholder: true, title: { en: "Studio track (placeholder)" } },
     ],
-    setLength: { en: "2 × 60 min (or 1 × 90 min)" },
-    stageNeeds: { en: "Min. 5 × 4 m stage, 4 vocal mics, 2 guitar amps, bass amp, drum kit (backline can be discussed). Placeholder." },
+    setLength: { en: "2 × 45–60 min (or 1 × 90 min)" },
+    stageNeeds: { en: "Club-sized: from 4 × 3 m, 3 vocal mics, 2 guitar amps, bass amp, compact drum kit (backline can be discussed). Easy load-in. Placeholder." },
     techRiderUrl: "/files/placeholder-tech-rider.pdf",
     epk: {
       en: "/files/placeholder-epk-en.pdf",

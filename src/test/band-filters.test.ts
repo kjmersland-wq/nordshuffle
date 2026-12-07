@@ -22,4 +22,16 @@ describe("band filters", () => {
     expect(filterBands(bands, { months: SEASONS.summer })).toHaveLength(1);
     expect(filterBands(bands, { months: SEASONS.winter })).toHaveLength(0);
   });
+  it("filters by venue type", () => {
+    expect(filterBands(bands, { venue: "club" })).toHaveLength(1);
+    expect(filterBands(bands, { venue: "festival" })).toHaveLength(1);
+    expect(filterBands(bands, { venue: "both" })).toHaveLength(1);
+    const clubOnly = bands.map((b) => ({ ...b, venues: ["club" as const] }));
+    expect(filterBands(clubOnly, { venue: "both" })).toHaveLength(0);
+    expect(filterBands(clubOnly, { venue: "festival" })).toHaveLength(0);
+  });
+  it("finds the placeholder band under blues-jazz crossover", () => {
+    expect(filterBands(bands, { genre: "bluesjazz" })).toHaveLength(1);
+    expect(filterBands(bands, { genre: "jazz" })).toHaveLength(0);
+  });
 });

@@ -19,6 +19,7 @@ export function BandCard({ band, lang, index = 0 }: { band: Band; lang: Lang; in
         </div>
         <div className="px-2 pb-3 pt-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.25em]">{band.genres.map((g) => d.genres[g]).join(" / ")}</p>
+          <p className="mt-2 flex flex-wrap gap-1.5">{band.venues.map((v) => <span key={v} className="border-2 border-ink px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest">{v === "club" ? d.band.clubReady : d.band.festivalReady}</span>)}</p>
           <h3 className="glitch mt-1 text-5xl uppercase leading-[0.85] tracking-tight">{band.name}</h3>
           <div className="mt-3 flex items-center justify-between border-t-2 border-ink pt-2 text-sm font-bold uppercase">
             <span>{band.hometown.split(",")[0]} · {band.members.count} {d.bands.members}</span>

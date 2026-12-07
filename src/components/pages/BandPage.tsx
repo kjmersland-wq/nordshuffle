@@ -54,6 +54,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             <div className="flex gap-3">
               <span className="stamp text-xl text-primary">{b.liveShot}</span>
               {band.placeholder && <span className="stamp text-xl text-accent">{d.common.placeholder}</span>}
+              {band.venues.includes("club") && <span className="stamp text-xl text-foreground">{b.clubReady}</span>}
             </div>
           </div>
           <p className="mt-16 text-xs font-bold uppercase tracking-[0.35em] text-accent md:mt-28">{band.hometown}</p>
@@ -107,7 +108,9 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.members}</dt><dd className="mt-1"><span className="font-display text-2xl">{band.members.count}</span> — {loc(band.members.roles, lang)}</dd></div>
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.genre}</dt><dd className="mt-1">{band.genres.map((g) => d.genres[g]).join(", ")}</dd></div>
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.setLength}</dt><dd className="mt-1">{loc(band.setLength, lang)}</dd></div>
+              <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.bestFor}</dt><dd className="mt-1 flex flex-wrap gap-2">{band.venues.map((v) => <span key={v} className="border border-accent px-2 py-0.5 text-xs font-bold uppercase text-accent">{v === "club" ? d.band.clubReady : d.band.festivalReady}</span>)}</dd></div>
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.stage}</dt><dd className="mt-1">{loc(band.stageNeeds, lang)}</dd></div>
+              <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.compact}</dt><dd className="mt-1">{band.compactSetup ? loc(band.compactSetup, lang) : b.no}</dd></div>
             </dl>
             <a href={band.techRiderUrl} download className="mt-6 flex items-center gap-2 border border-accent px-4 py-2 text-sm font-bold text-accent hover:bg-accent hover:text-accent-foreground">
               <Download className="h-4 w-4" aria-hidden="true" /> {b.downloadRider}

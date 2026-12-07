@@ -96,6 +96,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
+        <p className="mt-8 flex items-center gap-3 text-sm uppercase tracking-widest text-muted-foreground" data-reveal><span className="h-px w-10 bg-accent" aria-hidden="true" />{h.festivalLine}</p>
       </section>
 
       <Marquee reverse outline />
