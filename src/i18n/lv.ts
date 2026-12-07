@@ -144,7 +144,9 @@ export const lv: Dict = {
     line: "Es savedu kopā Norvēģijas grupas un organizatorus. Nordshuffle nav booking aģentūra.",
     contact: "Kontakti",
     languages: "Valodas",
+    copyright: "© 2026 Nordshuffle · Izstrādājis un uztur Kjell Mersland, Gąbin, Polija",
     draft: "Melnraksts",
   },
+  share: { title: "Zini kādu, kam tas patiktu?", on: "Kopīgot:", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "E-pasts", copy: "Kopēt saiti", copied: "Nokopēts" },
   common: { placeholder: "Pagaidu", notFoundTitle: "Lapa nav atrasta", notFoundBody: "Šī lapa neeksistē vai ir pārvietota.", goHome: "Uz sākumu" },
 };

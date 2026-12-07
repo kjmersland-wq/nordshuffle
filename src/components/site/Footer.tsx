@@ -35,7 +35,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <p className="mt-10 text-xs text-muted-foreground">© 2026 Nordshuffle · Gąbin, Poland · {d.footer.draft}</p>
+        <div className="mt-10 flex flex-col gap-1 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+          <p>{d.footer.copyright}</p>
+          <p>{d.footer.draft}</p>
+        </div>
       </div>
     </footer>
   );

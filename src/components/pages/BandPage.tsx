@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Mail, Globe, Play } from "lucide-react";
 import { type Band, type Video, isFallback, loc } from "@/data/bands";
+import { ShareButtons } from "@/components/site/ShareButtons";
 import { HTML_LANG, LANGS, fill, t, type Lang } from "@/i18n";
 import { availableMonths } from "@/lib/band-filters";
 import { LLink } from "@/components/site/LLink";
@@ -22,7 +23,7 @@ function H2({ children, n }: { children: React.ReactNode; n: string }) {
   return (
     <div className="mb-8 flex items-end gap-4 border-b-2 border-foreground pb-3" data-reveal>
       <span className="font-display text-6xl leading-none text-outline-accent md:text-8xl" aria-hidden="true">{n}</span>
-      <h2 className="pb-1 text-5xl uppercase tracking-tight md:text-7xl">{children}</h2>
+      <h2 className="min-w-0 break-words pb-1 text-4xl uppercase sm:text-5xl tracking-tight md:text-7xl">{children}</h2>
     </div>
   );
 }
@@ -228,6 +229,8 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             <Mail className="h-5 w-5" aria-hidden="true" /> {band.contactEmail}
           </a>
         </section>
+
+        <ShareButtons lang={lang} path={`/bands/${band.slug}`} title={`${band.name} — Nordshuffle`} />
       </div>
 
       <a href={mailto(band, lang)} className="fixed inset-x-4 bottom-4 z-30 flex items-center justify-center gap-2 bg-primary py-3 font-display text-2xl tracking-wider text-primary-foreground shadow-lg md:hidden">

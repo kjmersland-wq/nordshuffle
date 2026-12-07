@@ -50,13 +50,13 @@ export function Header() {
           <div className="halftone pointer-events-none absolute inset-0 opacity-15" aria-hidden="true" />
           <div className="relative">
           {[{ to: "/", label: d.nav.home }, ...nav].map((n, i) => (
-            <LLink key={n.to} lang={lang} to={n.to} onClick={() => setOpen(false)} className="flex items-baseline gap-3 border-b border-border py-2 font-display text-7xl uppercase leading-none tracking-tight hover:text-primary">
+            <LLink key={n.to} lang={lang} to={n.to} onClick={() => setOpen(false)} className="flex items-baseline gap-3 border-b border-border py-2 font-display text-6xl uppercase sm:text-7xl leading-none tracking-tight hover:text-primary">
               <span className="text-base text-accent">0{i + 1}</span>{n.label}
             </LLink>
           ))}
           </div>
           <div className="relative mt-8">
-            <LangSwitcher current={lang} rest={rest} label={d.nav.language} onPick={() => setOpen(false)} />
+            <LangSwitcher current={lang} rest={rest} label={d.nav.language} onPick={() => setOpen(false)} big />
           </div>
         </nav>
       )}
@@ -64,7 +64,7 @@ export function Header() {
   );
 }
 
-function LangSwitcher({ current, rest, label, onPick }: { current: (typeof LANGS)[number]; rest: string; label: string; onPick?: () => void }) {
+function LangSwitcher({ current, rest, label, onPick, big }: { current: (typeof LANGS)[number]; rest: string; label: string; onPick?: () => void; big?: boolean }) {
   return (
     <ul className="flex flex-wrap items-center gap-1" aria-label={label}>
       {LANGS.map((l) => (
@@ -77,7 +77,7 @@ function LangSwitcher({ current, rest, label, onPick }: { current: (typeof LANGS
             aria-current={l === current ? "true" : undefined}
             title={t(l).langName}
             className={
-              "inline-block min-w-8 px-1.5 py-1 text-center text-xs font-bold uppercase tracking-wider transition-colors " +
+              (big ? "inline-flex min-h-11 min-w-11 items-center justify-center border border-border text-sm " : "inline-block min-w-8 px-1.5 py-1 text-xs ") + "text-center font-bold uppercase tracking-wider transition-colors " +
               (l === current ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")
             }
           >

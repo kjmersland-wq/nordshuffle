@@ -144,7 +144,9 @@ export const lt: Dict = {
     line: "Aš suvedu norvegų grupes ir organizatorius. Nordshuffle nėra koncertų agentūra.",
     contact: "Kontaktai",
     languages: "Kalbos",
+    copyright: "© 2026 Nordshuffle · Sukūrė ir valdo Kjell Mersland, Gąbin, Lenkija",
     draft: "Juodraštis",
   },
+  share: { title: "Pažįsti ką nors, kam tai patiktų?", on: "Dalintis:", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "El. paštas", copy: "Kopijuoti nuorodą", copied: "Nukopijuota" },
   common: { placeholder: "Laikina", notFoundTitle: "Puslapis nerastas", notFoundBody: "Šio puslapio nėra arba jis perkeltas.", goHome: "Į pradžią" },
 };

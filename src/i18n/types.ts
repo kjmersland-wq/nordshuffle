@@ -48,6 +48,7 @@ export type Dict = {
     success: string; newsletterTitle: string; newsletterIntro: string; name: string; subscribe: string; newsletterSuccess: string;
     errors: { required: string; email: string; url: string };
   };
-  footer: { line: string; contact: string; languages: string; draft: string };
+  footer: { line: string; copyright: string; contact: string; languages: string; draft: string };
+  share: { title: string; on: string; facebook: string; x: string; linkedin: string; whatsapp: string; messenger: string; email: string; copy: string; copied: string };
   common: { placeholder: string; notFoundTitle: string; notFoundBody: string; goHome: string };
 };

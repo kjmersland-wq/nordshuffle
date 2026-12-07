@@ -144,7 +144,9 @@ export const et: Dict = {
     line: "Viin kokku Norra bändid ja korraldajad. Nordshuffle ei ole bookingu-agentuur.",
     contact: "Kontakt",
     languages: "Keeled",
+    copyright: "© 2026 Nordshuffle · Loonud ja haldab Kjell Mersland, Gąbin, Poola",
     draft: "Mustand",
   },
+  share: { title: "Tead kedagi, kellele see meeldiks?", on: "Jaga:", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "E-post", copy: "Kopeeri link", copied: "Kopeeritud" },
   common: { placeholder: "Ajutine", notFoundTitle: "Lehte ei leitud", notFoundBody: "Seda lehte pole olemas või see on teisaldatud.", goHome: "Avalehele" },
 };

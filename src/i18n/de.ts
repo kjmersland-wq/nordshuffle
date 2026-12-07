@@ -144,7 +144,9 @@ export const de: Dict = {
     line: "Ich bringe norwegische Bands und Veranstalter zusammen. Nordshuffle ist keine Booking-Agentur.",
     contact: "Kontakt",
     languages: "Sprachen",
+    copyright: "© 2026 Nordshuffle · Entwickelt und betrieben von Kjell Mersland, Gąbin, Polen",
     draft: "Entwurf",
   },
+  share: { title: "Kennst du jemanden, dem das gefallen würde?", on: "Teilen auf", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "E-Mail", copy: "Link kopieren", copied: "Kopiert" },
   common: { placeholder: "Platzhalter", notFoundTitle: "Seite nicht gefunden", notFoundBody: "Diese Seite existiert nicht oder wurde verschoben.", goHome: "Zur Startseite" },
 };

@@ -144,7 +144,9 @@ export const pl: Dict = {
     line: "Łączę norweskie zespoły z organizatorami. Nordshuffle nie jest agencją bookingową.",
     contact: "Kontakt",
     languages: "Języki",
+    copyright: "© 2026 Nordshuffle · Stworzone i prowadzone przez Kjell Mersland, Gąbin, Polska",
     draft: "Wersja robocza",
   },
+  share: { title: "Znasz kogoś, komu to się spodoba?", on: "Udostępnij przez", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "E-mail", copy: "Kopiuj link", copied: "Skopiowano" },
   common: { placeholder: "Tymczasowe", notFoundTitle: "Nie znaleziono strony", notFoundBody: "Ta strona nie istnieje lub została przeniesiona.", goHome: "Strona główna" },
 };

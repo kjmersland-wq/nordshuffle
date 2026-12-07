@@ -151,7 +151,9 @@ export const no: Dict = {
     line: "Jeg kobler norske band og arrangører. Nordshuffle er ikke et bookingbyrå.",
     contact: "Kontakt",
     languages: "Språk",
+    copyright: "© 2026 Nordshuffle · Utviklet og drevet av Kjell Mersland, Gąbin, Polen",
     draft: "Utkast",
   },
+  share: { title: "Kjenner du noen som ville likt dette?", on: "Del på", facebook: "Facebook", x: "X", linkedin: "LinkedIn", whatsapp: "WhatsApp", messenger: "Messenger", email: "E-post", copy: "Kopier lenke", copied: "Kopiert" },
   common: { placeholder: "Plassholder", notFoundTitle: "Fant ikke siden", notFoundBody: "Denne siden finnes ikke eller er flyttet.", goHome: "Til forsiden" },
 };

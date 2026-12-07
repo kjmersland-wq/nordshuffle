@@ -4,6 +4,7 @@ import { LLink } from "@/components/site/LLink";
 import { BandCard, MoreBandsCard } from "@/components/site/BandCard";
 import { ShuffleBeat } from "@/components/site/ShuffleBeat";
 import { Kinetic, Marquee, SectionNum } from "@/components/site/Marquee";
+import { ShareButtons } from "@/components/site/ShareButtons";
 import { PlaceholderImage } from "@/components/site/PlaceholderImage";
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -19,7 +20,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <div className="absolute inset-0 bg-linear-to-r from-background via-background/70 to-transparent" />
         </div>
-        <div className="relative pt-10 md:pt-16">
+        <div className="relative mx-auto max-w-[96rem] pt-10 md:pt-16">
           <div className="flex items-center justify-between px-4 md:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent">{h.kicker}</p>
             <span className="stamp hidden text-xl text-primary sm:inline-block">NORWAY → EUROPE</span>
@@ -87,9 +88,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-24 md:px-8 md:py-36">
         <SectionNum n="03" label={h.orgKicker} />
         <h2 className="max-w-4xl text-6xl uppercase leading-[0.85] tracking-tight md:text-8xl" data-reveal>{h.orgTitle}</h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           {h.venueCols.map((c, i) => (
-            <article key={c.kicker} className={`torn p-8 md:p-10 ${i === 0 ? "bg-foreground text-ink" : "bg-primary text-primary-foreground"}`} data-reveal>
+            <article key={c.kicker} className={`torn min-w-0 p-6 sm:p-8 md:p-10 ${i === 0 ? "bg-foreground text-ink" : "bg-primary text-primary-foreground"}`} data-reveal>
               <p className="text-xs font-bold uppercase tracking-[0.3em]">{c.kicker}</p>
               <h3 className="mt-3 text-5xl uppercase leading-[0.9] md:text-6xl">{c.title}</h3>
               <p className="mt-4 max-w-md opacity-90">{c.d}</p>
@@ -130,6 +131,10 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-4 pt-16 md:px-8">
+        <ShareButtons lang={lang} path="/" title={d.meta.home.title} />
+      </div>
     </>
   );
 }

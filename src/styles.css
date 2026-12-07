@@ -194,7 +194,7 @@
 }
 @utility mega-xl {
   font-family: var(--font-display);
-  font-size: 37vw;
+  font-size: clamp(6rem, 37vw, 38rem);
   line-height: 0.76;
   letter-spacing: -0.03em;
 }
@@ -282,4 +282,10 @@ body::after {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .card-poster, .card-poster .ink { transition: none; }
   .card-poster:hover .glitch { animation: none; }
+}
+
+/* long compound words (de, no, lt…) must wrap instead of pushing the page sideways */
+@layer base {
+  h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
+  html, body { overflow-x: clip; }
 }
