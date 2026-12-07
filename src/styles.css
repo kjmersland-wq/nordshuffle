@@ -250,7 +250,7 @@ body::after {
   from { transform: translateY(105%) skewY(8deg); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-.kinetic > span { display: inline-block; overflow: hidden; vertical-align: top; }
+.kinetic > span { display: inline-block; overflow: hidden; vertical-align: top; padding-top: 0.14em; margin-top: -0.14em; }
 .kinetic > span > span { display: inline-block; animation: letter-in 0.9s cubic-bezier(.2,.8,.2,1) both; }
 
 /* scroll reveal (class toggled by useReveal) */
