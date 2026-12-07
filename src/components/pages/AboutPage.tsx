@@ -4,10 +4,10 @@ import { ShuffleBeat } from "@/components/site/ShuffleBeat";
 export function AboutPage({ lang }: { lang: Lang }) {
   const a = t(lang).about;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-14">
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{a.kicker}</p>
       <h1 className="mt-2 max-w-5xl text-7xl uppercase leading-[0.82] tracking-tight md:text-[10rem]">{a.title}</h1>
-      <div className="mt-12 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="mt-6 grid gap-6 md:mt-12 md:gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="relative aspect-square max-w-sm overflow-hidden border border-border bg-ember" role="img" aria-label={`Kjell Mersland — ${a.initialsNote}`}>
           <div className="halftone absolute inset-0 opacity-40" aria-hidden="true" />
           <div className="scratches absolute inset-0" aria-hidden="true" />

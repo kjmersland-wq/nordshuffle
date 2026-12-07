@@ -33,7 +33,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span><span style={{ animationDelay: "0.15s" }}>SHUFFLE</span></span>
             </span>
           </h1>
-          <div className="grid gap-8 px-4 pb-14 pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:px-8 md:pb-20">
+          <div className="grid gap-8 px-4 pb-8 pt-6 md:pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:px-8 md:pb-20">
             <div>
               <ShuffleBeat className="mb-5" beats={6} />
               <p className="max-w-3xl font-display text-5xl uppercase leading-[0.9] tracking-tight md:text-7xl">
@@ -57,9 +57,9 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <Marquee />
 
-      <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-36">
+      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-36">
         <SectionNum n="01" label={h.whatKicker} />
-        <div className="grid gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid gap-6 md:gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <h2 className="text-6xl uppercase leading-[0.85] tracking-tight md:text-8xl" data-reveal>{h.whatTitle}</h2>
           <div className="space-y-5 text-lg text-foreground/85" data-reveal>
             <p>{h.whatBody1}</p>
@@ -75,20 +75,20 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <section className="mx-auto max-w-7xl px-4 md:px-8">
         <SectionNum n="02" label={h.featuredTitle} />
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-6 md:mb-10 flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-7xl uppercase tracking-tight md:text-9xl" data-reveal>{h.featuredTitle}</h2>
           <LLink lang={lang} to="/bands" className="font-display text-2xl tracking-wide text-accent hover:text-primary">{h.featuredAll} →</LLink>
         </div>
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((b, i) => <BandCard key={b.slug} band={b} lang={lang} index={i} />)}
           <MoreBandsCard lang={lang} />
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-24 md:px-8 md:py-36">
+      <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 md:px-8 md:py-36">
         <SectionNum n="03" label={h.orgKicker} />
         <h2 className="max-w-4xl text-6xl uppercase leading-[0.85] tracking-tight md:text-8xl" data-reveal>{h.orgTitle}</h2>
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-8 md:mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           {h.venueCols.map((c, i) => (
             <article key={c.kicker} className={`torn min-w-0 p-6 sm:p-8 md:p-10 ${i === 0 ? "bg-foreground text-ink" : "bg-primary text-primary-foreground"}`} data-reveal>
               <p className="text-xs font-bold uppercase tracking-[0.3em]">{c.kicker}</p>
@@ -100,7 +100,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </article>
           ))}
         </div>
-        <ol className="mt-10 grid border-2 border-foreground md:grid-cols-3">
+        <ol className="mt-6 md:mt-10 grid border-2 border-foreground md:grid-cols-3">
           {h.steps.map((s, i) => (
             <li key={s.t} className="group relative border-foreground p-8 transition-colors hover:bg-foreground hover:text-background max-md:border-b-2 max-md:last:border-b-0 md:border-r-2 md:last:border-r-0" data-reveal>
               <span className="font-display text-[8rem] leading-none text-outline-accent group-hover:text-primary">{i + 1}</span>
@@ -114,7 +114,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <Marquee reverse outline />
 
       <section className="grid md:grid-cols-2">
-        <div className="relative overflow-hidden bg-primary px-6 py-20 text-primary-foreground md:px-12 md:py-28" data-reveal>
+        <div className="relative overflow-hidden bg-primary px-6 py-10 text-primary-foreground md:px-12 md:py-28" data-reveal>
           <div className="halftone absolute inset-0 opacity-30" aria-hidden="true" />
           <div className="relative">
             <h2 className="text-7xl uppercase leading-[0.85] md:text-9xl">{h.finalOrgTitle}</h2>
@@ -122,7 +122,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <LLink lang={lang} to="/bands" className="mt-8 inline-block bg-ink px-7 py-4 font-display text-3xl tracking-wide text-foreground hover:-rotate-2">{h.finalOrgCta} →</LLink>
           </div>
         </div>
-        <div className="relative overflow-hidden bg-ink px-6 py-20 md:px-12 md:py-28" data-reveal>
+        <div className="relative overflow-hidden bg-ink px-6 py-10 md:px-12 md:py-28" data-reveal>
           <div className="scratches absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <h2 className="text-7xl uppercase leading-[0.85] text-outline md:text-9xl">{h.finalBandTitle}</h2>
@@ -132,7 +132,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 pt-16 md:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-8 md:px-8 md:pt-16">
         <ShareButtons lang={lang} path="/" title={d.meta.home.title} />
       </div>
     </>

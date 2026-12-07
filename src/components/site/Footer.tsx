@@ -8,7 +8,7 @@ export function Footer() {
   const { lang, rest } = splitPath(pathname);
   const d = t(lang);
   return (
-    <footer className="mt-24 border-t border-border bg-ink pb-24 pt-10 md:pb-10">
+    <footer className="mt-12 border-t border-border bg-ink pb-24 pt-10 md:mt-24 md:pb-10">
       <div className="mx-auto max-w-6xl px-4">
         <ShuffleDivider className="mb-10" />
         <div className="grid gap-8 md:grid-cols-3">
@@ -35,7 +35,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-10 flex flex-col gap-1 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <div className="mt-6 md:mt-10 flex flex-col gap-1 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>{d.footer.copyright}</p>
           <p>{d.footer.draft}</p>
         </div>

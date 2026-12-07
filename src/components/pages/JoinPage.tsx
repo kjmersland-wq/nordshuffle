@@ -75,12 +75,12 @@ export function JoinPage({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-14">
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{j.kicker}</p>
       <h1 className="mt-2 max-w-5xl text-7xl uppercase leading-[0.82] tracking-tight md:text-[10rem]">{j.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-foreground/85">{j.intro}</p>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-6 grid gap-6 md:mt-12 md:gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section className="border border-border bg-card p-6 md:p-8">
           <h2 className="mb-6 text-4xl uppercase">{j.formTitle}</h2>
           {bandOk ? (

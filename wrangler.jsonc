@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nordshuffle",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Custom server entry wrapping @tanstack/react-start/server-entry
+  "main": "src/server.ts",
+  "observability": { "enabled": true }
+}

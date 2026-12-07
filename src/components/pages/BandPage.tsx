@@ -21,7 +21,7 @@ function mailto(band: Band, lang: Lang) {
 
 function H2({ children, n }: { children: React.ReactNode; n: string }) {
   return (
-    <div className="mb-8 flex items-end gap-4 border-b-2 border-foreground pb-3" data-reveal>
+    <div className="mb-5 md:mb-8 flex items-end gap-4 border-b-2 border-foreground pb-3" data-reveal>
       <span className="font-display text-6xl leading-none text-outline-accent md:text-8xl" aria-hidden="true">{n}</span>
       <h2 className="min-w-0 break-words pb-1 text-4xl uppercase sm:text-5xl tracking-tight md:text-7xl">{children}</h2>
     </div>
@@ -49,7 +49,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
           </div>
           <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/20" />
         </div>
-        <div className="relative px-4 pb-12 pt-8 md:px-8 md:pb-16">
+        <div className="relative px-4 pb-8 pt-6 md:px-8 md:pb-16 md:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <LLink lang={lang} to="/bands" className="text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-accent">← {b.back}</LLink>
             <div className="flex gap-3">
@@ -58,7 +58,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
               {band.venues.includes("club") && <span className="stamp text-xl text-foreground">{b.clubReady}</span>}
             </div>
           </div>
-          <p className="mt-16 text-xs font-bold uppercase tracking-[0.35em] text-accent md:mt-28">{band.hometown}</p>
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.35em] text-accent md:mt-28">{band.hometown}</p>
           <h1 className="mt-3 font-display text-[clamp(3.5rem,13vw,14rem)] uppercase leading-[0.8] tracking-tight" data-reveal>{band.name}</h1>
           <ul className="mt-5 flex flex-wrap gap-2">
             {band.genres.map((g) => <li key={g} className="border-2 border-foreground px-2.5 py-0.5 font-display text-xl uppercase tracking-wide">{d.genres[g]}</li>)}
@@ -88,10 +88,10 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
       </section>
       <Marquee />
 
-      <div className="mx-auto max-w-7xl space-y-28 px-4 py-20 md:px-8">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 md:space-y-28 md:px-8 md:py-20">
         {showNote && <p className="border-l-4 border-accent bg-card px-4 py-2 text-sm text-muted-foreground">{b.placeholderNote}</p>}
 
-        <section className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <section className="grid gap-6 md:gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <H2 n="01">{b.bio}</H2>
             <p className="text-lg text-foreground/90">{loc(band.shortBio, lang)}</p>
@@ -126,7 +126,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
           <div className="grid gap-6 md:grid-cols-2">{live.map((v) => <YouTube key={v.youtubeId} video={v} lang={lang} />)}</div>
           {studio.length > 0 && (
             <>
-              <h3 className="mb-4 mt-10 text-3xl text-accent">{b.studio}</h3>
+              <h3 className="mb-4 mt-6 md:mt-10 text-3xl text-accent">{b.studio}</h3>
               <div className="grid gap-6 md:grid-cols-2">{studio.map((v) => <YouTube key={v.youtubeId} video={v} lang={lang} />)}</div>
             </>
           )}

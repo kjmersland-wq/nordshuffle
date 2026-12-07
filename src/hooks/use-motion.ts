@@ -7,8 +7,13 @@ export function useMotion(key: string) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const els = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)");
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
-      { rootMargin: "0px 0px -10% 0px" },
+      // Reveal slightly before an element enters the viewport (and anything already scrolled past),
+      // so content never sits invisible on screen — matters most on short mobile viewports.
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        }),
+      { rootMargin: "0px 0px 15% 0px", threshold: 0 },
     );
     els.forEach((el) => (reduce ? el.classList.add("is-in") : io.observe(el)));
     if (reduce) return () => io.disconnect();
