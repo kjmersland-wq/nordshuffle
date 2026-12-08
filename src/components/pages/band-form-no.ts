@@ -1,0 +1,77 @@
+// Skjemaet for band er bare på norsk: det er for norske band, og i første omgang
+// prioriteres band fra Agder. Resten av Join-siden (nyhetsbrev for arrangører) er oversatt.
+export const BAND_FORM = {
+  title: "Om bandet",
+  intro:
+    "Fyll inn det dere kan, med egne ord. Det tar kanskje ti minutter, og jo ærligere det er, jo lettere er det for meg å finne riktig scene for dere.",
+  sections: {
+    band: "Bandet",
+    members: "Medlemmene",
+    feedbackTitle: "Det folk sier",
+    music: "Musikk og video",
+    photo: "Bilde",
+    live: "Spillejobber",
+    contact: "Kontakt",
+  },
+  bandName: "Bandnavn",
+  region: "By / fylke",
+  regionHint:
+    "Akkurat nå begynner jeg med band fra Agder, men fortell meg gjerne uansett hvor dere holder til.",
+  description: "Om bandet",
+  descriptionHint:
+    "Med egne ord: hvem dere er, hvordan det startet, hvordan dere låter og hva dere har gjort så langt. Det trenger ikke være pyntet.",
+  editNote:
+    "Beskrivelsen din kan bli redigert til en profesjonell og innbydende tekst før den sendes til arrangører. Du får se den endelige versjonen før den brukes.",
+  membersHint: "Én rad per medlem: navn, hva de spiller, og gjerne et par ord om hver av dem.",
+  memberName: "Navn",
+  memberRole: "Spiller / synger",
+  memberRolePlaceholder: "f.eks. gitar og vokal",
+  memberAbout: "Kort om personen",
+  memberAboutPlaceholder: "Bakgrunn, andre band, hva de bringer inn",
+  memberLabel: "Medlem",
+  addMember: "+ Legg til medlem",
+  removeMember: "Fjern",
+  feedback: "Hva sier folk om dere?",
+  feedbackHint:
+    "Sitater fra publikum eller arrangører dere har spilt for. Skriv gjerne hvem som sa det og hvor.",
+  video1: "Livevideo på YouTube",
+  video2: "Enda en livevideo",
+  videosHint:
+    "Bare YouTube-lenker. Én eller to gode livevideoer sier en arrangør mer enn noe annet, så velg de dere er mest fornøyde med.",
+  songs: "Flere låter på YouTube",
+  songsHint: "Én lenke per linje.",
+  releases: "Utgivelser",
+  releasesHint: "Album, EP-er eller singler, med lenker. YouTube går fint.",
+  photoFile: "Last opp et bilde",
+  photoLink: "…eller lim inn en lenke til et bilde",
+  photoHint: "Ett godt bilde holder. Sørg for at dere har lov til å dele det.",
+  photographer: "Fotograf",
+  people: "Hvor mange reiser?",
+  peopleHint: "Musikere og eventuelt lydtekniker.",
+  compact: "Vi kan spille med kompakt oppsett på små scener",
+  tech: "Tekniske ønsker",
+  techHint:
+    "Backline, lyd, scenestørrelse, rider eller annet arrangøren bør vite. Lim inn en lenke til rideren hvis dere har en.",
+  contactPerson: "Ditt navn",
+  email: "E-post",
+  phone: "Telefon",
+  optional: "valgfritt",
+  message: "Noe annet du vil at jeg skal vite?",
+  submit: "Send til meg",
+  success:
+    "Takk! Jeg har fått det dere sendte. Jeg lytter gjennom og tar kontakt, og dere får se teksten før den går til noen arrangør.",
+  errors: {
+    required: "Kan du fylle inn dette?",
+    email: "Den e-postadressen ser ikke helt riktig ut",
+    url: "Kan du legge inn en hel lenke (https://…)?",
+    youtube: "Kan du legge inn en YouTube-lenke (youtube.com eller youtu.be)?",
+    youtubeLines: "Én YouTube-lenke per linje, takk",
+    photo: "Kan du legge ved et bilde, som fil eller lenke?",
+    photographer: "Hvem tok bildet?",
+    image: "Filen må være et bilde (JPG, PNG eller WebP) på under 10 MB",
+    phone: "Telefonnummeret ser ikke helt riktig ut",
+    people: "Skriv et tall, for eksempel 4",
+    members: "Fyll inn navn og instrument for minst ett medlem",
+    memberRole: "Hva spiller hen?",
+  },
+} as const;
