@@ -4,7 +4,7 @@ export const no: Dict = {
   langName: "Norsk",
   nav: { home: "Hjem", bands: "Band", about: "Om meg", join: "Bli med", menu: "Meny", close: "Lukk", language: "Språk", skip: "Hopp til innhold" },
   meta: {
-    home: { title: "Nordshuffle — norsk blues og roots, rett til din scene", desc: "Norske blues-, bluesrock-, americana- og rootsband for klubber og festivaler i Polen, Baltikum og de tysktalende landene. Snakk direkte med bandene." },
+    home: { title: "Nordshuffle — norsk blues og roots, rett til din scene", desc: "Norske blues-, bluesrock-, americana- og rootsband for klubber og festivaler i Polen, Baltikum, Tsjekkia, Slovakia og de tysktalende landene. Snakk direkte med bandene." },
     bands: { title: "Band — Nordshuffle", desc: "Norske blues-, bluesrock-, americana- og rootsband for klubber og festivaler. Filtrer på type scene, sjanger, besetning og ledighet i 2027." },
     about: { title: "Om meg — Nordshuffle", desc: "Nordshuffle drives av Kjell Mersland, en nordmann i Gąbin i Polen, som kobler norske blues- og rootsband med arrangører." },
     join: { title: "Bli med og kontakt — Nordshuffle", desc: "Norsk band? Fortell meg om musikken deres. Klubb- eller festivalarrangør? Hør om nye band." },
@@ -18,7 +18,7 @@ export const no: Dict = {
     heroCta2: "Slik fungerer det",
     whatKicker: "Hei, jeg er Kjell",
     whatTitle: "Hva får publikum til å bli til siste låt?",
-    whatBody1: "For meg er det alltid det samme: et band som mener det, enten rommet har plass til åtti eller sletta til åtte tusen. Norge har et stille, sta blues- og rootsmiljø: tung bluesrock, americana som høres ut som den har vokst opp langt unna fjordene, og rootsmusikk spilt så enkelt som den er ment å være. Mange av bandene har aldri spilt i Polen, Baltikum eller de tysktalende landene.",
+    whatBody1: "For meg er det alltid det samme: et band som mener det, enten rommet har plass til åtti eller sletta til åtte tusen. Norge har et stille, sta blues- og rootsmiljø: tung bluesrock, americana som høres ut som den har vokst opp langt unna fjordene, og rootsmusikk spilt så enkelt som den er ment å være. Mange av bandene har aldri spilt i Polen, Baltikum, Tsjekkia, Slovakia eller de tysktalende landene. Scenene ligger så nær hverandre at et band kan gjøre noen få datoer om til en ordentlig turné.",
     whatBody2: "Så jeg lytter, går på konserter og legger ut bandene jeg tror på her. Passer ett av dem til din scene, snakker du direkte med dem. Jeg er ikke et bookingbyrå, og jeg står ikke imellom.",
     whatPoints: ["Kompakte oppsett og fleksible sett for klubber", "Fullt sceneshow og lengre sett for festivaler", "Fra bluesrock med fullt band til nedstrippet roots", "Du snakker direkte med bandet"],
     featuredTitle: "Band jeg gjerne vil at du skal høre",
@@ -38,7 +38,7 @@ export const no: Dict = {
     finalOrgBody: "Klubbkveld eller festivalhelg, kanskje ett av disse bandene er det du har savnet. Lytt litt og kjenn etter.",
     finalOrgCta: "Lytt litt",
     finalBandTitle: "Spiller du i et norsk band?",
-    finalBandBody: "Nysgjerrig på å spille i Polen, Baltikum eller de tysktalende landene? Jeg vil gjerne høre musikken deres.",
+    finalBandBody: "Nysgjerrig på å spille i Polen, Baltikum, Tsjekkia, Slovakia eller de tysktalende landene? Jeg vil gjerne høre musikken deres.",
     finalBandCta: "Fortell meg om bandet",
   },
   bands: {
@@ -131,7 +131,7 @@ export const no: Dict = {
   join: {
     kicker: "Si hei",
     title: "Fortell meg om bandet ditt",
-    intro: "Er dere et norsk blues-, bluesrock-, americana- eller rootsband som er nysgjerrige på å spille i Polen, Baltikum eller de tysktalende landene? Jeg vil gjerne høre hva dere driver med. Noen få linjer holder.",
+    intro: "Er dere et norsk blues-, bluesrock-, americana- eller rootsband som er nysgjerrige på å spille i Polen, Baltikum, Tsjekkia, Slovakia eller de tysktalende landene? Jeg vil gjerne høre hva dere driver med. Noen få linjer holder.",
     formTitle: "Om bandet",
     bandName: "Bandnavn",
     contactPerson: "Ditt navn",

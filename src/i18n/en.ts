@@ -4,7 +4,7 @@ export const en: Dict = {
   langName: "English",
   nav: { home: "Home", bands: "Bands", about: "About", join: "Join", menu: "Menu", close: "Close", language: "Language", skip: "Skip to content" },
   meta: {
-    home: { title: "Nordshuffle — Norwegian blues & roots, straight to your stage", desc: "Norwegian blues, blues rock, Americana and roots bands for clubs and festivals in Poland, the Baltics and German-speaking countries. Talk to the bands directly." },
+    home: { title: "Nordshuffle — Norwegian blues & roots, straight to your stage", desc: "Norwegian blues, blues rock, Americana and roots bands for clubs and festivals in Poland, the Baltics, Czechia, Slovakia and the German-speaking countries. Talk to the bands directly." },
     bands: { title: "Bands — Nordshuffle", desc: "Norwegian blues, blues rock, Americana and roots bands for clubs and festivals. Filter by venue type, genre, line-up and 2027 availability." },
     about: { title: "About — Nordshuffle", desc: "Nordshuffle is run by Kjell Mersland, a Norwegian in Gąbin, Poland, who connects Norwegian blues and roots bands with organizers." },
     join: { title: "Join & contact — Nordshuffle", desc: "Norwegian band? Tell me about your music. Club or festival organizer? Hear about new bands." },
@@ -18,7 +18,7 @@ export const en: Dict = {
     heroCta2: "How this works",
     whatKicker: "Hi, I'm Kjell",
     whatTitle: "What would make your audience stay for the last song?",
-    whatBody1: "For me it's always the same thing: a band that means it, whether the room holds eighty people or the field holds eight thousand. Norway has a quiet, stubborn blues and roots scene: hard-driving blues rock, Americana that sounds like it grew up a long way from the fjords, and roots music played as plainly as it was meant to be. Many of those bands have never played in Poland, the Baltics or the German-speaking countries.",
+    whatBody1: "For me it's always the same thing: a band that means it, whether the room holds eighty people or the field holds eight thousand. Norway has a quiet, stubborn blues and roots scene: hard-driving blues rock, Americana that sounds like it grew up a long way from the fjords, and roots music played as plainly as it was meant to be. Many of those bands have never played in Poland, the Baltics, Czechia, Slovakia or the German-speaking countries. Those stages sit close enough together that a band can turn a handful of dates into a proper tour.",
     whatBody2: "So I listen, I go to gigs, and I put the bands I believe in here. If one of them fits your stage, you talk to them directly. I'm not a booking agency, and I don't stand in between.",
     whatPoints: ["Compact set-ups and flexible sets for clubs", "Full stage shows and longer sets for festivals", "From full-band blues rock to stripped-back roots", "You talk to the band directly"],
     featuredTitle: "Bands I'd like you to hear",
@@ -31,7 +31,7 @@ export const en: Dict = {
     finalOrgBody: "Club night or festival weekend, maybe one of these bands is what you've been missing. Have a listen and see how it feels.",
     finalOrgCta: "Take a listen",
     finalBandTitle: "Are you a Norwegian band?",
-    finalBandBody: "Curious about playing in Poland, the Baltics or the German-speaking countries? I'd like to hear your music.",
+    finalBandBody: "Curious about playing in Poland, the Baltics, Czechia, Slovakia or the German-speaking countries? I'd like to hear your music.",
     finalBandCta: "Tell me about your band",
   },
   bands: {
@@ -124,7 +124,7 @@ export const en: Dict = {
   join: {
     kicker: "Say hello",
     title: "Tell me about your band",
-    intro: "Are you a Norwegian blues, blues rock, Americana or roots band, curious about playing in Poland, the Baltics or the German-speaking countries? I'd like to hear what you do. A few lines is plenty.",
+    intro: "Are you a Norwegian blues, blues rock, Americana or roots band, curious about playing in Poland, the Baltics, Czechia, Slovakia or the German-speaking countries? I'd like to hear what you do. A few lines is plenty.",
     formTitle: "About your band",
     bandName: "Band name",
     contactPerson: "Your name",

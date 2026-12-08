@@ -74,14 +74,14 @@ describe("verifiserte kontakter", () => {
       email: "blues@umk.pl",
     });
     expect(org(d1, "Rawa Blues Festival").website).toBe("https://rawablues.com/");
-    expect(d1.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(62);
+    expect(d1.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(71);
     const ev = d1.all<{ text: string }>("SELECT text FROM events WHERE organizer_id = ?", suw.id);
     expect(ev.map((e) => e.text)).toContain("Kontaktinfo oppdatert fra verifisert liste.");
     // kjøres bare én gang
     await c.get("/admin");
     expect(
       d1.one<{ value: string }>("SELECT value FROM admin_meta WHERE key = 'schema'")?.value,
-    ).toBe("2");
+    ).toBe("3");
     expect(
       d1.all("SELECT * FROM events WHERE organizer_id = ? AND text LIKE 'Kontaktinfo%'", suw.id),
     ).toHaveLength(1);
@@ -112,6 +112,27 @@ describe("intern kontaktliste", () => {
     expect(t).toContain("Skriv e-post (med reglene)");
     expect(t.indexOf("Blues Club Gdynia")).toBeLessThan(t.indexOf("Bluesfestival Baden"));
     expect(t.indexOf("R&amp;B Blues Festival")).toBeLessThan(t.indexOf("Bluesfestival Baden"));
+  });
+
+  it("viser Tsjekkia og Slovakia som egen gruppe, ikke verifisert", async () => {
+    const { c, db } = await loggedIn();
+    const t = (await c.get("/admin/kontakter")).text;
+    expect(t).toContain("Tsjekkia og Slovakia");
+    for (const [name, email] of [
+      ["Blues Alive", "info@bluesalive.cz"],
+      ["Club Blues Bahnhof", "tomasjungvirt@gmail.com"],
+      ["Slovenská bluesová spoločnosť", "jayp@centrum.sk"],
+    ] as const) {
+      expect(t, name).toContain(email);
+      expect(t.indexOf(name), name).toBeGreaterThan(t.indexOf("Tsjekkia og Slovakia"));
+    }
+    expect(t).toContain('href="https://facebook.com/BluesAliveFestival/"');
+    const rows = db.all<{ verified: string; country: string }>(
+      "SELECT verified, country FROM organizers WHERE country IN ('CZ', 'SK')",
+    );
+    expect(rows).toHaveLength(9);
+    expect(rows.every((r) => r.verified === "")).toBe(true);
+    expect(org(db, "Blues Alive").language).toBe("en");
   });
 
   it("kan vise bare verifiserte", async () => {

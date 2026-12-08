@@ -1,4 +1,4 @@
-const WORDS = ["NORDSHUFFLE", "NORWEGIAN BLUES", "AMERICANA & ROOTS", "POLAND", "ESTONIA", "LATVIA", "LITHUANIA", "DACH"];
+const WORDS = ["NORDSHUFFLE", "NORWEGIAN BLUES", "AMERICANA & ROOTS", "POLAND", "ESTONIA", "LATVIA", "LITHUANIA", "CZECHIA", "SLOVAKIA", "DACH"];
 
 export function Marquee({ reverse = false, outline = false }: { reverse?: boolean; outline?: boolean }) {
   const row = WORDS.flatMap((w, i) => [

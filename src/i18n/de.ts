@@ -4,7 +4,7 @@ export const de: Dict = {
   langName: "Deutsch",
   nav: { home: "Start", bands: "Bands", about: "Über uns", join: "Mitmachen", menu: "Menü", close: "Schließen", language: "Sprache", skip: "Zum Inhalt springen" },
   meta: {
-    home: { title: "Nordshuffle — Norwegischer Blues & Roots direkt auf Ihre Bühne", desc: "Norwegische Blues-, Bluesrock-, Americana- und Roots-Bands für Clubs und Festivals in Polen, im Baltikum und im deutschsprachigen Raum. Sprich direkt mit den Bands." },
+    home: { title: "Nordshuffle — Norwegischer Blues & Roots direkt auf Ihre Bühne", desc: "Norwegische Blues-, Bluesrock-, Americana- und Roots-Bands für Clubs und Festivals in Polen, im Baltikum, in Tschechien, der Slowakei und im deutschsprachigen Raum. Sprich direkt mit den Bands." },
     bands: { title: "Bands — Nordshuffle", desc: "Norwegische Blues-, Bluesrock-, Americana- und Roots-Bands für Clubs und Festivals. Filtere nach Bühnenart, Genre, Besetzung und Verfügbarkeit 2027." },
     about: { title: "Über uns — Nordshuffle", desc: "Nordshuffle wird von Kjell Mersland betrieben, einem Norweger in Gąbin (Polen), der norwegische Blues- und Roots-Bands mit Veranstaltern verbindet." },
     join: { title: "Mitmachen & Kontakt — Nordshuffle", desc: "Norwegische Band? Erzähl mir von eurer Musik. Club- oder Festivalveranstalter? Erfahre von neuen Bands." },
@@ -18,7 +18,7 @@ export const de: Dict = {
     heroCta2: "So funktioniert's",
     whatKicker: "Hallo, ich bin Kjell",
     whatTitle: "Was hält dein Publikum bis zum letzten Song?",
-    whatBody1: "Für mich ist es immer dasselbe: eine Band, die es ernst meint, ob im Raum achtzig Leute stehen oder auf dem Gelände achttausend. Norwegen hat eine leise, eigensinnige Blues- und Roots-Szene: kraftvollen Bluesrock, Americana, die klingt, als wäre sie weit weg von den Fjorden aufgewachsen, und Roots-Musik so schlicht, wie sie gemeint ist. Viele dieser Bands haben noch nie in Polen, im Baltikum oder im deutschsprachigen Raum gespielt.",
+    whatBody1: "Für mich ist es immer dasselbe: eine Band, die es ernst meint, ob im Raum achtzig Leute stehen oder auf dem Gelände achttausend. Norwegen hat eine leise, eigensinnige Blues- und Roots-Szene: kraftvollen Bluesrock, Americana, die klingt, als wäre sie weit weg von den Fjorden aufgewachsen, und Roots-Musik so schlicht, wie sie gemeint ist. Viele dieser Bands haben noch nie in Polen, im Baltikum, in Tschechien, der Slowakei oder im deutschsprachigen Raum gespielt. Die Bühnen liegen nah genug beieinander, dass aus ein paar Terminen eine richtige Tour werden kann.",
     whatBody2: "Also höre ich zu, gehe auf Konzerte und stelle hier die Bands vor, an die ich glaube. Wenn eine zu deiner Bühne passt, sprichst du direkt mit ihr. Ich bin keine Booking-Agentur und stehe nicht dazwischen.",
     whatPoints: ["Kompakte Setups und flexible Sets für Clubs", "Volle Bühnenshow und längere Sets für Festivals", "Vom Bluesrock mit voller Band bis zu schlichtem Roots", "Du sprichst direkt mit der Band"],
     featuredTitle: "Bands, die du hören solltest",
@@ -31,7 +31,7 @@ export const de: Dict = {
     finalOrgBody: "Clubabend oder Festivalwochenende, vielleicht ist eine dieser Bands genau das, was gefehlt hat. Hör rein und schau, wie es sich anfühlt.",
     finalOrgCta: "Reinhören",
     finalBandTitle: "Spielst du in einer norwegischen Band?",
-    finalBandBody: "Neugierig, in Polen, im Baltikum oder im deutschsprachigen Raum zu spielen? Ich würde eure Musik gern hören.",
+    finalBandBody: "Neugierig, in Polen, im Baltikum, in Tschechien, der Slowakei oder im deutschsprachigen Raum zu spielen? Ich würde eure Musik gern hören.",
     finalBandCta: "Erzählt mir von euch",
   },
   bands: {
@@ -124,7 +124,7 @@ export const de: Dict = {
   join: {
     kicker: "Sag Hallo",
     title: "Erzählt mir von eurer Band",
-    intro: "Ihr seid eine norwegische Blues-, Bluesrock-, Americana- oder Roots-Band und neugierig auf Konzerte in Polen, im Baltikum oder im deutschsprachigen Raum? Ich würde gern hören, was ihr macht. Ein paar Zeilen reichen.",
+    intro: "Ihr seid eine norwegische Blues-, Bluesrock-, Americana- oder Roots-Band und neugierig auf Konzerte in Polen, im Baltikum, in Tschechien, der Slowakei oder im deutschsprachigen Raum? Ich würde gern hören, was ihr macht. Ein paar Zeilen reichen.",
     formTitle: "Über eure Band",
     bandName: "Bandname",
     contactPerson: "Dein Name",

@@ -4,7 +4,7 @@ export const et: Dict = {
   langName: "Eesti",
   nav: { home: "Avaleht", bands: "Bändid", about: "Meist", join: "Liitu", menu: "Menüü", close: "Sulge", language: "Keel", skip: "Mine sisu juurde" },
   meta: {
-    home: { title: "Nordshuffle — Norra blues ja roots otse sinu lavale", desc: "Norra blues-, bluesrock-, americana- ja roots-bändid klubidele ja festivalidele Poolas, Baltimaades ja saksakeelsetes riikides. Räägi otse bändidega." },
+    home: { title: "Nordshuffle — Norra blues ja roots otse sinu lavale", desc: "Norra blues-, bluesrock-, americana- ja roots-bändid klubidele ja festivalidele Poolas, Baltimaades, Tšehhis, Slovakkias ja saksakeelsetes riikides. Räägi otse bändidega." },
     bands: { title: "Bändid — Nordshuffle", desc: "Norra blues-, bluesrock-, americana- ja roots-bändid klubidele ja festivalidele. Filtreeri lava tüübi, žanri, koosseisu ja 2027. aasta saadavuse järgi." },
     about: { title: "Meist — Nordshuffle", desc: "Nordshuffle'i veab Kjell Mersland, Poolas Gąbinis elav norralane, kes viib Norra blues- ja roots-bändid kokku korraldajatega." },
     join: { title: "Liitu ja võta ühendust — Nordshuffle", desc: "Norra bänd? Räägi mulle oma muusikast. Klubi- või festivalikorraldaja? Kuule uutest bändidest." },
@@ -18,7 +18,7 @@ export const et: Dict = {
     heroCta2: "Kuidas see käib",
     whatKicker: "Tere, mina olen Kjell",
     whatTitle: "Mis paneks su publiku viimase loo lõpuni jääma?",
-    whatBody1: "Minu jaoks on see alati sama: bänd, kes mõtleb seda tõsiselt, olgu saalis kaheksakümmend inimest või platsil kaheksa tuhat. Norras on vaikne ja kangekaelne blues- ja roots-skeene: jõuline bluesrock, americana, mis kõlab, nagu oleks see üles kasvanud fjordidest kaugel, ja roots-muusika nii lihtsalt, nagu see on mõeldud. Paljud neist bändidest pole kunagi mänginud Poolas, Baltimaades ega saksakeelsetes riikides.",
+    whatBody1: "Minu jaoks on see alati sama: bänd, kes mõtleb seda tõsiselt, olgu saalis kaheksakümmend inimest või platsil kaheksa tuhat. Norras on vaikne ja kangekaelne blues- ja roots-skeene: jõuline bluesrock, americana, mis kõlab, nagu oleks see üles kasvanud fjordidest kaugel, ja roots-muusika nii lihtsalt, nagu see on mõeldud. Paljud neist bändidest pole kunagi mänginud Poolas, Baltimaades, Tšehhis, Slovakkias ega saksakeelsetes riikides. Need lavad on üksteisele piisavalt lähedal, et paarist kontserdist saab korraliku tuuri.",
     whatBody2: "Nii et ma kuulan, käin kontsertidel ja panen siia bändid, kellesse ma usun. Kui mõni sobib sinu lavale, räägid temaga otse. Ma ei ole bookingu-agentuur ega seisa vahel.",
     whatPoints: ["Kompaktsed komplektid ja paindlikud setid klubidele", "Täislavashow ja pikemad setid festivalidele", "Täiskoosseisuga bluesrockist kuni hõreda roots-muusikani", "Räägid otse bändiga"],
     featuredTitle: "Bändid, keda tasub kuulata",
@@ -31,7 +31,7 @@ export const et: Dict = {
     finalOrgBody: "Klubiõhtu või festivalinädalavahetus, võib-olla on üks neist bändidest just see, mis puudu on olnud. Kuula ja vaata, kuidas tundub.",
     finalOrgCta: "Kuula",
     finalBandTitle: "Mängid Norra bändis?",
-    finalBandBody: "Huvitab mängimine Poolas, Baltimaades või saksakeelsetes riikides? Kuulaksin hea meelega teie muusikat.",
+    finalBandBody: "Huvitab mängimine Poolas, Baltimaades, Tšehhis, Slovakkias või saksakeelsetes riikides? Kuulaksin hea meelega teie muusikat.",
     finalBandCta: "Rääkige mulle endast",
   },
   bands: {
@@ -124,7 +124,7 @@ export const et: Dict = {
   join: {
     kicker: "Ütle tere",
     title: "Rääkige mulle oma bändist",
-    intro: "Olete Norra blues-, bluesrock-, americana- või roots-bänd ja huvitab esinemine Poolas, Baltimaades või saksakeelsetes riikides? Kuulaksin hea meelega, mida teete. Paar rida on täiesti piisav.",
+    intro: "Olete Norra blues-, bluesrock-, americana- või roots-bänd ja huvitab esinemine Poolas, Baltimaades, Tšehhis, Slovakkias või saksakeelsetes riikides? Kuulaksin hea meelega, mida teete. Paar rida on täiesti piisav.",
     formTitle: "Teie bändist",
     bandName: "Bändi nimi",
     contactPerson: "Sinu nimi",

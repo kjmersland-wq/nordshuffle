@@ -10,7 +10,7 @@ export type Localized = { en: string } & Partial<Record<Exclude<Lang, "en">, str
 // Focus: blues, blues rock, Americana and roots. Keep it to these four.
 export type GenreKey = "blues" | "bluesrock" | "americana" | "roots";
 export type Venue = "club" | "festival";
-export type Region = "PL" | "BALTICS" | "DACH";
+export type Region = "PL" | "BALTICS" | "CZSK" | "DACH";
 
 export type Photo = {
   id: string;
@@ -99,7 +99,7 @@ export const bands: Band[] = [
     awards: ["Award Name (placeholder)"],
     availability: [
       { from: 3, to: 4, regions: ["DACH"] },
-      { from: 6, to: 8, regions: ["PL", "BALTICS", "DACH"] },
+      { from: 6, to: 8, regions: ["PL", "BALTICS", "CZSK", "DACH"] },
       { from: 10, to: 11, regions: ["PL", "BALTICS"] },
     ],
     contactEmail: "band@example.com",

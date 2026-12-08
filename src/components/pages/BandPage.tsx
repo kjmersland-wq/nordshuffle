@@ -11,7 +11,7 @@ import { Marquee } from "@/components/site/Marquee";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-const REGION_LABEL = { PL: "Poland", BALTICS: "Baltics", DACH: "DACH" } as const;
+const REGION_LABEL = { PL: "Poland", BALTICS: "Baltics", CZSK: "CZ/SK", DACH: "DACH" } as const;
 
 function mailto(band: Band, lang: Lang) {
   const d = t(lang).band;

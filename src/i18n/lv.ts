@@ -4,7 +4,7 @@ export const lv: Dict = {
   langName: "Latviešu",
   nav: { home: "Sākums", bands: "Grupas", about: "Par mums", join: "Pievienoties", menu: "Izvēlne", close: "Aizvērt", language: "Valoda", skip: "Pāriet uz saturu" },
   meta: {
-    home: { title: "Nordshuffle — Norvēģijas blūzs un rūtss tieši uz tavas skatuves", desc: "Norvēģijas blūza, blūzroka, americana un roots grupas klubiem un festivāliem Polijā, Baltijā un vāciski runājošajās valstīs. Runā tieši ar grupām." },
+    home: { title: "Nordshuffle — Norvēģijas blūzs un rūtss tieši uz tavas skatuves", desc: "Norvēģijas blūza, blūzroka, americana un roots grupas klubiem un festivāliem Polijā, Baltijā, Čehijā, Slovākijā un vāciski runājošajās valstīs. Runā tieši ar grupām." },
     bands: { title: "Grupas — Nordshuffle", desc: "Norvēģijas blūza, blūzroka, americana un roots grupas klubiem un festivāliem. Filtrē pēc vietas veida, žanra, sastāva un pieejamības 2027. gadā." },
     about: { title: "Par mums — Nordshuffle", desc: "Nordshuffle vada Kjells Mersland, norvēģis, kurš dzīvo Gombiņā, Polijā, un savieno Norvēģijas blūza un roots grupas ar organizatoriem." },
     join: { title: "Pievienojies un sazinies — Nordshuffle", desc: "Norvēģijas grupa? Pastāsti man par savu mūziku. Kluba vai festivāla organizators? Uzzini par jaunām grupām." },
@@ -18,7 +18,7 @@ export const lv: Dict = {
     heroCta2: "Kā tas notiek",
     whatKicker: "Sveiki, es esmu Kjells",
     whatTitle: "Kas liktu tavai publikai palikt līdz pēdējai dziesmai?",
-    whatBody1: "Man tas vienmēr ir viens un tas pats: grupa, kas spēlē no sirds, vienalga, vai zālē ir astoņdesmit cilvēku vai laukumā astoņi tūkstoši. Norvēģijā ir klusa, spītīga blūza un roots skatuve: spēcīgs blūzroks, americana, kas skan tā, it kā būtu uzaugusi tālu no fjordiem, un roots mūzika tik vienkārša, kādai tai jābūt. Daudzas no šīm grupām nekad nav spēlējušas Polijā, Baltijā vai vāciski runājošajās valstīs.",
+    whatBody1: "Man tas vienmēr ir viens un tas pats: grupa, kas spēlē no sirds, vienalga, vai zālē ir astoņdesmit cilvēku vai laukumā astoņi tūkstoši. Norvēģijā ir klusa, spītīga blūza un roots skatuve: spēcīgs blūzroks, americana, kas skan tā, it kā būtu uzaugusi tālu no fjordiem, un roots mūzika tik vienkārša, kādai tai jābūt. Daudzas no šīm grupām nekad nav spēlējušas Polijā, Baltijā, Čehijā, Slovākijā vai vāciski runājošajās valstīs. Šīs skatuves ir pietiekami tuvu viena otrai, lai no dažiem koncertiem sanāktu īsta turneja.",
     whatBody2: "Tāpēc es klausos, eju uz koncertiem un lieku šeit grupas, kurām ticu. Ja kāda der tavai skatuvei, tu runā ar to tieši. Es neesmu booking aģentūra un nestāvu pa vidu.",
     whatPoints: ["Kompakti komplekti un elastīgi seti klubiem", "Pilns skatuves šovs un garāki seti festivāliem", "No pilna sastāva blūzroka līdz vienkāršam, akustiskam roots", "Tu runā tieši ar grupu"],
     featuredTitle: "Grupas, kuras vērts dzirdēt",
@@ -31,7 +31,7 @@ export const lv: Dict = {
     finalOrgBody: "Kluba vakars vai festivāla nedēļas nogale, varbūt kāda no šīm grupām ir tieši tas, kā pietrūka. Paklausies un sajūti.",
     finalOrgCta: "Paklausies",
     finalBandTitle: "Spēlē Norvēģijas grupā?",
-    finalBandBody: "Interesē spēlēt Polijā, Baltijā vai vāciski runājošajās valstīs? Labprāt paklausītos jūsu mūziku.",
+    finalBandBody: "Interesē spēlēt Polijā, Baltijā, Čehijā, Slovākijā vai vāciski runājošajās valstīs? Labprāt paklausītos jūsu mūziku.",
     finalBandCta: "Pastāstiet par sevi",
   },
   bands: {
@@ -124,7 +124,7 @@ export const lv: Dict = {
   join: {
     kicker: "Pasveicini",
     title: "Pastāstiet man par savu grupu",
-    intro: "Esat Norvēģijas blūza, blūzroka, americana vai roots grupa, un jūs interesē koncerti Polijā, Baltijā vai vāciski runājošajās valstīs? Labprāt dzirdētu, ko jūs darāt. Pietiek ar dažām rindiņām.",
+    intro: "Esat Norvēģijas blūza, blūzroka, americana vai roots grupa, un jūs interesē koncerti Polijā, Baltijā, Čehijā, Slovākijā vai vāciski runājošajās valstīs? Labprāt dzirdētu, ko jūs darāt. Pietiek ar dažām rindiņām.",
     formTitle: "Par jūsu grupu",
     bandName: "Grupas nosaukums",
     contactPerson: "Tavs vārds",

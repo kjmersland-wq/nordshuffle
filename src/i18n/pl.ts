@@ -4,7 +4,7 @@ export const pl: Dict = {
   langName: "Polski",
   nav: { home: "Start", bands: "Zespoły", about: "O nas", join: "Dołącz", menu: "Menu", close: "Zamknij", language: "Język", skip: "Przejdź do treści" },
   meta: {
-    home: { title: "Nordshuffle — norweski blues i roots prosto na Twoją scenę", desc: "Norweskie zespoły bluesowe, bluesrockowe, americana i roots dla klubów i festiwali w Polsce, krajach bałtyckich i niemieckojęzycznych. Rozmawiasz bezpośrednio z zespołem." },
+    home: { title: "Nordshuffle — norweski blues i roots prosto na Twoją scenę", desc: "Norweskie zespoły bluesowe, bluesrockowe, americana i roots dla klubów i festiwali w Polsce, krajach bałtyckich, Czechach, na Słowacji i w krajach niemieckojęzycznych. Rozmawiasz bezpośrednio z zespołem." },
     bands: { title: "Zespoły — Nordshuffle", desc: "Norweskie zespoły bluesowe, bluesrockowe, americana i roots dla klubów i festiwali. Filtruj według rodzaju sceny, gatunku, składu i dostępności w 2027." },
     about: { title: "O nas — Nordshuffle", desc: "Nordshuffle prowadzi Kjell Mersland, Norweg mieszkający w Gąbinie, który łączy norweskie zespoły bluesowe i roots z organizatorami." },
     join: { title: "Dołącz i kontakt — Nordshuffle", desc: "Norweski zespół? Opowiedz mi o swojej muzyce. Organizujesz koncerty w klubie lub festiwal? Dowiedz się o nowych zespołach." },
@@ -18,7 +18,7 @@ export const pl: Dict = {
     heroCta2: "Jak to działa",
     whatKicker: "Cześć, jestem Kjell",
     whatTitle: "Co sprawi, że publiczność zostanie do ostatniego utworu?",
-    whatBody1: "Dla mnie zawsze chodzi o to samo: o zespół, który gra na serio, czy w sali jest osiemdziesiąt osób, czy na polu osiem tysięcy. Norwegia ma cichą, upartą scenę bluesa i roots: mocny blues rock, americanę, która brzmi, jakby dorastała daleko od fiordów, i roots grany tak prosto, jak powinien brzmieć. Wiele z tych zespołów nigdy nie grało w Polsce, krajach bałtyckich ani w krajach niemieckojęzycznych.",
+    whatBody1: "Dla mnie zawsze chodzi o to samo: o zespół, który gra na serio, czy w sali jest osiemdziesiąt osób, czy na polu osiem tysięcy. Norwegia ma cichą, upartą scenę bluesa i roots: mocny blues rock, americanę, która brzmi, jakby dorastała daleko od fiordów, i roots grany tak prosto, jak powinien brzmieć. Wiele z tych zespołów nigdy nie grało w Polsce, krajach bałtyckich, Czechach, na Słowacji ani w krajach niemieckojęzycznych. Te sceny leżą na tyle blisko siebie, że z kilku koncertów da się ułożyć prawdziwą trasę.",
     whatBody2: "Więc słucham, chodzę na koncerty i pokazuję tu zespoły, w które wierzę. Jeśli któryś pasuje do Twojej sceny, rozmawiasz z nim bezpośrednio. Nie jestem agencją bookingową i nie stoję pomiędzy.",
     whatPoints: ["Kompaktowe zestawy i elastyczne sety dla klubów", "Pełne show i dłuższe sety dla festiwali", "Od blues rocka z pełnym składem po surowy, akustyczny roots", "Rozmawiasz bezpośrednio z zespołem"],
     featuredTitle: "Zespoły, które warto usłyszeć",
@@ -31,7 +31,7 @@ export const pl: Dict = {
     finalOrgBody: "Wieczór w klubie czy festiwalowy weekend, może któregoś z tych zespołów właśnie brakowało. Posłuchaj i zobacz, jak to brzmi.",
     finalOrgCta: "Posłuchaj",
     finalBandTitle: "Grasz w norweskim zespole?",
-    finalBandBody: "Ciekawi Was granie w Polsce, krajach bałtyckich lub niemieckojęzycznych? Chętnie posłucham Waszej muzyki.",
+    finalBandBody: "Ciekawi Was granie w Polsce, krajach bałtyckich, Czechach, na Słowacji lub w krajach niemieckojęzycznych? Chętnie posłucham Waszej muzyki.",
     finalBandCta: "Opowiedzcie o sobie",
   },
   bands: {
@@ -124,7 +124,7 @@ export const pl: Dict = {
   join: {
     kicker: "Przywitaj się",
     title: "Opowiedzcie mi o swoim zespole",
-    intro: "Gracie norweskiego bluesa, blues rocka, americanę albo roots i ciekawi Was granie w Polsce, krajach bałtyckich lub niemieckojęzycznych? Chętnie posłucham, co robicie. Kilka zdań wystarczy.",
+    intro: "Gracie norweskiego bluesa, blues rocka, americanę albo roots i ciekawi Was granie w Polsce, krajach bałtyckich, Czechach, na Słowacji lub w krajach niemieckojęzycznych? Chętnie posłucham, co robicie. Kilka zdań wystarczy.",
     formTitle: "O Waszym zespole",
     bandName: "Nazwa zespołu",
     contactPerson: "Imię i nazwisko",

@@ -9,6 +9,7 @@
 import MIGRATION_1 from "../../migrations/0001_init.sql?raw";
 import MIGRATION_2 from "../../migrations/0002_contacts.sql?raw";
 import CONTACTS_SQL from "../../seed/contacts.sql?raw";
+import CZ_SK_SQL from "../../seed/cz-sk.sql?raw";
 import SEED_SQL from "../../seed/seed.sql?raw";
 
 export type Param = string | number | null;
@@ -25,7 +26,7 @@ export interface D1Like {
   batch(statements: D1Statement[]): Promise<unknown>;
 }
 
-export const SCHEMA_VERSION = "2";
+export const SCHEMA_VERSION = "3";
 
 export class Db {
   constructor(readonly d1: D1Like) {}
@@ -109,6 +110,7 @@ async function migrate(db: Db): Promise<void> {
   const stmts: string[] = [];
   if (current < 1) stmts.push(...splitSql(MIGRATION_1), ...splitSql(SEED_SQL));
   if (current < 2) stmts.push(...splitSql(MIGRATION_2), ...splitSql(CONTACTS_SQL));
+  if (current < 3) stmts.push(...splitSql(CZ_SK_SQL));
   stmts.push(
     `INSERT INTO admin_meta (key, value) VALUES ('schema', '${SCHEMA_VERSION}') ` +
       "ON CONFLICT(key) DO UPDATE SET value = excluded.value",

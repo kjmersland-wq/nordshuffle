@@ -48,30 +48,53 @@ console.log(`Skrev seed/seed.sql (${rows.length} arrangører)`);
 // Tomme felt i CSV-en overskriver ikke det som står fra før.
 const VERIFIED = "2026-12-08";
 const vts = `${VERIFIED} 00:00:00`;
-const contacts = readCsv("seed/verified-contacts.csv");
 const keep = (col, v) => `COALESCE(NULLIF(${q(v)}, ''), ${col})`;
-const out2 = [
-  "-- Generert av scripts/build-seed.mjs fra seed/verified-contacts.csv. Ikke rediger for hånd.",
-  `-- ${contacts.length} verifiserte kontakter (${VERIFIED}).`,
-];
-for (const r of contacts) {
-  const c = r.country.toUpperCase();
-  const match = `country = ${q(c)} AND name = ${q(r.name)}`;
-  const email = r.email.toLowerCase();
-  const alt = r.alt_email.toLowerCase();
-  out2.push(
-    `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ` +
-      `'Kontaktinfo oppdatert fra verifisert liste.' FROM organizers WHERE ${match} AND ` +
-      `(email != ${q(email)} OR alt_email != ${keep("alt_email", alt)} OR website != ${keep("website", r.website)} OR facebook != ${keep("facebook", r.facebook)});`,
-    `UPDATE organizers SET email = ${q(email)}, alt_email = ${keep("alt_email", alt)}, ` +
-      `website = ${keep("website", r.website)}, facebook = ${keep("facebook", r.facebook)}, ` +
-      `city = ${keep("city", r.city)}, verified = ${q(VERIFIED)} WHERE ${match};`,
-    "INSERT INTO organizers (country, type, name, city, website, email, alt_email, facebook, verified, language, status, created_at, updated_at) " +
-      `SELECT ${[c, r.type, r.name, r.city, r.website, email, alt, r.facebook, VERIFIED, LANG[c] || "en"].map(q).join(", ")}, 'ny', ${q(vts)}, ${q(vts)} ` +
-      `WHERE NOT EXISTS (SELECT 1 FROM organizers WHERE ${match});`,
-    `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', 'Lagt til fra verifisert liste.' ` +
-      `FROM organizers WHERE ${match} AND created_at = ${q(vts)} AND NOT EXISTS (SELECT 1 FROM events e WHERE e.organizer_id = organizers.id);`,
-  );
+
+// verified: dato for verifiserte lister, "" for lister som ikke er sjekket (da røres ikke
+// verified-feltet på eksisterende rader).
+function buildContacts({ csv, sql, verified, updatedText, addedText }) {
+  const contacts = readCsv(csv);
+  const out = [
+    `-- Generert av scripts/build-seed.mjs fra ${csv}. Ikke rediger for hånd.`,
+    `-- ${contacts.length} kontakter (${verified ? "verifisert " + verified : "ikke verifisert"}).`,
+  ];
+  for (const r of contacts) {
+    const c = r.country.toUpperCase();
+    const match = `country = ${q(c)} AND name = ${q(r.name)}`;
+    const email = r.email.toLowerCase();
+    const alt = r.alt_email.toLowerCase();
+    const setVerified = verified ? `, verified = ${q(verified)}` : "";
+    out.push(
+      `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ` +
+        `${q(updatedText)} FROM organizers WHERE ${match} AND ` +
+        `(email != ${q(email)} OR alt_email != ${keep("alt_email", alt)} OR website != ${keep("website", r.website)} OR facebook != ${keep("facebook", r.facebook)});`,
+      `UPDATE organizers SET email = ${q(email)}, alt_email = ${keep("alt_email", alt)}, ` +
+        `website = ${keep("website", r.website)}, facebook = ${keep("facebook", r.facebook)}, ` +
+        `city = ${keep("city", r.city)}${setVerified} WHERE ${match};`,
+      "INSERT INTO organizers (country, type, name, city, website, email, alt_email, facebook, verified, language, status, created_at, updated_at) " +
+        `SELECT ${[c, r.type, r.name, r.city, r.website, email, alt, r.facebook, verified, LANG[c] || "en"].map(q).join(", ")}, 'ny', ${q(vts)}, ${q(vts)} ` +
+        `WHERE NOT EXISTS (SELECT 1 FROM organizers WHERE ${match});`,
+      `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ${q(addedText)} ` +
+        `FROM organizers WHERE ${match} AND created_at = ${q(vts)} AND NOT EXISTS (SELECT 1 FROM events e WHERE e.organizer_id = organizers.id);`,
+    );
+  }
+  writeFileSync(join(ROOT, sql), out.join("\n") + "\n");
+  console.log(`Skrev ${sql} (${contacts.length} kontakter)`);
 }
-writeFileSync(join(ROOT, "seed/contacts.sql"), out2.join("\n") + "\n");
-console.log(`Skrev seed/contacts.sql (${contacts.length} kontakter)`);
+
+buildContacts({
+  csv: "seed/verified-contacts.csv",
+  sql: "seed/contacts.sql",
+  verified: VERIFIED,
+  updatedText: "Kontaktinfo oppdatert fra verifisert liste.",
+  addedText: "Lagt til fra verifisert liste.",
+});
+
+// ---- Tsjekkia og Slovakia (seed/cz-sk-contacts.csv → seed/cz-sk.sql), ikke verifisert ennå ----
+buildContacts({
+  csv: "seed/cz-sk-contacts.csv",
+  sql: "seed/cz-sk.sql",
+  verified: "",
+  updatedText: "Kontaktinfo oppdatert fra CZ/SK-listen.",
+  addedText: "Lagt til fra CZ/SK-listen (ikke verifisert).",
+});

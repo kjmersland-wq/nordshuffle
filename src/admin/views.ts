@@ -299,6 +299,7 @@ export const CONTACT_GROUPS: [string, string, string[]][] = [
   ["pl", "Polen", ["PL"]],
   ["baltikum", "Baltikum", ["EE", "LV", "LT"]],
   ["dach", "Tyskland, Østerrike og Sveits", ["DE", "AT", "CH"]],
+  ["czsk", "Tsjekkia og Slovakia", ["CZ", "SK"]],
 ];
 
 export function contactsPage(v: View, rows: Organizer[], onlyVerified: boolean): string {

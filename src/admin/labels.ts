@@ -6,6 +6,8 @@ export const COUNTRIES: Record<string, string> = {
   DE: "Tyskland",
   AT: "Østerrike",
   CH: "Sveits",
+  CZ: "Tsjekkia",
+  SK: "Slovakia",
   NO: "Norge",
 };
 export const TYPES: Record<string, string> = {

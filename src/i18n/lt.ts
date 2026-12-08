@@ -4,7 +4,7 @@ export const lt: Dict = {
   langName: "Lietuvių",
   nav: { home: "Pradžia", bands: "Grupės", about: "Apie", join: "Prisijunk", menu: "Meniu", close: "Uždaryti", language: "Kalba", skip: "Pereiti prie turinio" },
   meta: {
-    home: { title: "Nordshuffle — Norvegijos bliuzas ir roots tiesiai į jūsų sceną", desc: "Norvegų bliuzo, bliuzroko, americana ir roots grupės klubams ir festivaliams Lenkijoje, Baltijos ir vokiškai kalbančiose šalyse. Kalbėkis tiesiogiai su grupėmis." },
+    home: { title: "Nordshuffle — Norvegijos bliuzas ir roots tiesiai į jūsų sceną", desc: "Norvegų bliuzo, bliuzroko, americana ir roots grupės klubams ir festivaliams Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ir vokiškai kalbančiose šalyse. Kalbėkis tiesiogiai su grupėmis." },
     bands: { title: "Grupės — Nordshuffle", desc: "Norvegų bliuzo, bliuzroko, americana ir roots grupės klubams ir festivaliams. Filtruok pagal vietos tipą, žanrą, sudėtį ir prieinamumą 2027 m." },
     about: { title: "Apie — Nordshuffle", desc: "Nordshuffle vadovauja Kjell Mersland, Gombine (Lenkija) gyvenantis norvegas, jungiantis Norvegijos bliuzo ir roots grupes su organizatoriais." },
     join: { title: "Prisijunk ir susisiek — Nordshuffle", desc: "Norvegų grupė? Papasakok man apie savo muziką. Klubo ar festivalio organizatorius? Sužinok apie naujas grupes." },
@@ -18,7 +18,7 @@ export const lt: Dict = {
     heroCta2: "Kaip tai vyksta",
     whatKicker: "Labas, aš Kjellas",
     whatTitle: "Kas paskatintų tavo publiką likti iki paskutinės dainos?",
-    whatBody1: "Man tai visada tas pats: grupa, kuri groja nuoširdžiai, nesvarbu, ar salėje aštuoniasdešimt žmonių, ar lauke aštuoni tūkstančiai. Norvegijoje yra tyli, užsispyrusi bliuzo ir roots scena: galingas bliuzrokas, americana, kuri skamba taip, lyg būtų užaugusi toli nuo fjordų, ir roots muzika, grojama taip paprastai, kaip ir turi būti. Daugelis tų grupių niekada negrojo Lenkijoje, Baltijos šalyse ar vokiškai kalbančiose šalyse.",
+    whatBody1: "Man tai visada tas pats: grupa, kuri groja nuoširdžiai, nesvarbu, ar salėje aštuoniasdešimt žmonių, ar lauke aštuoni tūkstančiai. Norvegijoje yra tyli, užsispyrusi bliuzo ir roots scena: galingas bliuzrokas, americana, kuri skamba taip, lyg būtų užaugusi toli nuo fjordų, ir roots muzika, grojama taip paprastai, kaip ir turi būti. Daugelis tų grupių niekada negrojo Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ar vokiškai kalbančiose šalyse. Šios scenos yra pakankamai arti viena kitos, kad iš kelių koncertų susidėtų tikras turas.",
     whatBody2: "Todėl klausausi, einu į koncertus ir pristatau čia grupes, kuriomis tikiu. Jei kuri tinka tavo scenai, kalbiesi su ja tiesiogiai. Nesu koncertų agentūra ir nestoviu per vidurį.",
     whatPoints: ["Kompaktiški komplektai ir lankstūs setai klubams", "Pilnas scenos šou ir ilgesni setai festivaliams", "Nuo pilnos sudėties bliuzroko iki paprasto, akustinio roots", "Kalbiesi tiesiogiai su grupe"],
     featuredTitle: "Grupės, kurias verta išgirsti",
@@ -31,7 +31,7 @@ export const lt: Dict = {
     finalOrgBody: "Klubo vakaras ar festivalio savaitgalis, galbūt kurios nors iš šių grupių ir trūko. Paklausyk ir pajusk.",
     finalOrgCta: "Paklausyk",
     finalBandTitle: "Groji norvegų grupėje?",
-    finalBandBody: "Įdomu groti Lenkijoje, Baltijos ar vokiškai kalbančiose šalyse? Mielai paklausyčiau jūsų muzikos.",
+    finalBandBody: "Įdomu groti Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ar vokiškai kalbančiose šalyse? Mielai paklausyčiau jūsų muzikos.",
     finalBandCta: "Papasakokite apie save",
   },
   bands: {
@@ -124,7 +124,7 @@ export const lt: Dict = {
   join: {
     kicker: "Pasisveikink",
     title: "Papasakokite man apie savo grupę",
-    intro: "Esate norvegų bliuzo, bliuzroko, americana ar roots grupė ir jums įdomu koncertuoti Lenkijoje, Baltijos ar vokiškai kalbančiose šalyse? Mielai išgirsčiau, ką darote. Užtenka kelių eilučių.",
+    intro: "Esate norvegų bliuzo, bliuzroko, americana ar roots grupė ir jums įdomu koncertuoti Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ar vokiškai kalbančiose šalyse? Mielai išgirsčiau, ką darote. Užtenka kelių eilučių.",
     formTitle: "Apie jūsų grupę",
     bandName: "Grupės pavadinimas",
     contactPerson: "Tavo vardas",

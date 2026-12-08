@@ -54,7 +54,7 @@ A hidden admin for outreach to organizers. It is not linked from the site, not i
 
 - **Database:** Cloudflare D1, binding `DB`, name `nordshuffle-db` (`wrangler.jsonc`). Wrangler creates it on deploy when it does not exist. Tables (`migrations/0001_init.sql`) and the 53 seeded organizers (`seed/seed.sql`, built from `seed/organizers.csv` by `node scripts/build-seed.mjs`) are applied automatically on the first request to `/admin`.
   - Manual fallback: in the Cloudflare dashboard, go to Storage & Databases → D1 → Create, and enter the name `nordshuffle-db`.
-- **Contact list:** `/admin/kontakter` is the internal overview of clubs and festivals, grouped as Poland, Baltics and DACH, with email, alternative email, website and Facebook. The verified contacts live in `seed/verified-contacts.csv`.
+- **Contact list:** `/admin/kontakter` is the internal overview of clubs and festivals, grouped as Poland, Baltics, DACH and Czechia/Slovakia, with email, alternative email, website and Facebook. The verified contacts live in `seed/verified-contacts.csv`; the Czech and Slovak contacts (not yet verified) live in `seed/cz-sk-contacts.csv`. Run `node scripts/build-seed.mjs` after editing either file.
   - After editing that file, run `node scripts/build-seed.mjs` to regenerate `seed/contacts.sql`.
   - `seed/contacts.sql` is applied once by schema version 2. It updates contact details and adds missing organizers, and never touches status, history or comments.
 - **Login:** one admin user, no registration. Set two secrets in Cloudflare (Workers & Pages → nordshuffle → Settings → Variables and Secrets → Add → Type *Secret*), then press Deploy:
