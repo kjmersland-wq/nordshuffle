@@ -1,8 +1,14 @@
 // Lagringslag mot Cloudflare D1 (bindingen DB i wrangler.jsonc). I testene brukes en SQLite-variant med samme API.
 //
-// Første gang /admin brukes, kjøres migrations/0001_init.sql (alt er IF NOT EXISTS) og seed/seed.sql
-// (53 arrangører, INSERT ... WHERE NOT EXISTS). Seed kjøres bare én gang, så slettede arrangører kommer ikke tilbake.
-import MIGRATION_SQL from "../../migrations/0001_init.sql?raw";
+// Migreringer kjøres automatisk ved første forespørsel til /admin, hver bare én gang
+// (versjonen lagres i admin_meta):
+//   1: migrations/0001_init.sql + seed/seed.sql (53 arrangører). Seed kjøres bare på en tom database,
+//      så slettede arrangører kommer ikke tilbake.
+//   2: migrations/0002_contacts.sql (alternativ e-post, Facebook, verifisert) + seed/contacts.sql
+//      (verifiserte kontakter: oppdaterer kontaktinfo, legger til manglende, rører ikke status/historikk).
+import MIGRATION_1 from "../../migrations/0001_init.sql?raw";
+import MIGRATION_2 from "../../migrations/0002_contacts.sql?raw";
+import CONTACTS_SQL from "../../seed/contacts.sql?raw";
 import SEED_SQL from "../../seed/seed.sql?raw";
 
 export type Param = string | number | null;
@@ -19,7 +25,7 @@ export interface D1Like {
   batch(statements: D1Statement[]): Promise<unknown>;
 }
 
-export const SCHEMA_VERSION = "1";
+export const SCHEMA_VERSION = "2";
 
 export class Db {
   constructor(readonly d1: D1Like) {}
@@ -98,10 +104,11 @@ async function migrate(db: Db): Promise<void> {
   } catch {
     meta = null; // tabellen finnes ikke ennå
   }
-  if (meta?.value === SCHEMA_VERSION) return;
-  const stmts = splitSql(MIGRATION_SQL);
-  const seeded = meta !== null;
-  if (!seeded) stmts.push(...splitSql(SEED_SQL));
+  const current = meta ? Number(meta.value) || 1 : 0;
+  if (current >= Number(SCHEMA_VERSION)) return;
+  const stmts: string[] = [];
+  if (current < 1) stmts.push(...splitSql(MIGRATION_1), ...splitSql(SEED_SQL));
+  if (current < 2) stmts.push(...splitSql(MIGRATION_2), ...splitSql(CONTACTS_SQL));
   stmts.push(
     `INSERT INTO admin_meta (key, value) VALUES ('schema', '${SCHEMA_VERSION}') ` +
       "ON CONFLICT(key) DO UPDATE SET value = excluded.value",

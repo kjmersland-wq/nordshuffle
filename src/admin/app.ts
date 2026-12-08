@@ -51,6 +51,8 @@ const ORG_FIELDS = [
   "city",
   "website",
   "email",
+  "alt_email",
+  "facebook",
   "contact_person",
   "language",
   "capacity",
@@ -69,6 +71,8 @@ const CSV_FIELDS = [
   "city",
   "website",
   "booking_email",
+  "alt_email",
+  "facebook",
   "contact_person",
   "language",
   "capacity",
@@ -209,6 +213,7 @@ function orgFromForm(get: (k: string) => string): Record<OrgField, string> {
   o.status = has(STATUSES, o.status) ? o.status : "ny";
   o.language = isLang(o.language) ? o.language : (DEFAULT_LANG_BY_COUNTRY[o.country] ?? "en");
   o.email = o.email.toLowerCase();
+  o.alt_email = o.alt_email.toLowerCase();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.next_followup)) o.next_followup = "";
   return o;
 }
@@ -377,13 +382,8 @@ function filters(url: URL): { where: string; params: Param[]; f: V.Filters; quer
   if (f.q) {
     const like = `%${f.q}%`;
     add(
-      "(name LIKE ? OR city LIKE ? OR email LIKE ? OR contact_person LIKE ? OR notes LIKE ? OR genre LIKE ?)",
-      like,
-      like,
-      like,
-      like,
-      like,
-      like,
+      "(name LIKE ? OR city LIKE ? OR email LIKE ? OR alt_email LIKE ? OR contact_person LIKE ? OR notes LIKE ? OR genre LIKE ?)",
+      ...Array<string>(7).fill(like),
     );
   }
   const query = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
@@ -1004,6 +1004,17 @@ const routes: Route[] = [
       return respond("\uFEFF" + lines.join("\r\n") + "\r\n", 200, "text/csv; charset=utf-8", {
         "Content-Disposition": `attachment; filename="arrangorer-${today()}.csv"`,
       });
+    },
+  },
+  {
+    method: "GET",
+    re: /^\/kontakter$/,
+    h: async (c) => {
+      const only = c.url.searchParams.get("verifisert") === "1";
+      const rows = await c.db.all<Organizer>(
+        `SELECT * FROM organizers${only ? " WHERE verified != ''" : ""} ORDER BY verified = '', country, name`,
+      );
+      return page(V.contactsPage(view(c), rows, only));
     },
   },
   { method: "GET", re: /^\/arrangorer\/import$/, h: async (c) => page(V.importPage(view(c))) },

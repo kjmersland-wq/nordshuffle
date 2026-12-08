@@ -8,15 +8,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LANG = { PL: "pl", EE: "et", LV: "lv", LT: "lt", DE: "de", NO: "no" };
+const LANG = { PL: "pl", EE: "et", LV: "lv", LT: "lt", DE: "de", AT: "de", CH: "de", NO: "no" };
 const q = (v) => "'" + String(v).replace(/'/g, "''") + "'";
 
-const lines = readFileSync(join(ROOT, "seed/organizers.csv"), "utf8")
-  .replace(/^﻿/, "")
-  .trim()
-  .split(/\r?\n/);
-const head = lines.shift().split(";");
-const rows = lines.map((l) => Object.fromEntries(l.split(";").map((v, i) => [head[i], v.trim()])));
+function readCsv(file) {
+  const lines = readFileSync(join(ROOT, file), "utf8").replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+  const head = lines.shift().split(";");
+  return lines.map((l) => Object.fromEntries(l.split(";").map((v, i) => [head[i], v.trim()])));
+}
+const rows = readCsv("seed/organizers.csv");
 const ts = "2026-12-07 00:00:00";
 const out = [
   "-- Generert av scripts/build-seed.mjs fra seed/organizers.csv. Ikke rediger for hånd.",
@@ -41,3 +41,37 @@ for (const r of rows) {
 }
 writeFileSync(join(ROOT, "seed/seed.sql"), out.join("\n") + "\n");
 console.log(`Skrev seed/seed.sql (${rows.length} arrangører)`);
+
+// ---- verifiserte kontakter (seed/verified-contacts.csv → seed/contacts.sql) ----
+// Oppdaterer e-post, alternativ e-post, nettside og Facebook for arrangører som finnes (samme land
+// og navn), og legger til de som mangler. Status, historikk og kommentarer røres ikke.
+// Tomme felt i CSV-en overskriver ikke det som står fra før.
+const VERIFIED = "2026-12-08";
+const vts = `${VERIFIED} 00:00:00`;
+const contacts = readCsv("seed/verified-contacts.csv");
+const keep = (col, v) => `COALESCE(NULLIF(${q(v)}, ''), ${col})`;
+const out2 = [
+  "-- Generert av scripts/build-seed.mjs fra seed/verified-contacts.csv. Ikke rediger for hånd.",
+  `-- ${contacts.length} verifiserte kontakter (${VERIFIED}).`,
+];
+for (const r of contacts) {
+  const c = r.country.toUpperCase();
+  const match = `country = ${q(c)} AND name = ${q(r.name)}`;
+  const email = r.email.toLowerCase();
+  const alt = r.alt_email.toLowerCase();
+  out2.push(
+    `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ` +
+      `'Kontaktinfo oppdatert fra verifisert liste.' FROM organizers WHERE ${match} AND ` +
+      `(email != ${q(email)} OR alt_email != ${keep("alt_email", alt)} OR website != ${keep("website", r.website)} OR facebook != ${keep("facebook", r.facebook)});`,
+    `UPDATE organizers SET email = ${q(email)}, alt_email = ${keep("alt_email", alt)}, ` +
+      `website = ${keep("website", r.website)}, facebook = ${keep("facebook", r.facebook)}, ` +
+      `city = ${keep("city", r.city)}, verified = ${q(VERIFIED)} WHERE ${match};`,
+    "INSERT INTO organizers (country, type, name, city, website, email, alt_email, facebook, verified, language, status, created_at, updated_at) " +
+      `SELECT ${[c, r.type, r.name, r.city, r.website, email, alt, r.facebook, VERIFIED, LANG[c] || "en"].map(q).join(", ")}, 'ny', ${q(vts)}, ${q(vts)} ` +
+      `WHERE NOT EXISTS (SELECT 1 FROM organizers WHERE ${match});`,
+    `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', 'Lagt til fra verifisert liste.' ` +
+      `FROM organizers WHERE ${match} AND created_at = ${q(vts)} AND NOT EXISTS (SELECT 1 FROM events e WHERE e.organizer_id = organizers.id);`,
+  );
+}
+writeFileSync(join(ROOT, "seed/contacts.sql"), out2.join("\n") + "\n");
+console.log(`Skrev seed/contacts.sql (${contacts.length} kontakter)`);

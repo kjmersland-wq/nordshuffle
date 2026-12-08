@@ -44,10 +44,19 @@ const mailChip = (status: string): Html =>
 const statusChip = (s: string): Html =>
   html`<span class="chip s-${s}">${label(STATUSES, s)}</span>`;
 const kindLabel = (k: string): string => label(KIND_SHORT, k);
+/** Bare http(s)-lenker blir klikkbare; alt annet vises som tekst. */
+const isHttp = (u: string): boolean => /^https?:\/\/[^\s"'<>]+$/i.test(u);
+const extLink = (u: string, text?: string): Html | string =>
+  isHttp(u)
+    ? html`<a href="${u}" rel="noopener noreferrer nofollow" target="_blank">${text ?? u}</a>`
+    : u;
+const fmtDate = (d: string): string =>
+  /^\d{4}-\d{2}-\d{2}/.test(d) ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : d;
 
 const MENU: [string, string][] = [
   ["", "Oversikt"],
   ["/arrangorer", "Arrangører"],
+  ["/kontakter", "Kontaktliste"],
   ["/utsendelse", "Ny utsendelse"],
   ["/utsendelser", "Utsendelser og kø"],
   ["/band", "Band"],
@@ -284,6 +293,95 @@ function filterForm(action: string, f: Filters, extra: Html | string = ""): Html
   </form>`;
 }
 
+// ---------- intern kontaktliste ----------
+
+export const CONTACT_GROUPS: [string, string, string[]][] = [
+  ["pl", "Polen", ["PL"]],
+  ["baltikum", "Baltikum", ["EE", "LV", "LT"]],
+  ["dach", "Tyskland, Østerrike og Sveits", ["DE", "AT", "CH"]],
+];
+
+export function contactsPage(v: View, rows: Organizer[], onlyVerified: boolean): string {
+  const known = new Set(CONTACT_GROUPS.flatMap(([, , c]) => c));
+  const groups: [string, string, Organizer[]][] = [
+    ...CONTACT_GROUPS.map(([id, title, cs]): [string, string, Organizer[]] => [
+      id,
+      title,
+      rows.filter((o) => cs.includes(o.country)),
+    ]),
+    ["andre", "Andre land", rows.filter((o) => !known.has(o.country))],
+  ];
+  const card = (o: Organizer): Html => html`<article class="contact">
+    <div class="contact-head">
+      <h3><a href="${A}/arrangorer/${o.id}">${o.name}</a></h3>
+      ${statusChip(o.status)}
+    </div>
+    <p class="muted small">
+      ${[label(TYPES, o.type), o.city, label(COUNTRIES, o.country)].filter(Boolean).join(" · ")}
+      ${o.verified ? html` · <span class="ok">✓ verifisert ${fmtDate(o.verified)}</span>` : ""}
+    </p>
+    <dl class="facts">
+      <dt>E-post</dt>
+      <dd>
+        ${
+          o.email
+            ? html`<code id="e${o.id}">${o.email}</code>
+              <button type="button" class="link" data-copy="#e${o.id}">Kopier</button>`
+            : html`<span class="muted">mangler</span>`
+        }
+      </dd>
+      ${
+        o.alt_email
+          ? html`<dt>Alternativ</dt>
+            <dd>
+              <code id="a${o.id}">${o.alt_email}</code>
+              <button type="button" class="link" data-copy="#a${o.id}">Kopier</button>
+            </dd>`
+          : ""
+      }
+      ${o.website ? html`<dt>Nettside</dt><dd>${extLink(o.website)}</dd>` : ""}
+      ${o.facebook ? html`<dt>Facebook</dt><dd>${extLink(o.facebook)}</dd>` : ""}
+    </dl>
+    ${
+      o.email
+        ? html`<p class="small"><a href="${A}/arrangorer/${o.id}/henvendelse">Skriv e-post (med reglene)</a></p>`
+        : ""
+    }
+  </article>`;
+  return layout(
+    v,
+    "Kontaktliste",
+    html`<div class="head">
+        <h1>Kontaktliste</h1>
+        <p class="actions">
+          ${
+            onlyVerified
+              ? html`<a class="btn" href="${A}/kontakter">Vis alle</a>`
+              : html`<a class="btn" href="${A}/kontakter?verifisert=1">Bare verifiserte</a>`
+          }
+        </p>
+      </div>
+      <p class="muted">
+        Intern oversikt over klubber og festivaler med kontaktinfo. E-post sendes alltid via
+        «Skriv e-post», så kvote, pauser og avmeldinger gjelder.
+      </p>
+      <nav class="jump">
+        ${groups
+          .filter(([, , list]) => list.length)
+          .map(([id, title, list]) => html`<a href="#${id}">${title} (${list.length})</a>`)}
+      </nav>
+      ${groups
+        .filter(([, , list]) => list.length)
+        .map(
+          ([id, title, list]) => html`<section id="${id}">
+            <h2>${title}</h2>
+            <div class="contacts">${list.map(card)}</div>
+          </section>`,
+        )}
+      ${rows.length ? "" : html`<p class="muted">Ingen kontakter ennå.</p>`}`,
+  );
+}
+
 export function organizersPage(v: View, rows: Organizer[], f: Filters, query: string): string {
   return layout(
     v,
@@ -412,6 +510,13 @@ export function organizerFormPage(
         <label>Nettside <input type="url" name="website" value="${val("website")}" /></label>
         <label>E-post (booking) <input type="email" name="email" value="${val("email")}" /></label>
         <label
+          >Alternativ e-post <input type="email" name="alt_email" value="${val("alt_email")}"
+        /></label>
+        <label
+          >Facebook <input type="url" name="facebook" value="${val("facebook")}"
+            placeholder="https://www.facebook.com/…"
+        /></label>
+        <label
           >Kontaktperson <input name="contact_person" value="${val("contact_person")}"
         /></label>
         <label
@@ -488,8 +593,11 @@ export function organizerPage(
           <dl class="facts">
             ${fact("Type", `${label(TYPES, o.type)} · ${label(COUNTRIES, o.country)}`)}
             ${fact("By", o.city)}
-            ${fact("Nettside", o.website ? html`<a href="${o.website}" rel="noopener noreferrer" target="_blank">${o.website}</a>` : "")}
-            ${fact("E-post", o.email || "mangler")} ${fact("Kontaktperson", o.contact_person)}
+            ${fact("Nettside", extLink(o.website))}
+            ${fact("Facebook", extLink(o.facebook))}
+            ${fact("E-post", o.email || "mangler")} ${fact("Alternativ e-post", o.alt_email)}
+            ${fact("Kontaktperson", o.contact_person)}
+            ${fact("Kontaktinfo verifisert", fmtDate(o.verified))}
             ${fact("Språk", label(LANGS, o.language))} ${fact("Kapasitet", o.capacity)}
             ${fact("Sjanger", o.genre)} ${fact("Festivaldato", o.festival_date)}
             ${fact("Søknadsfrist", o.deadline)} ${fact("Neste oppfølging", o.next_followup)}

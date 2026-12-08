@@ -1,4 +1,5 @@
 // Testhjelpere for /admin: en D1-lik database over node:sqlite og en liten HTTP-klient med cookies.
+import type { Organizer } from "@/admin/types";
 import { DatabaseSync } from "node:sqlite";
 import { handleAdmin } from "@/admin/app";
 import type { D1Like, D1Statement, Param } from "@/admin/db";
@@ -191,14 +192,8 @@ export function draftOf(html: string): { subject: string; body: string; template
   return { subject: unescape(subject), body: unescape(body), template: unescape(template) };
 }
 
-export function org(
-  db: FakeD1,
-  name: string,
-): { id: number; email: string; status: string; language: string } {
-  const o = db.one<{ id: number; email: string; status: string; language: string }>(
-    "SELECT * FROM organizers WHERE name = ?",
-    name,
-  );
+export function org(db: FakeD1, name: string): Organizer {
+  const o = db.one<Organizer>("SELECT * FROM organizers WHERE name = ?", name);
   if (!o) throw new Error(`fant ikke ${name}`);
   return o;
 }

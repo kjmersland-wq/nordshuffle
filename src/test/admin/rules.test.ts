@@ -223,7 +223,7 @@ describe("avmelding", () => {
   it("nei og manglende e-post sperrer", async () => {
     const { c, csrf, db } = await loggedIn();
     expect(
-      (await c.get(`/admin/arrangorer/${org(db, "Rawa Blues Festival").id}/henvendelse`)).text,
+      (await c.get(`/admin/arrangorer/${org(db, "Satyrblues").id}/henvendelse`)).text,
     ).toContain("ingen e-postadresse");
     const o = org(db, "Bluesonalia");
     await c.post(`/admin/arrangorer/${o.id}/svar`, { csrf, reply: "nei", text: "" });

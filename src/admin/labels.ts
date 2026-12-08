@@ -12,6 +12,7 @@ export const TYPES: Record<string, string> = {
   festival: "Festival",
   club: "Klubb",
   both: "Klubb og festival",
+  annet: "Annet (forening, band)",
 };
 
 /** Status for en arrangør. Rekkefølgen er den naturlige gangen. */

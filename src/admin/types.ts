@@ -6,6 +6,9 @@ export interface Organizer {
   city: string;
   website: string;
   email: string;
+  alt_email: string;
+  facebook: string;
+  verified: string;
   contact_person: string;
   language: string;
   capacity: string;
