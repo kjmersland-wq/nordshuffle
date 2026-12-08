@@ -4,7 +4,7 @@ import { COVERED_COUNTRIES, venueEmail, venues } from "@/data/venues";
 
 describe("konsertstedene på kartet", () => {
   it("har ett merke per sted fra kontaktlisten, med riktig e-post", () => {
-    const list = ["seed/contact-list.csv", "seed/contact-list-2.csv"].flatMap((f) =>
+    const list = ["seed/contact-list.csv", "seed/contact-list-2.csv", "seed/contact-list-3.csv"].flatMap((f) =>
       readFileSync(f, "utf8").trim().split(/\r?\n/).slice(1),
     );
     expect(venues).toHaveLength(list.length);

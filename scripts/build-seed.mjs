@@ -163,3 +163,14 @@ buildContacts({
   exact: true,
   list: true,
 });
+
+// ---- Tillegg til kontaktlisten: jazz og blues i Tyskland (ikke verifisert) ----
+buildContacts({
+  csv: "seed/contact-list-3.csv",
+  sql: "seed/contact-list-3.sql",
+  verified: "",
+  updatedText: "Kontaktinfo oppdatert fra tillegg til kontaktlisten.",
+  addedText: "Lagt til i kontaktlisten (tillegg, ikke verifisert).",
+  exact: true,
+  list: true,
+});

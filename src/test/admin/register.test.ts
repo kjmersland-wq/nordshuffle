@@ -6,7 +6,7 @@ import { addBand, backdate, draftOf, loggedIn, msgOf, org, send } from "./helper
 describe("seed og register", () => {
   it("har de 53 arrangørene fra Python-versjonen pluss 9 nye verifiserte, uten gjettede e-poster", async () => {
     const { db } = await loggedIn();
-    expect(db.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(83);
+    expect(db.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(94);
     const byCountry = db.all<{ country: string; n: number }>(
       "SELECT country, COUNT(*) AS n FROM organizers GROUP BY country ORDER BY country",
     );
@@ -21,7 +21,7 @@ describe("seed og register", () => {
     const { c, csrf, db } = await loggedIn();
     await c.post(`/admin/arrangorer/${org(db, "Blues House").id}/slett`, { csrf, confirm: "on" });
     await c.get("/admin");
-    expect(db.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(82);
+    expect(db.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(93);
   });
 
   it("oversikten viser tall per land og type, kø og kvote", async () => {

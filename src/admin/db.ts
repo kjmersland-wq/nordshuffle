@@ -13,6 +13,7 @@ import CONTACTS_SQL from "../../seed/contacts.sql?raw";
 import CZ_SK_SQL from "../../seed/cz-sk.sql?raw";
 import CONTACT_LIST_SQL from "../../seed/contact-list.sql?raw";
 import CONTACT_LIST_2_SQL from "../../seed/contact-list-2.sql?raw";
+import CONTACT_LIST_3_SQL from "../../seed/contact-list-3.sql?raw";
 import SEED_SQL from "../../seed/seed.sql?raw";
 
 export type Param = string | number | null;
@@ -29,7 +30,7 @@ export interface D1Like {
   batch(statements: D1Statement[]): Promise<unknown>;
 }
 
-export const SCHEMA_VERSION = "5";
+export const SCHEMA_VERSION = "6";
 
 export class Db {
   constructor(readonly d1: D1Like) {}
@@ -116,6 +117,7 @@ async function migrate(db: Db): Promise<void> {
   if (current < 3) stmts.push(...splitSql(CZ_SK_SQL));
   if (current < 4) stmts.push(...splitSql(MIGRATION_3), ...splitSql(CONTACT_LIST_SQL));
   if (current < 5) stmts.push(...splitSql(CONTACT_LIST_2_SQL));
+  if (current < 6) stmts.push(...splitSql(CONTACT_LIST_3_SQL));
   stmts.push(
     `INSERT INTO admin_meta (key, value) VALUES ('schema', '${SCHEMA_VERSION}') ` +
       "ON CONFLICT(key) DO UPDATE SET value = excluded.value",

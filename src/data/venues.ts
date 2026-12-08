@@ -1,5 +1,5 @@
 // Konsertsteder på kartet: rene konsertarrangører (klubber og festivaler) i landene vi dekker.
-// Samme liste som den interne kontaktlisten (seed/contact-list.csv og seed/contact-list-2.csv). Koordinatene er byens sentrum.
+// Samme liste som den interne kontaktlisten (seed/contact-list.csv, -2.csv og -3.csv). Koordinatene er byens sentrum.
 // E-post lagres baklengs og settes sammen først når noen klikker, så enkle e-postsamlere ikke
 // finner adressene i HTML-en.
 export type VenueCountry = "PL" | "EE" | "LV" | "LT" | "DE" | "AT" | "CH" | "CZ" | "SK";
@@ -63,6 +63,17 @@ export const venues: Venue[] = [
   { name: "Porgy & Bess Wien", city: "Wien", country: "AT", type: "club", mail: "ta.ygrop@ygrop", web: "https://www.porgy.at/", lat: 48.205, lon: 16.375 },
   { name: "Bluesfestival Falkenstein", city: "Falkenstein", country: "AT", type: "festival", mail: "ta.nietsneklaf-lavitsefseulb@agro", web: "https://www.bluesfestivalfalkenstein.at/", lat: 48.725, lon: 16.577 },
   { name: "Summer Blues Festival", city: "St. Pölten", country: "AT", type: "festival", mail: "ta.seulbremmus@eciffo", web: "https://www.summerblues.at/", lat: 48.225, lon: 15.64 },
+  { name: "Jazzclub Badenscher Hof", city: "Berlin", country: "DE", type: "club", mail: "ed.foh-rehcsnedab@ofni", web: "https://badenscher-hof.de/", lat: 52.484, lon: 13.334 },
+  { name: "b flat Acoustic Music & Jazz Club", city: "Berlin", country: "DE", type: "club", mail: "ed.nilreb-talf-b@liam", web: "https://b-flat-berlin.de/", lat: 52.527, lon: 13.402 },
+  { name: "Jazzhaus Freiburg", city: "Freiburg", country: "DE", type: "club", mail: "ed.suahzzaj@ofni", web: "https://www.jazzhaus.de/", lat: 47.995, lon: 7.846 },
+  { name: "Bielefelder JazzClub", city: "Bielefeld", country: "DE", type: "club", mail: "ed.bulczzaj-redlefeleib@gnikoob", web: "https://www.bielefelder-jazzclub.de/", lat: 52.021, lon: 8.534 },
+  { name: "Jazzkeller Dinkelsbühl", city: "Dinkelsbühl", country: "DE", type: "club", mail: "ed.bkd-rellekzzaj@gnikoob", web: "", lat: 49.069, lon: 10.32 },
+  { name: "Jazzfest Berlin", city: "Berlin", country: "DE", type: "festival", mail: "ed.eleipstsefrenilreb@tsefzzaj", web: "https://www.berlinerfestspiele.de/jazzfest-berlin", lat: 52.5, lon: 13.307 },
+  { name: "Freiburg Blues Festival", city: "Freiburg", country: "DE", type: "festival", mail: "", web: "https://www.freiburg-blues-festival.de/", lat: 48.0, lon: 7.855 },
+  { name: "Jazz & Blues Open Wendelstein", city: "Wendelstein", country: "DE", type: "festival", mail: "ed.nietslednew@renlleos.aerdna", web: "https://www.jazzandbluesopen.de/", lat: 49.352, lon: 11.152 },
+  { name: "Sparda-Bank Blues- und Jazzfestival Bamberg", city: "Bamberg", country: "DE", type: "festival", mail: "ed.grebmab-gnitekramtdats@ofni", web: "https://www.sparda-festival.de/", lat: 49.892, lon: 10.889 },
+  { name: "Internationales Kieler Blues Festival", city: "Kiel", country: "DE", type: "festival", mail: "ed.strecnoc-namreg@stekcit", web: "", lat: 54.323, lon: 10.139 },
+  { name: "Blackforestjazz", city: "Pforzheim", country: "DE", type: "festival", mail: "ed.dlefretso-suahrutluk@ofni", web: "https://www.blackforestjazz.de/", lat: 48.892, lon: 8.695 },
 ];
 
 export const venueEmail = (v: Venue): string => [...v.mail].reverse().join("");
