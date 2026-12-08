@@ -9,6 +9,8 @@ export interface Organizer {
   alt_email: string;
   facebook: string;
   verified: string;
+  /** "1" = står i den interne kontaktlisten (rene konsertarrangører). */
+  in_list: string;
   contact_person: string;
   language: string;
   capacity: string;

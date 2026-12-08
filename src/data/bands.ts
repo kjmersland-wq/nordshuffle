@@ -8,7 +8,7 @@ import type { Lang } from "@/i18n/config";
 
 export type Localized = { en: string } & Partial<Record<Exclude<Lang, "en">, string>>;
 // Focus: blues, blues rock, Americana and roots. Keep it to these four.
-export type GenreKey = "blues" | "bluesrock" | "americana" | "roots";
+export type GenreKey = "blues" | "bluesrock" | "americana" | "roots" | "jazz";
 export type Venue = "club" | "festival";
 export type Region = "PL" | "BALTICS" | "CZSK" | "DACH";
 

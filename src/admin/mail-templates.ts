@@ -108,11 +108,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Hi {kontakt},",
     hi: "Hello,",
     sign: "Best regards,",
-    perm_subject: "Norwegian blues & roots – may I send info?",
+    perm_subject: "Norwegian blues, roots & jazz – may I send info?",
     perm_body:
-      "My name is Kjell Mersland. I'm Norwegian, live in Gąbin, Poland, and run Nordshuffle – a small project that connects Norwegian blues, Americana and roots bands with stages in Poland, the Baltics and the German-speaking countries.\n\nI'm not sure this is relevant for {arrangor} at all, so I'd rather ask first: would it be okay if I sent you a short note with links about one or two bands?\n\nA simple yes or no is perfectly fine.",
+      "My name is Kjell Mersland. I'm Norwegian, live in Gąbin, Poland, and run Nordshuffle – a small project that connects Norwegian blues, Americana, roots and jazz bands with stages in Poland, the Baltics, Czechia, Slovakia and the German-speaking countries.\n\nI'm not sure this is relevant for {arrangor} at all, so I'd rather ask first: would it be okay if I sent you a short note with links about one or two bands?\n\nA simple yes or no is perfectly fine.",
     intro_cold:
-      "My name is Kjell Mersland – through Nordshuffle I connect Norwegian blues, Americana and roots bands with stages in Poland, the Baltics and the German-speaking countries.",
+      "My name is Kjell Mersland – through Nordshuffle I connect Norwegian blues, Americana, roots and jazz bands with stages in Poland, the Baltics, Czechia, Slovakia and the German-speaking countries.",
     intro_yes: "Thank you for letting me send a few details.",
     curious:
       "I'm curious how you usually find the acts for your stage – mostly through agents, or do some come to you directly?",
@@ -123,11 +123,11 @@ export const T: Record<Lang, LangTemplates> = {
     when_none: "next season",
     pitch_subjects: [
       "{band} for {arrangor}?",
-      "{band} – Norwegian blues & roots",
-      "Norwegian blues & roots band",
+      "{band} – Norwegian blues, roots & jazz",
+      "Norwegian blues, roots & jazz band",
     ],
     fu_perm:
-      "Just a gentle reminder about my question from {sist}: would it be okay to send you a short note about a Norwegian blues or roots band?\n\nIf now isn't a good time, just let me know – I won't write again.",
+      "Just a gentle reminder about my question from {sist}: would it be okay to send you a short note about a Norwegian blues, roots or jazz band?\n\nIf now isn't a good time, just let me know – I won't write again.",
     fu_pitch:
       "Just a short follow-up about {band}: did you get a chance to watch the live video? {video}\n\nIf it's not a fit for {arrangor}, that's completely fine – a short \"no\" helps me too, and I won't follow up again.",
     unsub: "Don't want emails from me? Just reply \"unsubscribe\" and I won't contact you again.",
@@ -136,11 +136,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Dzień dobry,",
     hi: "Dzień dobry,",
     sign: "Z pozdrowieniami,",
-    perm_subject: "Norweski blues i roots – czy mogę przesłać info?",
+    perm_subject: "Norweski blues, roots i jazz – czy mogę napisać?",
     perm_body:
-      "Nazywam się Kjell Mersland. Jestem Norwegiem, mieszkam w Gąbinie i prowadzę Nordshuffle – niewielki projekt, który łączy norweskie zespoły bluesowe, rootsowe i americana ze scenami w Polsce, krajach bałtyckich i krajach niemieckojęzycznych.\n\nNie wiem, czy to w ogóle temat dla Państwa, dlatego wolę najpierw zapytać: czy mogę przesłać krótką wiadomość z linkami o jednym lub dwóch zespołach?\n\nWystarczy krótka odpowiedź „tak” lub „nie”.",
+      "Nazywam się Kjell Mersland. Jestem Norwegiem, mieszkam w Gąbinie i prowadzę Nordshuffle – niewielki projekt, który łączy norweskie zespoły bluesowe, rootsowe, americana i jazzowe ze scenami w Polsce, krajach bałtyckich, Czechach, na Słowacji i w krajach niemieckojęzycznych.\n\nNie wiem, czy to w ogóle temat dla Państwa, dlatego wolę najpierw zapytać: czy mogę przesłać krótką wiadomość z linkami o jednym lub dwóch zespołach?\n\nWystarczy krótka odpowiedź „tak” lub „nie”.",
     intro_cold:
-      "Nazywam się Kjell Mersland – w ramach Nordshuffle łączę norweskie zespoły bluesowe, rootsowe i americana ze scenami w Polsce, krajach bałtyckich i krajach niemieckojęzycznych.",
+      "Nazywam się Kjell Mersland – w ramach Nordshuffle łączę norweskie zespoły bluesowe, rootsowe, americana i jazzowe ze scenami w Polsce, krajach bałtyckich, Czechach, na Słowacji i w krajach niemieckojęzycznych.",
     intro_yes: "Dziękuję za zgodę na przesłanie kilku informacji.",
     curious:
       "Jestem ciekaw, jak zwykle wybierają Państwo wykonawców na swoją scenę – głównie przez agencje, czy część zgłasza się bezpośrednio?",
@@ -149,9 +149,12 @@ export const T: Record<Lang, LangTemplates> = {
     close: "Bez żadnej presji – czy mam sprawdzić, czy zespół jest wolny {tid}?",
     when_date: "w terminie {dato}",
     when_none: "w przyszłym sezonie",
-    pitch_subjects: ["{band} – norweski blues i roots", "Norweski zespół bluesowy i roots"],
+    pitch_subjects: [
+      "{band} – norweski blues, roots i jazz",
+      "Norweski zespół bluesowy, roots i jazz",
+    ],
     fu_perm:
-      "Uprzejmie przypominam o moim pytaniu z {sist}: czy mogę przesłać krótką informację o norweskim zespole bluesowym lub rootsowym?\n\nJeśli to nie jest dobry moment, proszę dać znać – nie będę już pisał.",
+      "Uprzejmie przypominam o moim pytaniu z {sist}: czy mogę przesłać krótką informację o norweskim zespole bluesowym, rootsowym lub jazzowym?\n\nJeśli to nie jest dobry moment, proszę dać znać – nie będę już pisał.",
     fu_pitch:
       "Krótko wracam do wiadomości o {band}: czy udało się Państwu obejrzeć wideo na żywo? {video}\n\nJeśli to nie pasuje do Państwa sceny, nic się nie stało – krótkie „nie” też mi pomoże i nie będę już pisał.",
     unsub:
@@ -161,11 +164,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Hallo {kontakt},",
     hi: "Guten Tag,",
     sign: "Viele Grüße",
-    perm_subject: "Norwegischer Blues & Roots – darf ich schreiben?",
+    perm_subject: "Blues, Roots & Jazz aus Norwegen – darf ich?",
     perm_body:
-      "mein Name ist Kjell Mersland. Ich bin Norweger, lebe in Gąbin in Polen und betreibe Nordshuffle – ein kleines Projekt, das norwegische Blues-, Americana- und Rootsbands mit Bühnen in Polen, im Baltikum und im deutschsprachigen Raum zusammenbringt.\n\nIch weiß nicht, ob das für {arrangor} überhaupt passt, deshalb frage ich lieber zuerst: Wäre es in Ordnung, wenn ich Ihnen eine kurze Nachricht mit Links zu ein oder zwei Bands schicke?\n\nEin kurzes Ja oder Nein genügt völlig.",
+      "mein Name ist Kjell Mersland. Ich bin Norweger, lebe in Gąbin in Polen und betreibe Nordshuffle – ein kleines Projekt, das norwegische Blues-, Americana-, Roots- und Jazzbands mit Bühnen in Polen, im Baltikum, in Tschechien, der Slowakei und im deutschsprachigen Raum zusammenbringt.\n\nIch weiß nicht, ob das für {arrangor} überhaupt passt, deshalb frage ich lieber zuerst: Wäre es in Ordnung, wenn ich Ihnen eine kurze Nachricht mit Links zu ein oder zwei Bands schicke?\n\nEin kurzes Ja oder Nein genügt völlig.",
     intro_cold:
-      "mein Name ist Kjell Mersland – über Nordshuffle bringe ich norwegische Blues-, Americana- und Rootsbands auf Bühnen in Polen, im Baltikum und im deutschsprachigen Raum.",
+      "mein Name ist Kjell Mersland – über Nordshuffle bringe ich norwegische Blues-, Americana-, Roots- und Jazzbands auf Bühnen in Polen, im Baltikum, in Tschechien, der Slowakei und im deutschsprachigen Raum.",
     intro_yes: "vielen Dank, dass ich Ihnen ein paar Infos schicken darf.",
     curious:
       "Wie finden Sie normalerweise die Acts für Ihre Bühne – eher über Agenturen, oder kommen manche direkt auf Sie zu?",
@@ -177,12 +180,12 @@ export const T: Record<Lang, LangTemplates> = {
     when_none: "in der nächsten Saison",
     pitch_subjects: [
       "{band} für {arrangor}?",
-      "{band} – Blues & Roots aus Norwegen",
+      "{band} – Blues, Roots & Jazz aus Norwegen",
       "{band} aus Norwegen",
-      "Blues & Roots aus Norwegen",
+      "Blues, Roots & Jazz aus Norwegen",
     ],
     fu_perm:
-      "ich wollte nur kurz an meine Frage vom {sist} erinnern: Darf ich Ihnen eine kurze Info zu einer norwegischen Blues- oder Rootsband schicken?\n\nWenn es gerade nicht passt, sagen Sie einfach Bescheid – dann melde ich mich nicht wieder.",
+      "ich wollte nur kurz an meine Frage vom {sist} erinnern: Darf ich Ihnen eine kurze Info zu einer norwegischen Blues-, Roots- oder Jazzband schicken?\n\nWenn es gerade nicht passt, sagen Sie einfach Bescheid – dann melde ich mich nicht wieder.",
     fu_pitch:
       "nur eine kurze Nachfrage zu {band}: Hatten Sie Gelegenheit, sich das Live-Video anzusehen? {video}\n\nWenn es nicht zu {arrangor} passt, ist das völlig in Ordnung – ein kurzes Nein hilft mir auch, und ich melde mich dann nicht wieder.",
     unsub: "Keine weiteren E-Mails gewünscht? Antworten Sie einfach „abmelden“.",
@@ -191,11 +194,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Hei {kontakt},",
     hi: "Hei,",
     sign: "Vennlig hilsen",
-    perm_subject: "Norsk blues og roots – kan jeg sende litt info?",
+    perm_subject: "Norsk blues, roots og jazz – kan jeg sende info?",
     perm_body:
-      "Jeg heter Kjell Mersland, er norsk, bor i Gąbin i Polen og driver Nordshuffle – et lite prosjekt som kobler norske blues-, americana- og rootsband med scener i Polen, Baltikum og de tyskspråklige landene.\n\nJeg vet ikke om dette er aktuelt for {arrangor} i det hele tatt, så jeg spør heller først: Er det greit at jeg sender en kort melding med lenker til ett eller to band?\n\nEt kort ja eller nei holder lenge.",
+      "Jeg heter Kjell Mersland, er norsk, bor i Gąbin i Polen og driver Nordshuffle – et lite prosjekt som kobler norske blues-, americana-, roots- og jazzband med scener i Polen, Baltikum, Tsjekkia, Slovakia og de tyskspråklige landene.\n\nJeg vet ikke om dette er aktuelt for {arrangor} i det hele tatt, så jeg spør heller først: Er det greit at jeg sender en kort melding med lenker til ett eller to band?\n\nEt kort ja eller nei holder lenge.",
     intro_cold:
-      "Jeg heter Kjell Mersland og kobler norske blues-, americana- og rootsband med scener i Polen, Baltikum og de tyskspråklige landene gjennom Nordshuffle.",
+      "Jeg heter Kjell Mersland og kobler norske blues-, americana-, roots- og jazzband med scener i Polen, Baltikum, Tsjekkia, Slovakia og de tyskspråklige landene gjennom Nordshuffle.",
     intro_yes: "Takk for at jeg fikk sende litt info.",
     curious:
       "Jeg er nysgjerrig på hvordan dere vanligvis finner artistene til scenen – mest via byråer, eller tar noen kontakt direkte?",
@@ -206,11 +209,11 @@ export const T: Record<Lang, LangTemplates> = {
     when_none: "neste sesong",
     pitch_subjects: [
       "{band} til {arrangor}?",
-      "{band} – norsk blues og roots",
-      "Norsk blues- og rootsband",
+      "{band} – norsk blues, roots og jazz",
+      "Norsk blues-, roots- og jazzband",
     ],
     fu_perm:
-      "Bare en vennlig påminnelse om spørsmålet mitt fra {sist}: Er det greit at jeg sender en kort info om et norsk blues- eller rootsband?\n\nPasser det ikke nå, si gjerne fra – da skriver jeg ikke igjen.",
+      "Bare en vennlig påminnelse om spørsmålet mitt fra {sist}: Er det greit at jeg sender en kort info om et norsk blues-, roots- eller jazzband?\n\nPasser det ikke nå, si gjerne fra – da skriver jeg ikke igjen.",
     fu_pitch:
       "Bare en kort oppfølging om {band}: Fikk du sett livevideoen? {video}\n\nHvis det ikke passer for {arrangor}, er det helt i orden – et kort nei hjelper meg også, og da skriver jeg ikke igjen.",
     unsub:
@@ -220,11 +223,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Tere, {kontakt}!",
     hi: "Tere!",
     sign: "Parimate soovidega",
-    perm_subject: "Norra bluus ja roots – kas võin infot saata?",
+    perm_subject: "Norra bluus, roots ja jazz – kas võin kirjutada?",
     perm_body:
-      "Minu nimi on Kjell Mersland. Olen norralane, elan Poolas Gąbinis ja juhin Nordshuffle'it – väikest projekti, mis viib Norra bluusi-, americana- ja roots-bände kokku lavadega Poolas, Baltikumis ja saksakeelsetes riikides.\n\nMa ei tea, kas see teile üldse huvi pakub, seega küsin parem enne: kas sobib, kui saadan teile lühikese kirja linkidega ühe-kahe bändi kohta?\n\nLühike „jah” või „ei” on täiesti piisav.",
+      "Minu nimi on Kjell Mersland. Olen norralane, elan Poolas Gąbinis ja juhin Nordshuffle'it – väikest projekti, mis viib Norra bluusi-, americana-, roots- ja jazzbände kokku lavadega Poolas, Baltikumis, Tšehhis, Slovakkias ja saksakeelsetes riikides.\n\nMa ei tea, kas see teile üldse huvi pakub, seega küsin parem enne: kas sobib, kui saadan teile lühikese kirja linkidega ühe-kahe bändi kohta?\n\nLühike „jah” või „ei” on täiesti piisav.",
     intro_cold:
-      "Minu nimi on Kjell Mersland – Nordshuffle'i kaudu viin Norra bluusi-, americana- ja roots-bände kokku lavadega Poolas, Baltikumis ja saksakeelsetes riikides.",
+      "Minu nimi on Kjell Mersland – Nordshuffle'i kaudu viin Norra bluusi-, americana-, roots- ja jazzbände kokku lavadega Poolas, Baltikumis, Tšehhis, Slovakkias ja saksakeelsetes riikides.",
     intro_yes: "Aitäh, et lubasite mul veidi infot saata.",
     curious:
       "Mind huvitab, kuidas te tavaliselt oma lavale esinejaid leiate – peamiselt agentuuride kaudu või võtavad mõned ka otse ühendust?",
@@ -233,9 +236,9 @@ export const T: Record<Lang, LangTemplates> = {
     close: "Ilma igasuguse surveta – kas uurin, kas bänd on {tid} vaba?",
     when_date: "{dato} paiku",
     when_none: "järgmisel hooajal",
-    pitch_subjects: ["{band} – Norra bluus ja roots", "Norra bluusi- ja roots-bänd"],
+    pitch_subjects: ["{band} – Norra bluus, roots ja jazz", "Norra bluusi-, roots- või jazzbänd"],
     fu_perm:
-      "Tuletan viisakalt meelde oma küsimust ({sist}): kas võin saata lühikese info ühe Norra bluusi- või roots-bändi kohta?\n\nKui praegu ei sobi, andke palun teada – siis ma enam ei kirjuta.",
+      "Tuletan viisakalt meelde oma küsimust ({sist}): kas võin saata lühikese info ühe Norra bluusi-, roots- või jazzbändi kohta?\n\nKui praegu ei sobi, andke palun teada – siis ma enam ei kirjuta.",
     fu_pitch:
       "Lühike järelkiri {band} kohta: kas teil oli võimalust live-videot vaadata? {video}\n\nKui see teie lavale ei sobi, pole midagi – lühike „ei” aitab mind samuti ja ma ei kirjuta enam.",
     unsub:
@@ -245,11 +248,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Labdien, {kontakt}!",
     hi: "Labdien!",
     sign: "Ar cieņu",
-    perm_subject: "Norvēģu blūzs un rūtss – vai drīkstu sūtīt info?",
+    perm_subject: "Norvēģu blūzs, rūtss un džezs – vai drīkstu?",
     perm_body:
-      "Mani sauc Kjell Mersland. Esmu norvēģis, dzīvoju Polijā, Gąbinā, un vadu Nordshuffle – nelielu projektu, kas savieno norvēģu blūza, americana un rūtsa grupas ar skatuvēm Polijā, Baltijā un vāciski runājošajās valstīs.\n\nNezinu, vai tas jums vispār ir aktuāli, tāpēc labāk vispirms pajautāšu: vai drīkstu jums nosūtīt īsu ziņu ar saitēm par vienu vai divām grupām?\n\nPietiek ar īsu „jā” vai „nē”.",
+      "Mani sauc Kjell Mersland. Esmu norvēģis, dzīvoju Polijā, Gąbinā, un vadu Nordshuffle – nelielu projektu, kas savieno norvēģu blūza, americana, rūtsa un džeza grupas ar skatuvēm Polijā, Baltijā, Čehijā, Slovākijā un vāciski runājošajās valstīs.\n\nNezinu, vai tas jums vispār ir aktuāli, tāpēc labāk vispirms pajautāšu: vai drīkstu jums nosūtīt īsu ziņu ar saitēm par vienu vai divām grupām?\n\nPietiek ar īsu „jā” vai „nē”.",
     intro_cold:
-      "Mani sauc Kjell Mersland – ar Nordshuffle palīdzību savienoju norvēģu blūza, americana un rūtsa grupas ar skatuvēm Polijā, Baltijā un vāciski runājošajās valstīs.",
+      "Mani sauc Kjell Mersland – ar Nordshuffle palīdzību savienoju norvēģu blūza, americana, rūtsa un džeza grupas ar skatuvēm Polijā, Baltijā, Čehijā, Slovākijā un vāciski runājošajās valstīs.",
     intro_yes: "Paldies, ka atļāvāt nosūtīt nedaudz informācijas.",
     curious:
       "Man ir interesanti, kā jūs parasti atrodat māksliniekus savai skatuvei – galvenokārt caur aģentūrām, vai daži sazinās tieši?",
@@ -259,9 +262,12 @@ export const T: Record<Lang, LangTemplates> = {
     close: "Bez jebkāda spiediena – vai man noskaidrot, vai grupa ir brīva {tid}?",
     when_date: "ap {dato}",
     when_none: "nākamajā sezonā",
-    pitch_subjects: ["{band} – norvēģu blūzs un rūtss", "Norvēģu blūza un rūtsa grupa"],
+    pitch_subjects: [
+      "{band} – norvēģu blūzs, rūtss un džezs",
+      "Norvēģu blūza, rūtsa un džeza grupa",
+    ],
     fu_perm:
-      "Pieklājīgi atgādinu par savu jautājumu no {sist}: vai drīkstu nosūtīt īsu informāciju par kādu norvēģu blūza vai rūtsa grupu?\n\nJa šobrīd nav piemērots brīdis, lūdzu, dodiet ziņu – tad vairs nerakstīšu.",
+      "Pieklājīgi atgādinu par savu jautājumu no {sist}: vai drīkstu nosūtīt īsu informāciju par kādu norvēģu blūza, rūtsa vai džeza grupu?\n\nJa šobrīd nav piemērots brīdis, lūdzu, dodiet ziņu – tad vairs nerakstīšu.",
     fu_pitch:
       "Īsi atgādinu par {band}: vai jums bija iespēja noskatīties koncertvideo? {video}\n\nJa tas neder jūsu skatuvei, nekas – īss „nē” man arī palīdz, un es vairs nerakstīšu.",
     unsub:
@@ -271,11 +277,11 @@ export const T: Record<Lang, LangTemplates> = {
     hi_name: "Laba diena, {kontakt},",
     hi: "Laba diena,",
     sign: "Pagarbiai",
-    perm_subject: "Norvegų bliuzas ir roots – ar galiu atsiųsti info?",
+    perm_subject: "Norvegų bliuzas, roots ir džiazas – ar galiu?",
     perm_body:
-      "Mano vardas Kjell Mersland. Esu norvegas, gyvenu Lenkijoje ir vadovauju Nordshuffle – nedideliam projektui, kuris jungia norvegų bliuzo, americana ir roots grupes su scenomis Lenkijoje, Baltijos šalyse ir vokiškai kalbančiose šalyse.\n\nNežinau, ar tai jums apskritai aktualu, todėl verčiau pirmiausia paklausiu: ar galėčiau atsiųsti trumpą žinutę su nuorodomis apie vieną ar dvi grupes?\n\nUžtenka trumpo „taip“ arba „ne“.",
+      "Mano vardas Kjell Mersland. Esu norvegas, gyvenu Lenkijoje ir vadovauju Nordshuffle – nedideliam projektui, kuris jungia norvegų bliuzo, americana, roots ir džiazo grupes su scenomis Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ir vokiškai kalbančiose šalyse.\n\nNežinau, ar tai jums apskritai aktualu, todėl verčiau pirmiausia paklausiu: ar galėčiau atsiųsti trumpą žinutę su nuorodomis apie vieną ar dvi grupes?\n\nUžtenka trumpo „taip“ arba „ne“.",
     intro_cold:
-      "Mano vardas Kjell Mersland – per Nordshuffle jungiu norvegų bliuzo, americana ir roots grupes su scenomis Lenkijoje, Baltijos šalyse ir vokiškai kalbančiose šalyse.",
+      "Mano vardas Kjell Mersland – per Nordshuffle jungiu norvegų bliuzo, americana, roots ir džiazo grupes su scenomis Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ir vokiškai kalbančiose šalyse.",
     intro_yes: "Ačiū, kad leidote atsiųsti šiek tiek informacijos.",
     curious:
       "Įdomu, kaip paprastai randate atlikėjus savo scenai – daugiausia per agentūras, ar kai kurie kreipiasi tiesiogiai?",
@@ -285,9 +291,12 @@ export const T: Record<Lang, LangTemplates> = {
     close: "Be jokio spaudimo – ar pasiteirauti, ar grupė laisva {tid}?",
     when_date: "apie {dato}",
     when_none: "kitą sezoną",
-    pitch_subjects: ["{band} – norvegų bliuzas ir roots", "Norvegų bliuzo ir roots grupė"],
+    pitch_subjects: [
+      "{band} – norvegų bliuzas, roots ir džiazas",
+      "Norvegų bliuzo, roots ir džiazo grupė",
+    ],
     fu_perm:
-      "Mandagiai primenu savo klausimą iš {sist}: ar galėčiau atsiųsti trumpą informaciją apie norvegų bliuzo ar roots grupę?\n\nJei dabar netinkamas metas, praneškite – tuomet daugiau nerašysiu.",
+      "Mandagiai primenu savo klausimą iš {sist}: ar galėčiau atsiųsti trumpą informaciją apie norvegų bliuzo, roots ar džiazo grupę?\n\nJei dabar netinkamas metas, praneškite – tuomet daugiau nerašysiu.",
     fu_pitch:
       "Trumpai primenu dėl {band}: ar turėjote galimybę pažiūrėti koncerto vaizdo įrašą? {video}\n\nJei tai netinka jūsų scenai, nieko tokio – trumpas „ne“ man taip pat padės, ir daugiau nerašysiu.",
     unsub:

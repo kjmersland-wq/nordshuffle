@@ -62,6 +62,7 @@ const ORG_FIELDS = [
   "status",
   "notes",
   "next_followup",
+  "in_list",
 ] as const;
 type OrgField = (typeof ORG_FIELDS)[number];
 const CSV_FIELDS = [
@@ -215,6 +216,7 @@ function orgFromForm(get: (k: string) => string): Record<OrgField, string> {
   o.email = o.email.toLowerCase();
   o.alt_email = o.alt_email.toLowerCase();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.next_followup)) o.next_followup = "";
+  o.in_list = o.in_list ? "1" : "";
   return o;
 }
 
@@ -1010,11 +1012,11 @@ const routes: Route[] = [
     method: "GET",
     re: /^\/kontakter$/,
     h: async (c) => {
-      const only = c.url.searchParams.get("verifisert") === "1";
+      const all = c.url.searchParams.get("alle") === "1";
       const rows = await c.db.all<Organizer>(
-        `SELECT * FROM organizers${only ? " WHERE verified != ''" : ""} ORDER BY verified = '', country, name`,
+        `SELECT * FROM organizers${all ? "" : " WHERE in_list = '1'"} ORDER BY in_list = '', country, name`,
       );
-      return page(V.contactsPage(view(c), rows, only));
+      return page(V.contactsPage(view(c), rows, all));
     },
   },
   { method: "GET", re: /^\/arrangorer\/import$/, h: async (c) => page(V.importPage(view(c))) },

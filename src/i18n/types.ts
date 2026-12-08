@@ -28,7 +28,7 @@ export type Dict = {
     seasons: { winter: string; spring: string; summer: string; autumn: string };
     moreTitle: string; moreBody: string; moreCta: string; viewProfile: string; members: string;
   };
-  genres: { blues: string; bluesrock: string; americana: string; roots: string };
+  genres: { blues: string; bluesrock: string; americana: string; roots: string; jazz: string };
   months: string[];
   band: {
     placeholderNote: string; from: string; contact: string; contactNote: string; website: string;

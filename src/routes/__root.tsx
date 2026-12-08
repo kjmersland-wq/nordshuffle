@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Nordshuffle" },
-      { name: "description", content: "Norwegian blues, blues rock, Americana and roots bands for organizers in Poland, the Baltics, Czechia, Slovakia and the German-speaking countries." },
+      { name: "description", content: "Norwegian blues, blues rock, Americana, roots and jazz bands for organizers in Poland, the Baltics, Czechia, Slovakia and the German-speaking countries." },
       { property: "og:site_name", content: "Nordshuffle" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

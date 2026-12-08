@@ -6,7 +6,7 @@ export const VENUES: VenueKey[] = ["club", "festival", "both"];
 export type LineupKey = "solo" | "trio" | "small" | "large";
 export type SeasonKey = "winter" | "spring" | "summer" | "autumn";
 
-export const GENRES: GenreKey[] = ["blues", "bluesrock", "americana", "roots"];
+export const GENRES: GenreKey[] = ["blues", "bluesrock", "americana", "roots", "jazz"];
 export const LINEUPS: LineupKey[] = ["solo", "trio", "small", "large"];
 export const SEASONS: Record<SeasonKey, number[]> = {
   winter: [1, 2, 12],

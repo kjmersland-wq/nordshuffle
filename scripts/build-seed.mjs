@@ -55,27 +55,64 @@ const keep = (col, v) => `COALESCE(NULLIF(${q(v)}, ''), ${col})`;
 
 // verified: dato for verifiserte lister, "" for lister som ikke er sjekket (da røres ikke
 // verified-feltet på eksisterende rader).
-function buildContacts({ csv, sql, verified, updatedText, addedText }) {
+// exact: alternativ e-post og nettside settes nøyaktig som i CSV-en (tomt felt tømmer).
+// list: listen ER den interne kontaktlisten; alle andre tas ut av den (in_list = '').
+function buildContacts({
+  csv,
+  sql,
+  verified,
+  updatedText,
+  addedText,
+  exact = false,
+  list = false,
+}) {
   const contacts = readCsv(csv);
   const out = [
     `-- Generert av scripts/build-seed.mjs fra ${csv}. Ikke rediger for hånd.`,
     `-- ${contacts.length} kontakter (${verified ? "verifisert " + verified : "ikke verifisert"}).`,
   ];
+  if (list) out.push("UPDATE organizers SET in_list = '';");
   for (const r of contacts) {
     const c = r.country.toUpperCase();
     const match = `country = ${q(c)} AND name = ${q(r.name)}`;
     const email = r.email.toLowerCase();
     const alt = r.alt_email.toLowerCase();
-    const setVerified = verified ? `, verified = ${q(verified)}` : "";
+    const altV = exact ? q(alt) : keep("alt_email", alt);
+    const webV = exact ? q(r.website) : keep("website", r.website);
+    const extra = (verified ? `, verified = ${q(verified)}` : "") + (list ? ", in_list = '1'" : "");
+    const cols = [
+      "country",
+      "type",
+      "name",
+      "city",
+      "website",
+      "email",
+      "alt_email",
+      "facebook",
+      "verified",
+      "language",
+    ];
+    const vals = [
+      c,
+      r.type,
+      r.name,
+      r.city,
+      r.website,
+      email,
+      alt,
+      r.facebook,
+      verified,
+      LANG[c] || "en",
+    ];
+    if (list) (cols.push("in_list"), vals.push("1"));
     out.push(
       `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ` +
         `${q(updatedText)} FROM organizers WHERE ${match} AND ` +
-        `(email != ${q(email)} OR alt_email != ${keep("alt_email", alt)} OR website != ${keep("website", r.website)} OR facebook != ${keep("facebook", r.facebook)});`,
-      `UPDATE organizers SET email = ${q(email)}, alt_email = ${keep("alt_email", alt)}, ` +
-        `website = ${keep("website", r.website)}, facebook = ${keep("facebook", r.facebook)}, ` +
-        `city = ${keep("city", r.city)}${setVerified} WHERE ${match};`,
-      "INSERT INTO organizers (country, type, name, city, website, email, alt_email, facebook, verified, language, status, created_at, updated_at) " +
-        `SELECT ${[c, r.type, r.name, r.city, r.website, email, alt, r.facebook, verified, LANG[c] || "en"].map(q).join(", ")}, 'ny', ${q(vts)}, ${q(vts)} ` +
+        `(email != ${q(email)} OR alt_email != ${altV} OR website != ${webV} OR facebook != ${keep("facebook", r.facebook)});`,
+      `UPDATE organizers SET email = ${q(email)}, alt_email = ${altV}, website = ${webV}, ` +
+        `facebook = ${keep("facebook", r.facebook)}, city = ${keep("city", r.city)}${extra} WHERE ${match};`,
+      `INSERT INTO organizers (${cols.join(", ")}, status, created_at, updated_at) ` +
+        `SELECT ${vals.map(q).join(", ")}, 'ny', ${q(vts)}, ${q(vts)} ` +
         `WHERE NOT EXISTS (SELECT 1 FROM organizers WHERE ${match});`,
       `INSERT INTO events (organizer_id, at, kind, text) SELECT id, ${q(vts)}, 'info', ${q(addedText)} ` +
         `FROM organizers WHERE ${match} AND created_at = ${q(vts)} AND NOT EXISTS (SELECT 1 FROM events e WHERE e.organizer_id = organizers.id);`,
@@ -93,11 +130,22 @@ buildContacts({
   addedText: "Lagt til fra verifisert liste.",
 });
 
-// ---- Tsjekkia og Slovakia (seed/cz-sk-contacts.csv → seed/cz-sk.sql), ikke verifisert ennå ----
+// ---- Tsjekkia og Slovakia (seed/cz-sk-contacts.csv → seed/cz-sk.sql), ikke verifisert ----
 buildContacts({
   csv: "seed/cz-sk-contacts.csv",
   sql: "seed/cz-sk.sql",
   verified: "",
   updatedText: "Kontaktinfo oppdatert fra CZ/SK-listen.",
   addedText: "Lagt til fra CZ/SK-listen (ikke verifisert).",
+});
+
+// ---- Intern kontaktliste: bare rene konsertarrangører (seed/contact-list.csv → seed/contact-list.sql) ----
+buildContacts({
+  csv: "seed/contact-list.csv",
+  sql: "seed/contact-list.sql",
+  verified: VERIFIED,
+  updatedText: "Kontaktinfo oppdatert fra renset kontaktliste.",
+  addedText: "Lagt til fra renset kontaktliste.",
+  exact: true,
+  list: true,
 });

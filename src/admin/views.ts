@@ -302,7 +302,7 @@ export const CONTACT_GROUPS: [string, string, string[]][] = [
   ["czsk", "Tsjekkia og Slovakia", ["CZ", "SK"]],
 ];
 
-export function contactsPage(v: View, rows: Organizer[], onlyVerified: boolean): string {
+export function contactsPage(v: View, rows: Organizer[], showAll: boolean): string {
   const known = new Set(CONTACT_GROUPS.flatMap(([, , c]) => c));
   const groups: [string, string, Organizer[]][] = [
     ...CONTACT_GROUPS.map(([id, title, cs]): [string, string, Organizer[]] => [
@@ -320,6 +320,7 @@ export function contactsPage(v: View, rows: Organizer[], onlyVerified: boolean):
     <p class="muted small">
       ${[label(TYPES, o.type), o.city, label(COUNTRIES, o.country)].filter(Boolean).join(" · ")}
       ${o.verified ? html` · <span class="ok">✓ verifisert ${fmtDate(o.verified)}</span>` : ""}
+      ${showAll && o.in_list ? html` · <span class="ok">i kontaktlisten</span>` : ""}
     </p>
     <dl class="facts">
       <dt>E-post</dt>
@@ -356,15 +357,19 @@ export function contactsPage(v: View, rows: Organizer[], onlyVerified: boolean):
         <h1>Kontaktliste</h1>
         <p class="actions">
           ${
-            onlyVerified
-              ? html`<a class="btn" href="${A}/kontakter">Vis alle</a>`
-              : html`<a class="btn" href="${A}/kontakter?verifisert=1">Bare verifiserte</a>`
+            showAll
+              ? html`<a class="btn" href="${A}/kontakter">Bare kontaktlisten</a>`
+              : html`<a class="btn" href="${A}/kontakter?alle=1">Vis hele registeret</a>`
           }
         </p>
       </div>
       <p class="muted">
-        Intern oversikt over klubber og festivaler med kontaktinfo. E-post sendes alltid via
-        «Skriv e-post», så kvote, pauser og avmeldinger gjelder.
+        ${
+          showAll
+            ? "Hele registeret, også arrangører som ikke står i kontaktlisten."
+            : "Intern oversikt over rene konsertarrangører: klubber og festivaler som selv booker og arrangerer konserter."
+        }
+        E-post sendes alltid via «Skriv e-post», så kvote, pauser og avmeldinger gjelder.
       </p>
       <nav class="jump">
         ${groups
@@ -517,6 +522,10 @@ export function organizerFormPage(
           >Facebook <input type="url" name="facebook" value="${val("facebook")}"
             placeholder="https://www.facebook.com/…"
         /></label>
+        <label class="check"
+          ><input type="checkbox" name="in_list" value="1" ${val("in_list") ? "checked" : ""} /> Med i
+          kontaktlisten (ren konsertarrangør)</label
+        >
         <label
           >Kontaktperson <input name="contact_person" value="${val("contact_person")}"
         /></label>
@@ -599,6 +608,7 @@ export function organizerPage(
             ${fact("E-post", o.email || "mangler")} ${fact("Alternativ e-post", o.alt_email)}
             ${fact("Kontaktperson", o.contact_person)}
             ${fact("Kontaktinfo verifisert", fmtDate(o.verified))}
+            ${fact("Kontaktliste", o.in_list ? "Ja" : "")}
             ${fact("Språk", label(LANGS, o.language))} ${fact("Kapasitet", o.capacity)}
             ${fact("Sjanger", o.genre)} ${fact("Festivaldato", o.festival_date)}
             ${fact("Søknadsfrist", o.deadline)} ${fact("Neste oppfølging", o.next_followup)}

@@ -18,6 +18,12 @@ const head = (lines.shift() ?? "").split(";");
 const VERIFIED: Row[] = lines.map(
   (l) => Object.fromEntries(l.split(";").map((v, i) => [head[i], v])) as Row,
 );
+// Den rensede kontaktlisten (seed/contact-list.csv): bare rene konsertarrangører.
+const listLines = readFileSync("seed/contact-list.csv", "utf8").trim().split(/\r?\n/);
+const listHead = (listLines.shift() ?? "").split(";");
+const LIST: Row[] = listLines.map(
+  (l) => Object.fromEntries(l.split(";").map((v, i) => [listHead[i], v])) as Row,
+);
 
 describe("verifiserte kontakter", () => {
   it("lista har 16 kontakter med gyldige e-poster og lenker", () => {
@@ -30,17 +36,34 @@ describe("verifiserte kontakter", () => {
     }
   });
 
-  it("står i registeret nøyaktig som i lista", async () => {
+  it("den rensede lista har 20 konsertarrangører med gyldige e-poster og lenker", () => {
+    expect(LIST).toHaveLength(20);
+    for (const r of LIST) {
+      expect(r.email, r.name).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/);
+      if (r.alt_email) expect(r.alt_email, r.name).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/);
+      if (r.website) expect(r.website, r.name).toMatch(/^https?:\/\//);
+    }
+  });
+
+  it("står i registeret nøyaktig som i den rensede lista", async () => {
     const { db } = await loggedIn();
-    for (const r of VERIFIED) {
+    for (const r of LIST) {
       const o = org(db, r.name);
       expect(o.country, r.name).toBe(r.country);
       expect(o.email, r.name).toBe(r.email);
       expect(o.alt_email, r.name).toBe(r.alt_email);
-      if (r.website) expect(o.website, r.name).toBe(r.website);
-      expect(o.facebook, r.name).toBe(r.facebook);
+      expect(o.website, r.name).toBe(r.website);
       expect(o.verified, r.name).toBe("2026-12-08");
+      expect(o.in_list, r.name).toBe("1");
     }
+    // alternative adresser og lenker som ikke står i den rensede lista er fjernet
+    expect(org(db, "Blues Alive").alt_email).toBe("");
+    expect(org(db, "Rawa Blues Festival").alt_email).toBe("");
+    expect(org(db, "Las, Woda & Blues").website).toBe("");
+    // Facebook står ikke i lista og beholdes
+    expect(org(db, "Blues Club Gdynia").facebook).toBe("https://www.facebook.com/BluesClubGdynia/");
+    for (const n of ["Latvian Blues Band", "Blues Estonia", "Česká bluesová unie", "Slovak Blues"])
+      expect(org(db, n).in_list, n).toBe("");
     expect(org(db, "Warta River Blues Festival").website).toBe(""); // ingen nettside oppgitt, ingen gjetting
     expect(org(db, "Bluesfestival Baden").language).toBe("de");
     expect(org(db, "Blues Estonia").language).toBe("et");
@@ -66,7 +89,7 @@ describe("verifiserte kontakter", () => {
       status: "sendt1",
       notes: "Ringt i mai",
       email: "festival@suwalkiblues.com",
-      alt_email: "bogdan.topolski@soksuwalki.eu",
+      alt_email: "",
       facebook: "https://www.facebook.com/sbfest",
     });
     expect(org(d1, "Toruń Blues Meeting")).toMatchObject({
@@ -81,9 +104,12 @@ describe("verifiserte kontakter", () => {
     await c.get("/admin");
     expect(
       d1.one<{ value: string }>("SELECT value FROM admin_meta WHERE key = 'schema'")?.value,
-    ).toBe("3");
+    ).toBe("4");
     expect(
-      d1.all("SELECT * FROM events WHERE organizer_id = ? AND text LIKE 'Kontaktinfo%'", suw.id),
+      d1.all(
+        "SELECT * FROM events WHERE organizer_id = ? AND text LIKE 'Kontaktinfo oppdatert fra verifisert%'",
+        suw.id,
+      ),
     ).toHaveLength(1);
   });
 
@@ -102,7 +128,7 @@ describe("intern kontaktliste", () => {
     const t = r.text;
     for (const s of ["Polen", "Baltikum", "Tyskland, Østerrike og Sveits", "Kontaktliste"])
       expect(t).toContain(s);
-    for (const v of VERIFIED) {
+    for (const v of LIST) {
       expect(t, v.name).toContain(v.email);
       if (v.alt_email) expect(t, v.name).toContain(v.alt_email);
       if (v.facebook) expect(t, v.name).toContain(`href="${v.facebook}"`);
@@ -114,7 +140,7 @@ describe("intern kontaktliste", () => {
     expect(t.indexOf("R&amp;B Blues Festival")).toBeLessThan(t.indexOf("Bluesfestival Baden"));
   });
 
-  it("viser Tsjekkia og Slovakia som egen gruppe, ikke verifisert", async () => {
+  it("viser Tsjekkia og Slovakia som egen gruppe", async () => {
     const { c, db } = await loggedIn();
     const t = (await c.get("/admin/kontakter")).text;
     expect(t).toContain("Tsjekkia og Slovakia");
@@ -127,19 +153,54 @@ describe("intern kontaktliste", () => {
       expect(t.indexOf(name), name).toBeGreaterThan(t.indexOf("Tsjekkia og Slovakia"));
     }
     expect(t).toContain('href="https://facebook.com/BluesAliveFestival/"');
-    const rows = db.all<{ verified: string; country: string }>(
-      "SELECT verified, country FROM organizers WHERE country IN ('CZ', 'SK')",
-    );
-    expect(rows).toHaveLength(9);
-    expect(rows.every((r) => r.verified === "")).toBe(true);
+    for (const n of ["Česká bluesová unie", "Slovak Blues<", "info@slovakblues.com"])
+      expect(t).not.toContain(n);
     expect(org(db, "Blues Alive").language).toBe("en");
   });
 
-  it("kan vise bare verifiserte", async () => {
+  it("viser bare konsertarrangørene, og hele registeret på forespørsel", async () => {
     const { c } = await loggedIn();
-    const t = (await c.get("/admin/kontakter?verifisert=1")).text;
-    expect((t.match(/class="contact"/g) ?? []).length).toBe(16);
-    expect(t).not.toContain("Satyrblues");
+    const t = (await c.get("/admin/kontakter")).text;
+    expect((t.match(/class="contact"/g) ?? []).length).toBe(20);
+    for (const n of ["Satyrblues", "Latvian Blues Band", "Blues Estonia"])
+      expect(t).not.toContain(n);
+    expect(t).toContain("Vis hele registeret");
+    const all = (await c.get("/admin/kontakter?alle=1")).text;
+    expect((all.match(/class="contact"/g) ?? []).length).toBe(71);
+    expect(all).toContain("Latvian Blues Band");
+    expect(all).toContain("Bare kontaktlisten");
+  });
+
+  it("kan tas inn i og ut av kontaktlisten fra skjemaet", async () => {
+    const { c, csrf, db } = await loggedIn();
+    const o = org(db, "Latvian Blues Band");
+    const form = (await c.get(`/admin/arrangorer/${o.id}/rediger`)).raw;
+    expect(form).toContain('name="in_list"');
+    const fields: Record<string, string> = { csrf };
+    for (const k of [
+      "country",
+      "type",
+      "name",
+      "city",
+      "website",
+      "email",
+      "alt_email",
+      "facebook",
+      "contact_person",
+      "language",
+      "capacity",
+      "genre",
+      "festival_date",
+      "deadline",
+      "status",
+      "notes",
+      "next_followup",
+    ])
+      fields[k] = String((o as unknown as Record<string, unknown>)[k] ?? "");
+    await c.post(`/admin/arrangorer/${o.id}/rediger`, { ...fields, in_list: "1" });
+    expect(org(db, "Latvian Blues Band").in_list).toBe("1");
+    await c.post(`/admin/arrangorer/${o.id}/rediger`, fields);
+    expect(org(db, "Latvian Blues Band").in_list).toBe("");
   });
 
   it("krever innlogging", async () => {
