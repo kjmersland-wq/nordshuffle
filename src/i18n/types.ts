@@ -55,6 +55,8 @@ export type Dict = {
     };
     errors: { required: string; email: string; url: string };
   };
+  /** Hvor Nordshuffle starter (Agder og Sørlandet). full: About og Join; short: forsiden. */
+  start: { label: string; full: string; short: string };
   footer: { line: string; copyright: string; contact: string; languages: string; draft: string };
   share: { title: string; on: string; facebook: string; x: string; linkedin: string; whatsapp: string; messenger: string; email: string; copy: string; copied: string };
   common: { placeholder: string; notFoundTitle: string; notFoundBody: string; goHome: string };

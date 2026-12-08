@@ -16,7 +16,7 @@ export const BAND_FORM = {
   bandName: "Bandnavn",
   region: "By / fylke",
   regionHint:
-    "Akkurat nå begynner jeg med band fra Agder, men fortell meg gjerne uansett hvor dere holder til.",
+    "Akkurat nå begynner jeg med band fra Agder og Sørlandet, men fortell meg gjerne uansett hvor dere holder til.",
   description: "Om bandet",
   descriptionHint:
     "Med egne ord: hvem dere er, hvordan det startet, hvordan dere låter og hva dere har gjort så langt. Det trenger ikke være pyntet.",

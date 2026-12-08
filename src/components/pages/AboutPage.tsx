@@ -2,7 +2,8 @@ import { t, type Lang } from "@/i18n";
 import { ShuffleBeat } from "@/components/site/ShuffleBeat";
 
 export function AboutPage({ lang }: { lang: Lang }) {
-  const a = t(lang).about;
+  const d = t(lang);
+  const a = d.about;
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:py-14">
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{a.kicker}</p>
@@ -18,6 +19,10 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <p>{a.p1}</p>
           <p>{a.p2}</p>
           <p>{a.p3}</p>
+          <div className="border-l-4 border-accent bg-card p-5" data-reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">{d.start.label}</p>
+            <p className="mt-2 text-foreground">{d.start.full}</p>
+          </div>
           <ShuffleBeat className="py-4" />
           <h2 className="text-5xl uppercase text-foreground">{a.whyTitle}</h2>
           <p>{a.whyP}</p>

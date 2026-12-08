@@ -123,7 +123,8 @@ export function JoinPage({ lang }: { lang: Lang }) {
         {lang !== "no" ? <OrganizerForm lang={lang} /> : (
         <section className="border border-border bg-card p-6 md:p-8" lang="nb">
           <h2 className="text-4xl uppercase">{F.title}</h2>
-          <p className="mb-6 mt-2 text-foreground/85">{F.intro}</p>
+          <p className="mt-2 text-foreground/85">{F.intro}</p>
+          <p className="mb-6 mt-4 border-l-4 border-accent bg-background p-4">{d.start.full}</p>
           {bandOk ? (
             <p role="status" className="border-l-4 border-accent bg-background p-4 text-lg">{F.success}</p>
           ) : (
@@ -209,7 +210,9 @@ export function JoinPage({ lang }: { lang: Lang }) {
           </section>
           {lang !== "no" && (
             <section className="h-fit border border-border bg-card p-6 md:p-8">
-              <p className="text-lg text-foreground/85">{j.formNote}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">{d.start.label}</p>
+              <p className="mt-2 text-foreground">{d.start.full}</p>
+              <p className="mt-4 text-foreground/85">{j.formNote}</p>
               <LLink lang="no" to="/join" className="mt-5 inline-block bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">{j.formLink} →</LLink>
             </section>
           )}

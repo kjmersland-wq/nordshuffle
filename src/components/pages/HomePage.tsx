@@ -43,6 +43,10 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <div className="flex flex-col justify-end gap-6" data-reveal>
               <p className="max-w-md text-lg text-foreground/85">{h.heroSub}</p>
+              <p className="flex max-w-md items-start gap-3 text-sm text-muted-foreground">
+                <span className="mt-1.5 inline-block h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
+                {d.start.short}
+              </p>
               <div className="flex flex-wrap gap-3">
                 <LLink lang={lang} to="/bands" className="bg-primary px-7 py-4 font-display text-3xl tracking-wide text-primary-foreground transition-transform hover:-rotate-2 hover:bg-accent hover:text-accent-foreground">
                   {h.heroCta} →
