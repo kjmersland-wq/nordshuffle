@@ -173,9 +173,10 @@
   animation: shuffle-pulse 1.2s infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .shuffle-bar { animation: none; transform: none; opacity: 0.85; }
-}
+/* The shuffle bars and the marquee are the site's heartbeat and keep running everywhere, also when the
+   OS asks for reduced motion (Windows often turns "animation effects" off by default on desktops).
+   They are small, steady and stay in place; the marquee pauses on hover. Everything bigger
+   (parallax, reveals, kinetic letters, page transitions) is still switched off under reduce. */
 
 /* ===== Gig-poster / Nordic brutalism layer ===== */
 @utility text-outline {
@@ -279,7 +280,7 @@ body::after {
 ::selection { background: var(--primary); color: var(--primary-foreground); }
 
 @media (prefers-reduced-motion: reduce) {
-  body::after, .marquee-track, .kinetic > span > span, .page-in { animation: none !important; }
+  body::after, .kinetic > span > span, .page-in { animation: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .card-poster, .card-poster .ink { transition: none; }
   .card-poster:hover .glitch { animation: none; }
