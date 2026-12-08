@@ -29,7 +29,7 @@ const OG = {
   en: ["Norwegian blues, roots & jazz", "straight to your stage", "From Norway · Clubs & festivals"],
   pl: ["Norweski blues, roots i jazz", "prosto na Twoją scenę", "Z Norwegii · Kluby i festiwale"],
   et: ["Norra blues, roots ja jazz", "otse sinu lavale", "Norrast · Klubid ja festivalid"],
-  lv: ["Norvēģijas blūzs, rūtss un džezs", "tieši uz tavas skatuves", "No Norvēģijas · Klubi un festivāli"],
+  lv: ["Norvēģijas blūzs, roots un džezs", "tieši uz tavas skatuves", "No Norvēģijas · Klubi un festivāli"],
   lt: ["Norvegijos bliuzas, roots ir džiazas", "tiesiai į jūsų sceną", "Iš Norvegijos · Klubai ir festivaliai"],
   de: ["Norwegischer Blues, Roots & Jazz", "direkt auf Ihre Bühne", "Aus Norwegen · Clubs & Festivals"],
   no: ["Norsk blues, roots og jazz", "rett til din scene", "Fra Norge · Klubber og festivaler"],

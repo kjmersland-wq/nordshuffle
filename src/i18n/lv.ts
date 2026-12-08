@@ -4,7 +4,7 @@ export const lv: Dict = {
   langName: "Latviešu",
   nav: { home: "Sākums", bands: "Grupas", about: "Par mums", join: "Pievienoties", menu: "Izvēlne", close: "Aizvērt", language: "Valoda", skip: "Pāriet uz saturu" },
   meta: {
-    home: { title: "Nordshuffle — Norvēģijas blūzs, rūtss un džezs tieši uz tavas skatuves", desc: "Norvēģijas blūza, blūzroka, americana, roots un džeza grupas klubiem un festivāliem Polijā, Baltijā, Čehijā, Slovākijā un vāciski runājošajās valstīs. Runā tieši ar grupām." },
+    home: { title: "Nordshuffle — Norvēģijas blūzs, roots un džezs tieši uz tavas skatuves", desc: "Norvēģijas blūza, blūzroka, americana, roots un džeza grupas klubiem un festivāliem Polijā, Baltijā, Čehijā, Slovākijā un vāciski runājošajās valstīs. Runā tieši ar grupām." },
     bands: { title: "Grupas — Nordshuffle", desc: "Norvēģijas blūza, blūzroka, americana, roots un džeza grupas klubiem un festivāliem. Filtrē pēc vietas veida, žanra, sastāva un pieejamības 2027. gadā." },
     about: { title: "Par mums — Nordshuffle", desc: "Nordshuffle vada Kjells Mersland, norvēģis, kurš dzīvo Gombiņā, Polijā, un savieno Norvēģijas blūza, roots un džeza grupas ar organizatoriem." },
     join: { title: "Pievienojies un sazinies — Nordshuffle", desc: "Norvēģijas grupa? Pastāsti man par savu mūziku. Kluba vai festivāla organizators? Uzzini par jaunām grupām." },
