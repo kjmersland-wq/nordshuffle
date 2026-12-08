@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { t, type Dict, type Lang } from "@/i18n";
 import { BAND_FORM } from "./band-form-no";
+import { LLink } from "@/components/site/LLink";
 
 /*
  * NOTE (draft): these forms are FRONT-END ONLY. Nothing is stored or emailed yet.
@@ -126,9 +127,14 @@ export function JoinPage({ lang }: { lang: Lang }) {
       <p className="mt-4 max-w-2xl text-lg text-foreground/85">{j.intro}</p>
 
       <div className="mt-6 grid gap-6 md:mt-12 md:gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        {lang !== "no" ? (
+          <section className="h-fit border border-border bg-card p-6 md:p-8">
+            <p className="text-lg text-foreground/85">{j.formNote}</p>
+            <LLink lang="no" to="/join" className="mt-5 inline-block bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">{j.formLink} →</LLink>
+          </section>
+        ) : (
         <section className="border border-border bg-card p-6 md:p-8" lang="nb">
           <h2 className="text-4xl uppercase">{F.title}</h2>
-          {lang !== "no" && <p className="mt-2 text-sm text-muted-foreground" lang={lang}>{j.formNote}</p>}
           <p className="mb-6 mt-2 text-foreground/85">{F.intro}</p>
           {bandOk ? (
             <p role="status" className="border-l-4 border-accent bg-background p-4 text-lg">{F.success}</p>
@@ -196,6 +202,7 @@ export function JoinPage({ lang }: { lang: Lang }) {
             </form>
           )}
         </section>
+        )}
         <section className="h-fit border border-dashed border-accent p-6 md:p-8">
           <h2 className="text-4xl uppercase">{j.newsletterTitle}</h2>
           <p className="mb-6 mt-2 text-muted-foreground">{j.newsletterIntro}</p>

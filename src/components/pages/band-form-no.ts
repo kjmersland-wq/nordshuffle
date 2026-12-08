@@ -1,5 +1,5 @@
-// Skjemaet for band er bare på norsk: det er for norske band, og i første omgang
-// prioriteres band fra Agder. Resten av Join-siden (nyhetsbrev for arrangører) er oversatt.
+// Skjemaet for band vises bare på den norske versjonen (/no/join): det er for norske band, og i første omgang
+// prioriteres band fra Agder. De andre språkene viser en kort henvisning hit, og nyhetsbrevet for arrangører.
 export const BAND_FORM = {
   title: "Om bandet",
   intro:

@@ -45,7 +45,7 @@ export type Dict = {
   };
   about: { kicker: string; title: string; p1: string; p2: string; p3: string; whyTitle: string; whyP: string; notAgency: string; initialsNote: string };
   join: {
-    kicker: string; title: string; intro: string; formNote: string; email: string;
+    kicker: string; title: string; intro: string; formNote: string; formLink: string; email: string;
     newsletterTitle: string; newsletterIntro: string; name: string; subscribe: string; newsletterSuccess: string;
     errors: { required: string; email: string; url: string };
   };

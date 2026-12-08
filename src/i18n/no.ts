@@ -136,6 +136,7 @@ export const no: Dict = {
     intro: "Er dere et norsk blues-, bluesrock-, americana-, roots- eller jazzband som er nysgjerrige på å spille i Polen, Baltikum, Tsjekkia, Slovakia eller de tysktalende landene? Jeg vil gjerne høre hva dere driver med.",
     email: "E-post",
     formNote: "",
+    formLink: "",
     newsletterTitle: "Hør om nye band",
     newsletterIntro: "Arrangør? Vil du ha en kort, rolig melding når jeg legger til et nytt band? Ikke noe mer enn det.",
     name: "Navn",
