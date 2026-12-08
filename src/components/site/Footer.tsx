@@ -39,7 +39,6 @@ export function Footer() {
         <div className="mt-6 md:mt-10 flex flex-col gap-1 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>{d.footer.copyright}</p>
           <p className="flex items-center gap-3">
-            <span>{d.footer.draft}</span>
             {/* Plain <a>: /admin is served by the Worker, not the router, so it needs a full page load. */}
             <a
               href="/admin"

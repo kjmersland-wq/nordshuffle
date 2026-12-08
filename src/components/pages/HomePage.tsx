@@ -26,7 +26,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent">{h.kicker}</p>
             <span className="stamp hidden text-xl text-primary sm:inline-block">NORWAY → EUROPE</span>
           </div>
-          <h1 className="mt-6 select-none" aria-label={`Nordshuffle — ${h.heroTitle}`}>
+          <h1 className="mt-6 select-none">
+            <span className="sr-only">{h.h1}</span>
             <span className="mega-xl kinetic block -ml-[0.03em] uppercase" aria-hidden="true">
               <span><span>NORD</span></span><span className="ml-[0.05em] align-top font-sans text-[0.06em] font-bold tracking-[0.3em] text-accent"><span style={{ animationDelay: "0.3s" }}>EST. NORWAY</span></span>
             </span>

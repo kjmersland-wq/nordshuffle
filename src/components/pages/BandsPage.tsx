@@ -34,7 +34,7 @@ export function BandsPage({ lang, bands = staticBands }: { lang: Lang; bands?: B
     <div className="mx-auto max-w-6xl px-4 py-8 md:py-14">
       <ShuffleBeat className="mb-4" animated={false} />
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{d.bands.kicker}</p>
-      <h1 className="mega mt-2 -ml-[0.04em] uppercase">{d.bands.title}</h1>
+      <h1 className="mega mt-2 -ml-[0.04em] uppercase">{d.bands.title}<span className="sr-only"> – {d.bands.h1Sub}</span></h1>
       <p className="mt-4 max-w-2xl text-foreground/85">{d.bands.intro}</p>
 
       <section aria-label={d.bands.filters} className="mt-6 md:mt-10 space-y-6 border-2 border-foreground bg-card p-5 md:p-7">
