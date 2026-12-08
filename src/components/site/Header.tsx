@@ -1,4 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
+import { LogoMark } from "./LogoMark";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HTML_LANG, LANGS, localePath, splitPath, t } from "@/i18n";
@@ -23,8 +24,9 @@ export function Header() {
         {d.nav.skip}
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <LLink lang={lang} to="/" className="font-display text-3xl tracking-tight text-foreground" onClick={() => setOpen(false)}>
-          NORD<span className="text-primary">SHUFFLE</span>
+        <LLink lang={lang} to="/" className="flex items-center gap-2.5 font-display text-3xl tracking-tight text-foreground" onClick={() => setOpen(false)}>
+          <LogoMark className="h-[0.7em] w-auto" />
+          <span>NORD<span className="text-primary">SHUFFLE</span></span>
         </LLink>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {nav.map((n) => (

@@ -1,4 +1,5 @@
 import { useLocation, Link } from "@tanstack/react-router";
+import { LogoMark } from "./LogoMark";
 import { HTML_LANG, LANGS, localePath, splitPath, t } from "@/i18n";
 import { LLink } from "./LLink";
 import { ShuffleDivider } from "./ShuffleBeat";
@@ -13,7 +14,7 @@ export function Footer() {
         <ShuffleDivider className="mb-10" />
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <p className="font-display text-4xl">NORD<span className="text-primary">SHUFFLE</span></p>
+            <p className="flex items-center gap-3 font-display text-4xl"><LogoMark className="h-[0.7em] w-auto" /><span>NORD<span className="text-primary">SHUFFLE</span></span></p>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">{d.footer.line}</p>
           </div>
           <div>
