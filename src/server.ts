@@ -60,8 +60,8 @@ export default {
     const redirect = canonicalRedirect(request);
     if (redirect) return redirect;
     const { pathname } = new URL(request.url);
-    // Bandskjemaet (/api/band-innsending) og bilder til publiserte band (/media/band/:id).
-    if (pathname === "/api/band-innsending" || pathname.startsWith("/media/band/")) {
+    // Bandskjemaet (/api/band-innsending), arrangørskjemaet (/api/arrangor) og bilder til publiserte band (/media/band/:id).
+    if (pathname === "/api/band-innsending" || pathname === "/api/arrangor" || pathname.startsWith("/media/band/")) {
       const { handlePublic } = await import("./admin/public");
       return handlePublic(request, (env ?? {}) as Record<string, unknown>);
     }

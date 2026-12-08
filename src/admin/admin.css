@@ -800,3 +800,15 @@ fieldset.langs {
   margin: 0;
   font-size: 1.15rem;
 }
+.lead-ny {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lead-kontaktet,
+.lead-dialog {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.lead-ikke_aktuelt {
+  color: var(--muted);
+}

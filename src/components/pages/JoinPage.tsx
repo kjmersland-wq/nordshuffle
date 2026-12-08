@@ -2,29 +2,12 @@ import { useState, type FormEvent } from "react";
 import { t, type Dict, type Lang } from "@/i18n";
 import { BAND_FORM } from "./band-form-no";
 import { LLink } from "@/components/site/LLink";
+import { Field } from "@/components/site/FormField";
+import { OrganizerForm } from "@/components/site/OrganizerForm";
 
 // Bandskjemaet sendes til /api/band-innsending (lagres i D1 og vises i /admin/innsendinger).
 // Nyhetsbrevet er fortsatt bare front-end.
 import { EMAIL_RE, isUrl, validateBand, type Errors } from "@/lib/band-submission";
-
-function Field({ id, label, error, textarea, rows = 4, hint, optional, className, ...rest }: { id: string; label: string; error?: string | undefined; textarea?: boolean; rows?: number; hint?: string; optional?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const cls = "mt-1 w-full border bg-background px-3 py-2.5 text-foreground outline-hidden focus:border-accent " + (error ? "border-destructive" : "border-input") + (className ? " " + className : "");
-  const desc = [hint ? `${id}-hint` : "", error ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
-  return (
-    <div>
-      <label htmlFor={id} className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-        {label}{optional && <span className="ml-2 font-normal normal-case tracking-normal">({optional})</span>}
-      </label>
-      {hint && <p id={`${id}-hint`} className="mt-1 text-sm text-foreground/70">{hint}</p>}
-      {textarea ? (
-        <textarea id={id} name={id} rows={rows} placeholder={rest.placeholder} className={cls} aria-invalid={!!error} aria-describedby={desc} defaultValue={rest.defaultValue as string | undefined} />
-      ) : (
-        <input id={id} name={id} className={cls} aria-invalid={!!error} aria-describedby={desc} {...rest} />
-      )}
-      {error && <p id={`${id}-err`} className="mt-1 text-sm text-destructive">{error}</p>}
-    </div>
-  );
-}
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -137,12 +120,7 @@ export function JoinPage({ lang }: { lang: Lang }) {
       <p className="mt-4 max-w-2xl text-lg text-foreground/85">{j.intro}</p>
 
       <div className="mt-6 grid gap-6 md:mt-12 md:gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        {lang !== "no" ? (
-          <section className="h-fit border border-border bg-card p-6 md:p-8">
-            <p className="text-lg text-foreground/85">{j.formNote}</p>
-            <LLink lang="no" to="/join" className="mt-5 inline-block bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">{j.formLink} →</LLink>
-          </section>
-        ) : (
+        {lang !== "no" ? <OrganizerForm lang={lang} /> : (
         <section className="border border-border bg-card p-6 md:p-8" lang="nb">
           <h2 className="text-4xl uppercase">{F.title}</h2>
           <p className="mb-6 mt-2 text-foreground/85">{F.intro}</p>
@@ -215,20 +193,29 @@ export function JoinPage({ lang }: { lang: Lang }) {
           )}
         </section>
         )}
-        <section className="h-fit border border-dashed border-accent p-6 md:p-8">
-          <h2 className="text-4xl uppercase">{j.newsletterTitle}</h2>
-          <p className="mb-6 mt-2 text-muted-foreground">{j.newsletterIntro}</p>
-          {newsOk ? (
-            <p role="status" className="border-l-4 border-accent bg-card p-4">{j.newsletterSuccess}</p>
-          ) : (
-            <form noValidate onSubmit={onNews} className="space-y-4">
-              <Field id="nlName" label={j.name} error={newsErr["nlName"]} autoComplete="name" />
-              <Field id="nlEmail" type="email" label={j.email} error={newsErr["nlEmail"]} autoComplete="email" />
-              <button type="submit" className="bg-accent px-6 py-3 font-display text-2xl tracking-wider text-accent-foreground hover:bg-primary hover:text-primary-foreground">{j.subscribe}</button>
-            </form>
+        <div className="space-y-6 md:space-y-10">
+          <section className="h-fit border border-dashed border-accent p-6 md:p-8">
+            <h2 className="text-4xl uppercase">{j.newsletterTitle}</h2>
+            <p className="mb-6 mt-2 text-muted-foreground">{j.newsletterIntro}</p>
+            {newsOk ? (
+              <p role="status" className="border-l-4 border-accent bg-card p-4">{j.newsletterSuccess}</p>
+            ) : (
+              <form noValidate onSubmit={onNews} className="space-y-4">
+                <Field id="nlName" label={j.name} error={newsErr["nlName"]} autoComplete="name" />
+                <Field id="nlEmail" type="email" label={j.email} error={newsErr["nlEmail"]} autoComplete="email" />
+                <button type="submit" className="bg-accent px-6 py-3 font-display text-2xl tracking-wider text-accent-foreground hover:bg-primary hover:text-primary-foreground">{j.subscribe}</button>
+              </form>
+            )}
+          </section>
+          {lang !== "no" && (
+            <section className="h-fit border border-border bg-card p-6 md:p-8">
+              <p className="text-lg text-foreground/85">{j.formNote}</p>
+              <LLink lang="no" to="/join" className="mt-5 inline-block bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">{j.formLink} →</LLink>
+            </section>
           )}
-        </section>
+        </div>
       </div>
+      {lang === "no" && <div className="mt-10 md:mt-16"><OrganizerForm lang={lang} /></div>}
     </div>
   );
 }

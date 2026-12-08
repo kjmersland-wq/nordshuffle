@@ -125,8 +125,8 @@ export const de: Dict = {
   },
   join: {
     kicker: "Sag Hallo",
-    title: "Erzählt mir von eurer Band",
-    intro: "Ihr seid eine norwegische Blues-, Bluesrock-, Americana-, Roots- oder Jazzband und neugierig auf Konzerte in Polen, im Baltikum, in Tschechien, der Slowakei oder im deutschsprachigen Raum? Ich würde gern hören, was ihr macht.",
+    title: "Lass uns reden",
+    intro: "Du betreibst einen Club oder ein Festival und bist neugierig auf norwegischen Blues, Roots oder Jazz? Erzähl mir kurz von deiner Bühne und davon, was du suchst, und ich antworte dir selbst. Norwegische Band? Für euch gibt es auch ein Formular.",
     email: "E-Mail",
     formNote: "Ihr seid eine norwegische Band? Das Formular für Bands gibt es nur auf der norwegischen Version dieser Seite, weil es für norwegische Bands gedacht ist.",
     formLink: "Zum Formular (auf Norwegisch)",
@@ -135,6 +135,7 @@ export const de: Dict = {
     name: "Name",
     subscribe: "Ja, gern",
     newsletterSuccess: "Danke. Ich schreibe, wenn es eine neue Band gibt, die sich zu hören lohnt.",
+    org: { kicker: "Für Clubs und Festivals", title: "Suchst du eine Band?", intro: "Erzähl mir ein bisschen von deiner Bühne. Das verpflichtet dich zu nichts. Ich lese jede Nachricht selbst und antworte persönlich.", orgName: "Club oder Festival", city: "Stadt", country: "Land", countryPick: "Land auswählen", countryOther: "Anderes Land", type: "Art", club: "Club", festival: "Festival", web: "Website oder Facebook", webHint: "Ein Link reicht, z. B. facebook.com/deinclub", email: "E-Mail", contactName: "Dein Name", optional: "optional", message: "Ein paar Worte", messageHint: "Was du suchst, ungefähr wie groß die Bühne ist und wann. Eine grobe Vorstellung reicht völlig.", submit: "Senden", sending: "Wird gesendet …", success: "Danke! Deine Nachricht ist angekommen, und ich antworte dir persönlich.", errors: { tooLong: "Das ist etwas lang geworden. Kannst du es kürzen?", send: "Entschuldige, bei mir ist etwas schiefgegangen, und die Nachricht wurde nicht gesendet. Versuch es bitte gleich noch einmal.", tooMany: "In der letzten Stunde sind von hier schon mehrere Nachrichten gekommen. Warte bitte kurz, bevor du es noch einmal versuchst." } },
     errors: { required: "Magst du das noch ausfüllen?", email: "Diese E-Mail-Adresse sieht nicht ganz richtig aus", url: "Bitte einen vollständigen Link angeben (https://…)" },
   },
   footer: {

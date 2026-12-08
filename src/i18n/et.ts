@@ -125,8 +125,8 @@ export const et: Dict = {
   },
   join: {
     kicker: "Ütle tere",
-    title: "Rääkige mulle oma bändist",
-    intro: "Olete Norra blues-, bluesrock-, americana-, roots- või jazzbänd ja huvitab esinemine Poolas, Baltimaades, Tšehhis, Slovakkias või saksakeelsetes riikides? Kuulaksin hea meelega, mida teete.",
+    title: "Räägime",
+    intro: "Vead klubi või festivali ja Norra blues, roots või jazz pakub huvi? Kirjuta mulle veidi oma lavast ja sellest, mida otsid, ning ma vastan ise. Norra bänd? Ka bändidele on oma vorm.",
     email: "E-post",
     formNote: "Olete Norra bänd? Bändide vorm on ainult selle lehe norrakeelses versioonis, sest see on mõeldud Norra bändidele.",
     formLink: "Mine vormi juurde (norra keeles)",
@@ -135,6 +135,7 @@ export const et: Dict = {
     name: "Nimi",
     subscribe: "Jah, anna teada",
     newsletterSuccess: "Aitäh. Kirjutan, kui leidub uus bänd, keda tasub kuulata.",
+    org: { kicker: "Klubidele ja festivalidele", title: "Otsid bändi?", intro: "Kirjuta mulle veidi oma lavast. See ei kohusta sind millekski. Loen iga sõnumit ise ja vastan isiklikult.", orgName: "Klubi või festival", city: "Linn", country: "Riik", countryPick: "Vali riik", countryOther: "Muu riik", type: "Tüüp", club: "Klubi", festival: "Festival", web: "Veebileht või Facebook", webHint: "Link sobib, nt facebook.com/sinuklubi", email: "E-post", contactName: "Sinu nimi", optional: "valikuline", message: "Paar sõna", messageHint: "Mida otsid, umbes kui suur on lava ja mis ajal. Ligikaudne ettekujutus on täiesti piisav.", submit: "Saada", sending: "Saadan…", success: "Aitäh! Sain su sõnumi kätte ja vastan isiklikult.", errors: { tooLong: "See läks veidi pikaks. Kas saaksid lühendada?", send: "Vabandust, minu poolel läks midagi valesti ja sõnumit ei saadetud. Proovi hetke pärast uuesti.", tooMany: "Viimase tunni jooksul on siit tulnud mitu sõnumit. Palun oota veidi, enne kui uuesti proovid." } },
     errors: { required: "Palun täida see väli", email: "See e-posti aadress ei tundu päris õige", url: "Palun lisa täielik link (https://…)" },
   },
   footer: {

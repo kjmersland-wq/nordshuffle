@@ -43,6 +43,7 @@ import * as V from "./views";
 import { type Profile, type Submission, SUBMISSION_STATUS, missingForPublish } from "./profiles";
 import { approvalMail, defaultProfile, profileFromForm, slugFree } from "./submissions";
 import { submissionPage, submissionsPage } from "./submission-views";
+import { LEAD_STATUS, type Lead, leadPage, leadsPage } from "./lead-views";
 
 const A = V.A;
 const SESSION_COOKIE = "ns_admin";
@@ -1382,6 +1383,121 @@ const routes: Route[] = [
     },
   },
 
+  // 6c. Henvendelser fra arrangører (skjemaet på /join)
+  {
+    method: "GET",
+    re: /^\/henvendelser$/,
+    h: async (c) =>
+      page(
+        leadsPage(
+          view(c),
+          await c.db.all<Lead>(
+            "SELECT * FROM organizer_leads ORDER BY CASE status WHEN 'ny' THEN 0 WHEN 'dialog' THEN 1 WHEN 'kontaktet' THEN 2 ELSE 3 END, created_at DESC",
+          ),
+        ),
+      ),
+  },
+  {
+    method: "GET",
+    re: /^\/henvendelser\/(\d+)$/,
+    h: async (c, m) => {
+      const l = await c.db.one<Lead>("SELECT * FROM organizer_leads WHERE id = ?", [Number(m[1])]);
+      if (!l) return go("/henvendelser", { err: "Fant ikke henvendelsen." });
+      const existing = l.organizer_id
+        ? null
+        : await c.db.one<{ id: number }>(
+            "SELECT id FROM organizers WHERE lower(email) = ? OR lower(alt_email) = ? ORDER BY id LIMIT 1",
+            [l.email, l.email],
+          );
+      return page(leadPage(view(c), l, existing?.id ?? null));
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/henvendelser\/(\d+)\/registrer$/,
+    h: async (c, m) => {
+      await formWithCsrf(c);
+      const id = Number(m[1]);
+      const l = await c.db.one<Lead>("SELECT * FROM organizer_leads WHERE id = ?", [id]);
+      if (!l) return go("/henvendelser", { err: "Fant ikke henvendelsen." });
+      if (l.organizer_id) return go(`/arrangorer/${l.organizer_id}`);
+      const isFb = /(^|\.)facebook\.com$/i.test(safeHost(l.web));
+      const o = Object.fromEntries(ORG_FIELDS.map((k) => [k, ""])) as Record<OrgField, string>;
+      Object.assign(o, {
+        country: l.country,
+        type: l.type === "club" ? "club" : "festival",
+        name: l.org_name,
+        city: l.city,
+        website: isFb ? "" : l.web,
+        facebook: isFb ? l.web : "",
+        email: l.email,
+        contact_person: l.contact_name,
+        language: l.lang,
+        status: "interessert",
+        notes: l.message
+          ? `Fra skjemaet på nettsiden: ${l.message}`
+          : "Tok kontakt via skjemaet på nettsiden.",
+      });
+      const oid = await insertOrg(c.db, o);
+      await addEvent(
+        c.db,
+        oid,
+        `Tok selv kontakt via arrangørskjemaet på nettsiden (${l.created_at.slice(0, 10)}).`,
+        "svar",
+      );
+      await c.db.run("UPDATE organizer_leads SET organizer_id = ?, updated_at = ? WHERE id = ?", [
+        oid,
+        now(),
+        id,
+      ]);
+      return go(`/arrangorer/${oid}`, { msg: `${l.org_name} er lagt i arrangørregisteret.` });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/henvendelser\/(\d+)\/koble$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      const oid = Number(form.get("organizer_id"));
+      const org = await c.db.one<{ id: number }>("SELECT id FROM organizers WHERE id = ?", [oid]);
+      if (!org) return go(`/henvendelser/${id}`, { err: "Fant ikke arrangøren." });
+      await c.db.run("UPDATE organizer_leads SET organizer_id = ?, updated_at = ? WHERE id = ?", [
+        oid,
+        now(),
+        id,
+      ]);
+      await addEvent(c.db, oid, "Tok selv kontakt via arrangørskjemaet på nettsiden.", "svar");
+      return go(`/henvendelser/${id}`, { msg: "Koblet til arrangøren." });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/henvendelser\/(\d+)\/status$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      const status = has(LEAD_STATUS, form.get("status")) ? form.get("status") : "ny";
+      await c.db.run(
+        "UPDATE organizer_leads SET status = ?, notes = ?, updated_at = ? WHERE id = ?",
+        [status, form.get("notes").replace(/\r\n/g, "\n").trim(), now(), id],
+      );
+      return go(`/henvendelser/${id}`, { msg: "Lagret." });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/henvendelser\/(\d+)\/slett$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      if (!form.get("confirm"))
+        return go(`/henvendelser/${id}`, { err: "Kryss av for å bekrefte." });
+      await c.db.run("DELETE FROM organizer_leads WHERE id = ?", [id]);
+      return go("/henvendelser", { msg: "Henvendelsen er slettet." });
+    },
+  },
+
   // 6b. Innsendinger fra bandskjemaet
   {
     method: "GET",
@@ -1616,6 +1732,14 @@ const routes: Route[] = [
     },
   },
 ];
+
+function safeHost(u: string): string {
+  try {
+    return new URL(u).hostname;
+  } catch {
+    return "";
+  }
+}
 
 async function loadSubmission(
   c: Ctx,

@@ -125,8 +125,8 @@ export const lv: Dict = {
   },
   join: {
     kicker: "Pasveicini",
-    title: "Pastāstiet man par savu grupu",
-    intro: "Esat Norvēģijas blūza, blūzroka, americana, roots vai džeza grupa, un jūs interesē koncerti Polijā, Baltijā, Čehijā, Slovākijā vai vāciski runājošajās valstīs? Labprāt dzirdētu, ko jūs darāt.",
+    title: "Parunāsim",
+    intro: "Vadi klubu vai festivālu un tevi interesē Norvēģijas blūzs, roots vai džezs? Uzraksti man mazliet par savu skatuvi un to, ko meklē, un es atbildēšu pats. Norvēģijas grupa? Arī grupām ir sava veidlapa.",
     email: "E-pasts",
     formNote: "Esat Norvēģijas grupa? Grupu veidlapa ir tikai šīs lapas norvēģu versijā, jo tā paredzēta Norvēģijas grupām.",
     formLink: "Uz veidlapu (norvēģu valodā)",
@@ -135,6 +135,7 @@ export const lv: Dict = {
     name: "Vārds",
     subscribe: "Jā, paziņo man",
     newsletterSuccess: "Paldies. Uzrakstīšu, kad būs jauna grupa, kuru vērts dzirdēt.",
+    org: { kicker: "Klubiem un festivāliem", title: "Meklē grupu?", intro: "Uzraksti man mazliet par savu skatuvi. Tas tevi ne pie kā nesaista. Katru ziņu izlasu pats un atbildu personīgi.", orgName: "Klubs vai festivāls", city: "Pilsēta", country: "Valsts", countryPick: "Izvēlies valsti", countryOther: "Cita valsts", type: "Veids", club: "Klubs", festival: "Festivāls", web: "Mājaslapa vai Facebook", webHint: "Pietiek ar saiti, piem., facebook.com/tavsklubs", email: "E-pasts", contactName: "Tavs vārds", optional: "nav obligāti", message: "Daži vārdi", messageHint: "Ko meklē, aptuveni cik liela ir skatuve un kad. Pietiek ar aptuvenu priekšstatu.", submit: "Sūtīt", sending: "Sūta…", success: "Paldies! Saņēmu tavu ziņu un atbildēšu personīgi.", errors: { tooLong: "Sanāca mazliet par garu. Vai vari saīsināt?", send: "Atvaino, manā pusē kaut kas nogāja greizi, un ziņa netika nosūtīta. Lūdzu, mēģini vēlreiz pēc brīža.", tooMany: "Pēdējās stundas laikā no šejienes ir saņemtas vairākas ziņas. Lūdzu, mazliet pagaidi, pirms mēģini vēlreiz." } },
     errors: { required: "Lūdzu, aizpildi šo lauku", email: "Šī e-pasta adrese neizskatās gluži pareiza", url: "Lūdzu, pievieno pilnu saiti (https://…)" },
   },
   footer: {

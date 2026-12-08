@@ -1,5 +1,6 @@
 // Offentlige endepunkter som bruker databasen (kalles fra src/server.ts):
 //   POST /api/band-innsending  tar imot bandskjemaet fra /no/join og lagrer det i submissions
+//   POST /api/arrangor         tar imot arrangørskjemaet fra /join (alle språk) og lagrer det i organizer_leads
 //   GET  /media/band/:id       viser et opplastet bilde, men bare hvis en publisert profil bruker det
 import { type Env, loadSettings } from "./config";
 import { type D1Like, Db, ago, ensureSchema } from "./db";
@@ -7,6 +8,8 @@ import { send as sendMail } from "./mailer";
 import { b64d, b64e } from "./security";
 import { getAppSettings, withSender } from "./store";
 import { BAND_FORM } from "@/components/pages/band-form-no";
+import { LANGS as SITE_LANGS } from "@/i18n/config";
+import { parseLead, validateLead } from "@/lib/organizer-lead";
 import {
   IMAGE_TYPES,
   MAX_STORED_IMAGE,
@@ -15,6 +18,7 @@ import {
 } from "@/lib/band-submission";
 
 export const SUBMIT_PATH = "/api/band-innsending";
+export const LEAD_PATH = "/api/arrangor";
 export const MAX_PER_HOUR = 5;
 const MAX_BODY = 12 * 1024 * 1024;
 
@@ -43,7 +47,9 @@ async function ipHash(req: Request, salt: string): Promise<string> {
 }
 
 export function isPublicDbPath(pathname: string): boolean {
-  return pathname === SUBMIT_PATH || /^\/media\/band\/\d+$/.test(pathname);
+  return (
+    pathname === SUBMIT_PATH || pathname === LEAD_PATH || /^\/media\/band\/\d+$/.test(pathname)
+  );
 }
 
 export async function handlePublic(request: Request, env: Env): Promise<Response> {
@@ -53,6 +59,11 @@ export async function handlePublic(request: Request, env: Env): Promise<Response
     if (request.method !== "POST") return json({ ok: false }, 405);
     if (!db) return json({ ok: false, errors: { _form: BAND_FORM.errors.send } }, 503);
     return submit(request, env, db);
+  }
+  if (url.pathname === LEAD_PATH) {
+    if (request.method !== "POST") return json({ ok: false }, 405);
+    if (!db) return json({ ok: false }, 503);
+    return lead(request, env, db);
   }
   const m = /^\/media\/band\/(\d+)$/.exec(url.pathname);
   if (m && request.method === "GET" && db) return image(db, Number(m[1]));
@@ -142,6 +153,59 @@ async function notify(
     "Ingenting er publisert. Profilen blir først synlig når du har redigert teksten, bandet har godkjent den og du trykker Publiser.",
   ].join("\n");
   await sendMail(withSender(s, a), a.notifyEmail, `Ny innsending: ${band}`.slice(0, 120), body);
+}
+
+/** Arrangørskjemaet på /join (alle språk). Feil sendes som koder; nettleseren viser teksten på riktig språk. */
+async function lead(req: Request, env: Env, db: Db): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (origin && origin !== new URL(req.url).origin) return json({ ok: false }, 403);
+  if (Number(req.headers.get("content-length") ?? 0) > 64 * 1024) return json({ ok: false }, 413);
+  let fd: FormData;
+  try {
+    fd = await req.formData();
+  } catch {
+    return json({ ok: false }, 400);
+  }
+  if (String(fd.get("website") ?? "").trim()) return json({ ok: true }); // honningkrukke
+  const errors = validateLead(fd);
+  if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
+
+  await ensureSchema(db);
+  const s = loadSettings(env);
+  const hash = await ipHash(req, s.sessionSecret);
+  const recent = await db.one<{ n: number }>(
+    "SELECT COUNT(*) AS n FROM organizer_leads WHERE ip_hash = ? AND created_at >= ?",
+    [hash, ago({ minutes: 60 })],
+  );
+  if ((recent?.n ?? 0) >= MAX_PER_HOUR) return json({ ok: false, reason: "tooMany" }, 429);
+
+  const langRaw = String(fd.get("lang") ?? "");
+  const lang = (SITE_LANGS as readonly string[]).includes(langRaw) ? langRaw : "en";
+  const row = parseLead(fd, lang);
+  const cols = Object.keys(row) as (keyof typeof row)[];
+  const id = await db.run(
+    `INSERT INTO organizer_leads (${cols.join(", ")}, ip_hash) VALUES (${cols.map(() => "?").join(", ")}, ?)`,
+    [...cols.map((k) => row[k]), hash],
+  );
+  const where = [row.city, row.country].filter(Boolean).join(", ");
+  await sendNotice(db, env, `Ny arrangør: ${row.org_name}`, [
+    `${row.org_name} (${row.type === "club" ? "klubb" : "festival"}, ${where}) har fylt ut arrangørskjemaet.`,
+    "",
+    `${row.contact_name ? row.contact_name + " " : ""}<${row.email}>`,
+    row.web,
+    "",
+    row.message ? `Melding:\n${row.message}\n` : "",
+    `Se henvendelsen: ${new URL(req.url).origin}/admin/henvendelser/${id}`,
+  ]).catch((e: unknown) => console.error("[arrangør] varsel feilet", e));
+  return json({ ok: true, id });
+}
+
+/** Kort varsel til Kjell (adressen under Innstillinger). Sendes bare når e-post er koblet til. */
+async function sendNotice(db: Db, env: Env, subject: string, lines: string[]): Promise<void> {
+  const s = loadSettings(env);
+  const a = await getAppSettings(db, s);
+  if (!a.notifyEmail || s.provider === "copy") return;
+  await sendMail(withSender(s, a), a.notifyEmail, subject.slice(0, 120), lines.join("\n"));
 }
 
 async function image(db: Db, id: number): Promise<Response> {

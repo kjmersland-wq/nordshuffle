@@ -125,8 +125,8 @@ export const en: Dict = {
   },
   join: {
     kicker: "Say hello",
-    title: "Tell me about your band",
-    intro: "Are you a Norwegian blues, blues rock, Americana, roots or jazz band, curious about playing in Poland, the Baltics, Czechia, Slovakia or the German-speaking countries? I'd like to hear what you do.",
+    title: "Let's talk",
+    intro: "Run a club or a festival and curious about Norwegian blues, roots or jazz? Tell me a little about your stage and what you're looking for, and I'll write back myself. Norwegian band? There's a form for you too.",
     email: "Email",
     formNote: "Norwegian band? The band form is only on the Norwegian version of this page, since it's written for Norwegian bands.",
     formLink: "Go to the form (in Norwegian)",
@@ -135,6 +135,7 @@ export const en: Dict = {
     name: "Name",
     subscribe: "Yes, let me know",
     newsletterSuccess: "Thank you. I'll write when there's a new band worth hearing.",
+    org: { kicker: "For clubs and festivals", title: "Looking for a band?", intro: "Tell me a little about your stage. It doesn't commit you to anything. I read every message myself and write back personally.", orgName: "Club or festival", city: "City", country: "Country", countryPick: "Choose a country", countryOther: "Another country", type: "Type", club: "Club", festival: "Festival", web: "Website or Facebook", webHint: "A link is fine, e.g. facebook.com/yourclub", email: "Email", contactName: "Your name", optional: "optional", message: "A few words", messageHint: "What you're looking for, roughly how big the stage is, and when. A rough idea is plenty.", submit: "Send", sending: "Sending…", success: "Thank you! I've got your message and will write back personally.", errors: { tooLong: "That's a bit long. Could you shorten it?", send: "Sorry, something went wrong on my side and the message wasn't sent. Please try again in a moment.", tooMany: "I've had several messages from here in the last hour. Please wait a little before trying again." } },
     errors: { required: "Could you fill this in?", email: "That email doesn't look quite right", url: "Could you add a full link (https://…)?" },
   },
   footer: {

@@ -7,10 +7,12 @@
 //   2: migrations/0002_contacts.sql (alternativ e-post, Facebook, verifisert) + seed/contacts.sql
 //      (verifiserte kontakter: oppdaterer kontaktinfo, legger til manglende, rører ikke status/historikk).
 //   7: migrations/0004_submissions.sql (innsendinger fra bandskjemaet og redigerte bandprofiler).
+//   8: migrations/0005_organizer_leads.sql (henvendelser fra arrangører via skjemaet på /join).
 import MIGRATION_1 from "../../migrations/0001_init.sql?raw";
 import MIGRATION_2 from "../../migrations/0002_contacts.sql?raw";
 import MIGRATION_3 from "../../migrations/0003_contact_list.sql?raw";
 import MIGRATION_4 from "../../migrations/0004_submissions.sql?raw";
+import MIGRATION_5 from "../../migrations/0005_organizer_leads.sql?raw";
 import CONTACTS_SQL from "../../seed/contacts.sql?raw";
 import CZ_SK_SQL from "../../seed/cz-sk.sql?raw";
 import CONTACT_LIST_SQL from "../../seed/contact-list.sql?raw";
@@ -32,7 +34,7 @@ export interface D1Like {
   batch(statements: D1Statement[]): Promise<unknown>;
 }
 
-export const SCHEMA_VERSION = "7";
+export const SCHEMA_VERSION = "8";
 
 export class Db {
   constructor(readonly d1: D1Like) {}
@@ -121,6 +123,7 @@ async function migrate(db: Db): Promise<void> {
   if (current < 5) stmts.push(...splitSql(CONTACT_LIST_2_SQL));
   if (current < 6) stmts.push(...splitSql(CONTACT_LIST_3_SQL));
   if (current < 7) stmts.push(...splitSql(MIGRATION_4));
+  if (current < 8) stmts.push(...splitSql(MIGRATION_5));
   stmts.push(
     `INSERT INTO admin_meta (key, value) VALUES ('schema', '${SCHEMA_VERSION}') ` +
       "ON CONFLICT(key) DO UPDATE SET value = excluded.value",

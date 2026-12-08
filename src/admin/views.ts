@@ -60,6 +60,7 @@ const MENU: [string, string][] = [
   ["/kontakter", "Kontaktliste"],
   ["/utsendelse", "Ny utsendelse"],
   ["/utsendelser", "Utsendelser og kø"],
+  ["/henvendelser", "Henvendelser"],
   ["/innsendinger", "Innsendinger"],
   ["/band", "Band"],
   ["/maler", "Maler"],

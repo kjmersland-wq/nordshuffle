@@ -125,8 +125,8 @@ export const lt: Dict = {
   },
   join: {
     kicker: "Pasisveikink",
-    title: "Papasakokite man apie savo grupę",
-    intro: "Esate norvegų bliuzo, bliuzroko, americana, roots ar džiazo grupė ir jums įdomu koncertuoti Lenkijoje, Baltijos šalyse, Čekijoje, Slovakijoje ar vokiškai kalbančiose šalyse? Mielai išgirsčiau, ką darote.",
+    title: "Pasikalbėkime",
+    intro: "Vadovauji klubui ar festivaliui ir tau įdomus norvegų bliuzas, roots ar džiazas? Parašyk man truputį apie savo sceną ir ko ieškai, o aš atsakysiu pats. Norvegijos grupė? Grupėms irgi yra forma.",
     email: "El. paštas",
     formNote: "Esate Norvegijos grupė? Grupių forma yra tik norvegiškoje šio puslapio versijoje, nes ji skirta Norvegijos grupėms.",
     formLink: "Eiti į formą (norvegų kalba)",
@@ -135,6 +135,7 @@ export const lt: Dict = {
     name: "Vardas",
     subscribe: "Taip, praneškite",
     newsletterSuccess: "Ačiū. Parašysiu, kai atsiras nauja grupė, kurią verta išgirsti.",
+    org: { kicker: "Klubams ir festivaliams", title: "Ieškai grupės?", intro: "Parašyk man truputį apie savo sceną. Tai tavęs niekuo neįpareigoja. Kiekvieną žinutę skaitau pats ir atsakau asmeniškai.", orgName: "Klubas ar festivalis", city: "Miestas", country: "Šalis", countryPick: "Pasirink šalį", countryOther: "Kita šalis", type: "Tipas", club: "Klubas", festival: "Festivalis", web: "Svetainė ar Facebook", webHint: "Užtenka nuorodos, pvz., facebook.com/tavoklubas", email: "El. paštas", contactName: "Tavo vardas", optional: "neprivaloma", message: "Keli žodžiai", messageHint: "Ko ieškai, maždaug kokio dydžio scena ir kada. Užtenka apytikslio vaizdo.", submit: "Siųsti", sending: "Siunčiama…", success: "Ačiū! Gavau tavo žinutę ir atsakysiu asmeniškai.", errors: { tooLong: "Šiek tiek per ilga. Ar galėtum sutrumpinti?", send: "Atsiprašau, mano pusėje kažkas nepavyko ir žinutė nebuvo išsiųsta. Pabandyk dar kartą po akimirkos.", tooMany: "Per pastarąją valandą iš čia gavau kelias žinutes. Palauk šiek tiek prieš bandant dar kartą." } },
     errors: { required: "Prašome užpildyti šį lauką", email: "Šis el. pašto adresas atrodo ne visai teisingas", url: "Prašome nurodyti visą nuorodą (https://…)" },
   },
   footer: {

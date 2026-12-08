@@ -142,6 +142,7 @@ export const no: Dict = {
     name: "Navn",
     subscribe: "Ja, gi meg beskjed",
     newsletterSuccess: "Takk. Jeg skriver når det kommer et nytt band som er verdt å høre.",
+    org: { kicker: "For klubber og festivaler", title: "Leter du etter et band?", intro: "Fortell meg litt om scenen din. Det forplikter deg ikke til noe. Jeg leser hver melding selv og svarer personlig.", orgName: "Klubb eller festival", city: "By", country: "Land", countryPick: "Velg land", countryOther: "Annet land", type: "Type", club: "Klubb", festival: "Festival", web: "Nettside eller Facebook", webHint: "En lenke holder, f.eks. facebook.com/klubbendin", email: "E-post", contactName: "Navnet ditt", optional: "valgfritt", message: "Noen ord", messageHint: "Hva du leter etter, omtrent hvor stor scenen er og når. Et grovt bilde holder lenge.", submit: "Send", sending: "Sender …", success: "Takk! Jeg har fått meldingen din og svarer personlig.", errors: { tooLong: "Det ble litt langt. Kan du korte det ned?", send: "Beklager, noe gikk galt hos meg, og meldingen ble ikke sendt. Prøv igjen om litt.", tooMany: "Jeg har fått flere meldinger herfra den siste timen. Vent litt før du prøver igjen." } },
     errors: { required: "Kan du fylle inn dette?", email: "Den e-postadressen ser ikke helt riktig ut", url: "Kan du legge inn en hel lenke (https://…)?" },
   },
   footer: {

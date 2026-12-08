@@ -125,8 +125,8 @@ export const pl: Dict = {
   },
   join: {
     kicker: "Przywitaj się",
-    title: "Opowiedzcie mi o swoim zespole",
-    intro: "Gracie norweskiego bluesa, blues rocka, americanę, roots albo jazz i ciekawi Was granie w Polsce, krajach bałtyckich, Czechach, na Słowacji lub w krajach niemieckojęzycznych? Chętnie posłucham, co robicie.",
+    title: "Porozmawiajmy",
+    intro: "Prowadzisz klub albo festiwal i ciekawi Cię norweski blues, roots lub jazz? Napisz mi kilka słów o swojej scenie i o tym, czego szukasz, a odpiszę osobiście. Jesteście norweskim zespołem? Dla Was też jest formularz.",
     email: "E-mail",
     formNote: "Jesteście norweskim zespołem? Formularz dla zespołów jest tylko w norweskiej wersji tej strony, bo jest przeznaczony dla norweskich zespołów.",
     formLink: "Przejdź do formularza (po norwesku)",
@@ -135,6 +135,7 @@ export const pl: Dict = {
     name: "Imię",
     subscribe: "Tak, dajcie znać",
     newsletterSuccess: "Dziękuję. Napiszę, gdy pojawi się nowy zespół, którego warto posłuchać.",
+    org: { kicker: "Dla klubów i festiwali", title: "Szukasz zespołu?", intro: "Napisz mi kilka słów o swojej scenie. Do niczego to nie zobowiązuje. Czytam każdą wiadomość sam i odpisuję osobiście.", orgName: "Klub lub festiwal", city: "Miasto", country: "Kraj", countryPick: "Wybierz kraj", countryOther: "Inny kraj", type: "Rodzaj", club: "Klub", festival: "Festiwal", web: "Strona internetowa lub Facebook", webHint: "Wystarczy link, np. facebook.com/twojklub", email: "E-mail", contactName: "Twoje imię", optional: "opcjonalnie", message: "Kilka słów", messageHint: "Czego szukasz, mniej więcej jak duża jest scena i w jakim terminie. Wystarczy ogólny zarys.", submit: "Wyślij", sending: "Wysyłam…", success: "Dziękuję! Dostałem Twoją wiadomość i odpiszę osobiście.", errors: { tooLong: "To trochę za długie. Możesz skrócić?", send: "Przepraszam, coś poszło nie tak po mojej stronie i wiadomość nie została wysłana. Spróbuj ponownie za chwilę.", tooMany: "W ciągu ostatniej godziny dostałem stąd kilka wiadomości. Poczekaj chwilę, zanim spróbujesz ponownie." } },
     errors: { required: "Uzupełnij, proszę, to pole", email: "Ten adres e-mail nie wygląda poprawnie", url: "Dodaj, proszę, pełny link (https://…)" },
   },
   footer: {

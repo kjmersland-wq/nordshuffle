@@ -47,6 +47,12 @@ export type Dict = {
   join: {
     kicker: string; title: string; intro: string; formNote: string; formLink: string; email: string;
     newsletterTitle: string; newsletterIntro: string; name: string; subscribe: string; newsletterSuccess: string;
+    org: {
+      kicker: string; title: string; intro: string; orgName: string; city: string; country: string; countryPick: string; countryOther: string;
+      type: string; club: string; festival: string; web: string; webHint: string; email: string; contactName: string; optional: string;
+      message: string; messageHint: string; submit: string; sending: string; success: string;
+      errors: { tooLong: string; send: string; tooMany: string };
+    };
     errors: { required: string; email: string; url: string };
   };
   footer: { line: string; copyright: string; contact: string; languages: string; draft: string };
