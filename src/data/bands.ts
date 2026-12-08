@@ -7,7 +7,8 @@
 import type { Lang } from "@/i18n/config";
 
 export type Localized = { en: string } & Partial<Record<Exclude<Lang, "en">, string>>;
-export type GenreKey = "blues" | "jazz" | "bluesjazz" | "bluesrock" | "roots" | "soul" | "delta" | "americana";
+// Focus: blues, blues rock, Americana and roots, with room for blues-jazz where it fits.
+export type GenreKey = "blues" | "bluesrock" | "americana" | "roots" | "delta" | "bluesjazz";
 export type Venue = "club" | "festival";
 export type Region = "PL" | "BALTICS" | "DACH";
 
@@ -57,7 +58,7 @@ export const bands: Band[] = [
     placeholder: true,
     featured: true,
     hometown: "Kristiansand, Norway",
-    genres: ["blues", "bluesjazz", "roots"],
+    genres: ["blues", "bluesrock", "roots"],
     venues: ["club", "festival"],
     compactSetup: { en: "Yes – stripped-down club set-up on a 3 × 3 m stage, small backline, quick load-in (placeholder)" },
     members: { count: 4, roles: { en: "Vocals & guitar, lead guitar, bass, drums (placeholder)" } },

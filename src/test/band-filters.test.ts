@@ -30,8 +30,8 @@ describe("band filters", () => {
     expect(filterBands(clubOnly, { venue: "both" })).toHaveLength(0);
     expect(filterBands(clubOnly, { venue: "festival" })).toHaveLength(0);
   });
-  it("finds the placeholder band under blues-jazz crossover", () => {
-    expect(filterBands(bands, { genre: "bluesjazz" })).toHaveLength(1);
-    expect(filterBands(bands, { genre: "jazz" })).toHaveLength(0);
+  it("finds the placeholder band under blues rock, not under Americana", () => {
+    expect(filterBands(bands, { genre: "bluesrock" })).toHaveLength(1);
+    expect(filterBands(bands, { genre: "americana" })).toHaveLength(0);
   });
 });
