@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { canonicalRedirect } from "./lib/canonical-host";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -55,6 +56,9 @@ function isAdminPath(request: Request): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // nordshuffle.com → https://www.nordshuffle.com (301, alle undersider).
+    const redirect = canonicalRedirect(request);
+    if (redirect) return redirect;
     const { pathname } = new URL(request.url);
     // Bandskjemaet (/api/band-innsending) og bilder til publiserte band (/media/band/:id).
     if (pathname === "/api/band-innsending" || pathname.startsWith("/media/band/")) {

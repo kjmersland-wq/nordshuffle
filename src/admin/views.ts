@@ -1206,7 +1206,7 @@ export function bandFormPage(v: View, b: Partial<Band>, isNew: boolean, error = 
             type="url"
             name="page_url"
             value="${val("page_url")}"
-            placeholder="https://nordshuffle.com/bands/…"
+            placeholder="https://www.nordshuffle.com/bands/…"
         /></label>
         <label>Presskit (EPK) <input type="url" name="epk_url" value="${val("epk_url")}" /></label>
         <label class="wide"

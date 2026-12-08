@@ -2,7 +2,7 @@ export const LANGS = ["en", "pl", "et", "lv", "lt", "de", "no"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "en";
 // Absolute site origin used for canonical/hreflang URLs.
-export const SITE_URL = "https://nordshuffle.com";
+export const SITE_URL = "https://www.nordshuffle.com";
 
 export const OG_LOCALE: Record<Lang, string> = {
   en: "en_GB",
