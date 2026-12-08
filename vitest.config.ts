@@ -11,6 +11,10 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "cloudflare:workers": path.resolve(__dirname, "./src/test/stubs/cloudflare-workers.ts"),
+      "cloudflare:sockets": path.resolve(__dirname, "./src/test/stubs/cloudflare-sockets.ts"),
+    },
   },
 });

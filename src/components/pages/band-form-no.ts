@@ -58,6 +58,7 @@ export const BAND_FORM = {
   optional: "valgfritt",
   message: "Noe annet du vil at jeg skal vite?",
   submit: "Send til meg",
+  sending: "Sender …",
   success:
     "Takk! Jeg har fått det dere sendte. Jeg lytter gjennom og tar kontakt, og dere får se teksten før den går til noen arrangør.",
   errors: {
@@ -73,5 +74,10 @@ export const BAND_FORM = {
     people: "Skriv et tall, for eksempel 4",
     members: "Fyll inn navn og instrument for minst ett medlem",
     memberRole: "Hva spiller hen?",
+    tooLong: "Dette ble litt langt. Kan du korte det ned?",
+    imageTooBig:
+      "Bildet ble for stort for meg å ta imot. Prøv et mindre bilde, eller lim inn en lenke i stedet.",
+    send: "Beklager, noe gikk galt hos meg, og skjemaet ble ikke sendt. Prøv igjen om litt. Fungerer det fortsatt ikke, send meg en e-post, så ordner vi det.",
+    tooMany: "Jeg har fått flere innsendinger herfra den siste timen. Vent litt før du prøver igjen.",
   },
 } as const;

@@ -1,6 +1,7 @@
 // Liten klient-JS for /admin (lastes som /admin/admin.js, CSP: script-src 'self').
 // 1) Kopier-knapper: data-copy="#id" kopierer verdien/teksten til elementet.
 // 2) «Åpne i e-postprogram» bruker emne og tekst slik de står (også etter redigering).
+// 3) data-fill="#kilde" data-target="#felt" fyller et tomt tekstfelt med teksten fra kilden.
 (function () {
   "use strict";
   function textOf(el) {
@@ -38,6 +39,19 @@
           btn.classList.remove("copied");
         }, 2000);
       });
+      return;
+    }
+    var fill = ev.target.closest && ev.target.closest("[data-fill]");
+    if (fill) {
+      var src = document.querySelector(fill.getAttribute("data-fill"));
+      var dst = document.querySelector(fill.getAttribute("data-target"));
+      if (!src || !dst) return;
+      if (dst.value.trim()) {
+        fill.textContent = "Feltet er ikke tomt";
+        return;
+      }
+      dst.value = textOf(src).trim();
+      dst.focus();
       return;
     }
     var mail = ev.target.closest && ev.target.closest("[data-mailto]");

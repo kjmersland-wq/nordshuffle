@@ -104,7 +104,7 @@ describe("verifiserte kontakter", () => {
     await c.get("/admin");
     expect(
       d1.one<{ value: string }>("SELECT value FROM admin_meta WHERE key = 'schema'")?.value,
-    ).toBe("6");
+    ).toBe("7");
     expect(
       d1.all(
         "SELECT * FROM events WHERE organizer_id = ? AND text LIKE 'Kontaktinfo oppdatert fra verifisert%'",

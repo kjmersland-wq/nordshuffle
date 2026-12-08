@@ -38,7 +38,8 @@ export interface View {
 
 const label = (map: Record<string, string>, k: string | null | undefined): string =>
   map[k ?? ""] ?? k ?? "";
-const csrfField = (v: View): Html => html`<input type="hidden" name="csrf" value="${v.csrf}" />`;
+export const csrfField = (v: View): Html =>
+  html`<input type="hidden" name="csrf" value="${v.csrf}" />`;
 const mailChip = (status: string): Html =>
   html`<span class="chip st-${status}">${label(MAIL_STATUS, status)}</span>`;
 const statusChip = (s: string): Html =>
@@ -46,11 +47,11 @@ const statusChip = (s: string): Html =>
 const kindLabel = (k: string): string => label(KIND_SHORT, k);
 /** Bare http(s)-lenker blir klikkbare; alt annet vises som tekst. */
 const isHttp = (u: string): boolean => /^https?:\/\/[^\s"'<>]+$/i.test(u);
-const extLink = (u: string, text?: string): Html | string =>
+export const extLink = (u: string, text?: string): Html | string =>
   isHttp(u)
     ? html`<a href="${u}" rel="noopener noreferrer nofollow" target="_blank">${text ?? u}</a>`
     : u;
-const fmtDate = (d: string): string =>
+export const fmtDate = (d: string): string =>
   /^\d{4}-\d{2}-\d{2}/.test(d) ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : d;
 
 const MENU: [string, string][] = [
@@ -59,6 +60,7 @@ const MENU: [string, string][] = [
   ["/kontakter", "Kontaktliste"],
   ["/utsendelse", "Ny utsendelse"],
   ["/utsendelser", "Utsendelser og kø"],
+  ["/innsendinger", "Innsendinger"],
   ["/band", "Band"],
   ["/maler", "Maler"],
   ["/innstillinger", "Innstillinger"],
@@ -1406,6 +1408,14 @@ export function settingsPage(
             >Dagskvote (maks 15)
             <input type="number" name="daily_limit" min="1" max="15" value="${a.dailyLimit}"
           /></label>
+          <h2>Varsel om nye innsendinger</h2>
+          <label
+            >Send en kort e-post hit når et band sender inn skjemaet
+            <input type="email" name="notify_email" value="${a.notifyEmail}" placeholder="din@adresse.no"
+          /></label>
+          <p class="small muted">
+            ${info.provider === "copy" ? "E-post er ikke koblet til ennå, så varselet sendes først når Resend eller SMTP er satt opp (se til høyre). Innsendingene ligger uansett under Innsendinger." : "La feltet stå tomt hvis du ikke vil ha varsel."}
+          </p>
           <button class="primary">Lagre</button>
         </form>
         <section class="card">

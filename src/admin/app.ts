@@ -29,7 +29,7 @@ import {
   wordCount,
 } from "./mail-templates";
 import { send as sendMail } from "./mailer";
-import { checkLogin, newToken, sign, unsign } from "./security";
+import { b64d, checkLogin, newToken, sign, unsign } from "./security";
 import {
   getAppSettings,
   getTemplate,
@@ -40,6 +40,9 @@ import {
 } from "./store";
 import type { Band, EventRow, Organizer, Outreach } from "./types";
 import * as V from "./views";
+import { type Profile, type Submission, SUBMISSION_STATUS, missingForPublish } from "./profiles";
+import { approvalMail, defaultProfile, profileFromForm, slugFree } from "./submissions";
+import { submissionPage, submissionsPage } from "./submission-views";
 
 const A = V.A;
 const SESSION_COOKIE = "ns_admin";
@@ -175,7 +178,7 @@ function view(c: Ctx, extra: { msg?: string; err?: string } = {}): V.View {
 
 const page = (body: string, status = 200): Response => respond(body, status);
 
-type Form = { get(k: string): string; file(k: string): File | null };
+type Form = { get(k: string): string; all(k: string): string[]; file(k: string): File | null };
 
 async function readForm(req: Request): Promise<Form> {
   const fd = await req.formData();
@@ -184,6 +187,7 @@ async function readForm(req: Request): Promise<Form> {
       const v = fd.get(k);
       return typeof v === "string" ? v : "";
     },
+    all: (k) => fd.getAll(k).filter((v): v is string => typeof v === "string"),
     file: (k) => {
       const v = fd.get(k) as unknown;
       return v && typeof v === "object" && "text" in v ? (v as File) : null;
@@ -1378,6 +1382,201 @@ const routes: Route[] = [
     },
   },
 
+  // 6b. Innsendinger fra bandskjemaet
+  {
+    method: "GET",
+    re: /^\/innsendinger$/,
+    h: async (c) =>
+      page(
+        submissionsPage(
+          view(c),
+          await c.db.all<Submission>(
+            "SELECT * FROM submissions ORDER BY CASE status WHEN 'ny' THEN 0 WHEN 'under_arbeid' THEN 1 ELSE 2 END, created_at DESC",
+          ),
+        ),
+      ),
+  },
+  {
+    method: "GET",
+    re: /^\/innsendinger\/(\d+)$/,
+    h: async (c, m) => {
+      const d = await loadSubmission(c, Number(m[1]));
+      if (!d) return go("/innsendinger", { err: "Fant ikke innsendingen." });
+      const a = await getAppSettings(c.db, c.s);
+      const p = d.profile ?? defaultProfile(d.s, d.uploadId);
+      return page(
+        submissionPage(view(c), {
+          s: d.s,
+          p,
+          saved: Boolean(d.profile),
+          uploadId: d.uploadId,
+          approval: approvalMail(d.s, p, a.mailFromName, c.url.origin),
+          siteOrigin: c.url.origin,
+        }),
+      );
+    },
+  },
+  {
+    method: "GET",
+    re: /^\/innsendinger\/(\d+)\/bilde$/,
+    h: async (c, m) => {
+      const img = await c.db.one<{ mime: string; data: string }>(
+        "SELECT mime, data FROM submission_images WHERE submission_id = ? ORDER BY id LIMIT 1",
+        [Number(m[1])],
+      );
+      if (!img) return respond("Fant ikke bildet.", 404, "text/plain; charset=utf-8");
+      const h = new Headers({ ...SECURITY_HEADERS, "Content-Type": img.mime });
+      return new Response(b64d(img.data) as Uint8Array<ArrayBuffer>, { headers: h });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/innsendinger\/(\d+)\/profil$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      const d = await loadSubmission(c, id);
+      if (!d) return go("/innsendinger", { err: "Fant ikke innsendingen." });
+      const base = d.profile ?? defaultProfile(d.s, d.uploadId);
+      const { p, errors } = profileFromForm(form, base, d.uploadId);
+      if (p.slug && !(await slugFree(c.db, p.slug, id))) {
+        errors.push(`Adressen /bands/${p.slug} er allerede i bruk. Velg en annen.`);
+      }
+      if (errors.length) return go(`/innsendinger/${id}`, { err: errors.join(" ") });
+      const cols = [
+        "slug",
+        "name",
+        "hometown",
+        "genres",
+        "venues",
+        "members_count",
+        "member_roles",
+        "short_bio",
+        "long_bio",
+        "quotes",
+        "videos",
+        "image_id",
+        "photo_url",
+        "photo_credit",
+        "compact_setup",
+        "stage_needs",
+        "set_length",
+        "tech_rider_url",
+        "contact_email",
+        "website",
+        "approved",
+      ] as const satisfies readonly (keyof Profile)[];
+      const vals = cols.map((k) => p[k] as Param);
+      if (d.profile) {
+        await c.db.run(
+          `UPDATE band_profiles SET ${cols.map((k) => `${k} = ?`).join(", ")}, updated_at = ? WHERE submission_id = ?`,
+          [...vals, now(), id],
+        );
+      } else {
+        await c.db.run(
+          `INSERT INTO band_profiles (submission_id, ${cols.join(", ")}, updated_at) VALUES (?, ${cols.map(() => "?").join(", ")}, ?)`,
+          [id, ...vals, now()],
+        );
+      }
+      // Tar bandet tilbake godkjenningen, tas profilen ned til den er godkjent igjen.
+      let msg = "Profilen er lagret.";
+      if (d.profile?.published && !p.approved) {
+        await c.db.run("UPDATE band_profiles SET published = 0 WHERE submission_id = ?", [id]);
+        await c.db.run(
+          "UPDATE submissions SET status = 'under_arbeid', updated_at = ? WHERE id = ?",
+          [now(), id],
+        );
+        msg = "Lagret. Profilen er tatt ned fra nettsiden fordi godkjenningen er fjernet.";
+      } else if (d.s.status === "ny") {
+        await c.db.run(
+          "UPDATE submissions SET status = 'under_arbeid', updated_at = ? WHERE id = ?",
+          [now(), id],
+        );
+      }
+      return go(`/innsendinger/${id}`, { msg });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/innsendinger\/(\d+)\/publiser$/,
+    h: async (c, m) => {
+      await formWithCsrf(c);
+      const id = Number(m[1]);
+      const d = await loadSubmission(c, id);
+      if (!d?.profile)
+        return go(`/innsendinger/${id}`, { err: "Lagre profilen før du publiserer." });
+      const missing = missingForPublish(d.profile);
+      if (missing.length)
+        return go(`/innsendinger/${id}`, { err: `Mangler: ${missing.join(", ")}.` });
+      if (!(await slugFree(c.db, d.profile.slug, id))) {
+        return go(`/innsendinger/${id}`, { err: "Adressen er i bruk av et annet band." });
+      }
+      await c.db.run(
+        "UPDATE band_profiles SET published = 1, published_at = ?, updated_at = ? WHERE submission_id = ?",
+        [now(), now(), id],
+      );
+      await c.db.run("UPDATE submissions SET status = 'publisert', updated_at = ? WHERE id = ?", [
+        now(),
+        id,
+      ]);
+      return go(`/innsendinger/${id}`, { msg: `${d.profile.name} er publisert.` });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/innsendinger\/(\d+)\/avpubliser$/,
+    h: async (c, m) => {
+      await formWithCsrf(c);
+      const id = Number(m[1]);
+      await c.db.run(
+        "UPDATE band_profiles SET published = 0, updated_at = ? WHERE submission_id = ?",
+        [now(), id],
+      );
+      await c.db.run(
+        "UPDATE submissions SET status = 'under_arbeid', updated_at = ? WHERE id = ?",
+        [now(), id],
+      );
+      return go(`/innsendinger/${id}`, { msg: "Profilen er tatt ned fra nettsiden." });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/innsendinger\/(\d+)\/status$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      const d = await loadSubmission(c, id);
+      if (!d) return go("/innsendinger", { err: "Fant ikke innsendingen." });
+      let status = form.get("status");
+      if (!has(SUBMISSION_STATUS, status)) status = d.s.status;
+      if (status === "publisert" && !d.profile?.published) status = d.s.status;
+      if (status !== "publisert" && d.profile?.published) {
+        await c.db.run("UPDATE band_profiles SET published = 0 WHERE submission_id = ?", [id]);
+      }
+      await c.db.run("UPDATE submissions SET status = ?, notes = ?, updated_at = ? WHERE id = ?", [
+        status,
+        form.get("notes").replace(/\r\n/g, "\n").trim(),
+        now(),
+        id,
+      ]);
+      return go(`/innsendinger/${id}`, { msg: "Lagret." });
+    },
+  },
+  {
+    method: "POST",
+    re: /^\/innsendinger\/(\d+)\/slett$/,
+    h: async (c, m) => {
+      const form = await formWithCsrf(c);
+      const id = Number(m[1]);
+      if (!form.get("confirm"))
+        return go(`/innsendinger/${id}`, { err: "Kryss av for å bekrefte." });
+      await c.db.run("DELETE FROM band_profiles WHERE submission_id = ?", [id]);
+      await c.db.run("DELETE FROM submission_images WHERE submission_id = ?", [id]);
+      await c.db.run("DELETE FROM submissions WHERE id = ?", [id]);
+      return go("/innsendinger", { msg: "Innsendingen er slettet." });
+    },
+  },
+
   // 7. Innstillinger
   {
     method: "GET",
@@ -1402,6 +1601,9 @@ const routes: Route[] = [
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from))
         return go("/innstillinger", { err: "Ugyldig avsenderadresse." });
       if (!name) return go("/innstillinger", { err: "Avsendernavn må fylles ut." });
+      const notify = form.get("notify_email").trim().toLowerCase();
+      if (notify && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(notify))
+        return go("/innstillinger", { err: "Ugyldig adresse for varsel." });
       if (!Number.isInteger(limit) || limit < 1 || limit > DAILY_LIMIT) {
         return go("/innstillinger", { err: `Dagskvoten må være mellom 1 og ${DAILY_LIMIT}.` });
       }
@@ -1409,10 +1611,27 @@ const routes: Route[] = [
       await saveSetting(c.db, "mail_from_name", name);
       await saveSetting(c.db, "signature", form.get("signature").replace(/\r\n/g, "\n").trim());
       await saveSetting(c.db, "daily_limit", String(limit));
+      await saveSetting(c.db, "notify_email", notify);
       return go("/innstillinger", { msg: "Innstillingene er lagret." });
     },
   },
 ];
+
+async function loadSubmission(
+  c: Ctx,
+  id: number,
+): Promise<{ s: Submission; profile: Profile | null; uploadId: number | null } | null> {
+  const s = await c.db.one<Submission>("SELECT * FROM submissions WHERE id = ?", [id]);
+  if (!s) return null;
+  const profile = await c.db.one<Profile>("SELECT * FROM band_profiles WHERE submission_id = ?", [
+    id,
+  ]);
+  const img = await c.db.one<{ id: number }>(
+    "SELECT id FROM submission_images WHERE submission_id = ? ORDER BY id LIMIT 1",
+    [id],
+  );
+  return { s, profile, uploadId: img?.id ?? null };
+}
 
 const BLANK_VIEW = (path: string): V.View => ({
   user: null,

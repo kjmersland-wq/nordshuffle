@@ -45,7 +45,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
       <section className="relative overflow-hidden border-b-2 border-foreground">
         <div className="absolute inset-0 opacity-60" aria-hidden="true">
           <div className="absolute -inset-y-24 inset-x-0" data-parallax="0.12">
-            <PlaceholderImage label={`${d.common.placeholder} · live`} />
+            <PlaceholderImage label={`${d.common.placeholder} · live`} {...(band.photos[0]?.src ? { src: band.photos[0].src } : {})} />
           </div>
           <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/20" />
         </div>
@@ -80,8 +80,8 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             </div>
             <dl className="grid grid-cols-3 border-2 border-foreground bg-background/70 text-center">
               <div className="border-r-2 border-foreground px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{b.members}</dt><dd className="font-display text-5xl">{band.members.count}</dd></div>
-              <div className="border-r-2 border-foreground px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{b.setLength}</dt><dd className="whitespace-nowrap pt-2 font-display text-3xl">{loc(band.setLength, lang).split(" (")[0]}</dd></div>
-              <div className="px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">2027</dt><dd className="font-display text-5xl text-accent">{months.size}<span className="text-xl">/12</span></dd></div>
+              <div className="border-r-2 border-foreground px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{b.setLength}</dt><dd className="whitespace-nowrap pt-2 font-display text-3xl">{loc(band.setLength, lang).split(" (")[0] || "–"}</dd></div>
+              <div className="px-4 py-3"><dt className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">2027</dt><dd className="font-display text-5xl text-accent">{band.availability.length ? <>{months.size}<span className="text-xl">/12</span></> : "–"}</dd></div>
             </dl>
           </div>
         </div>
@@ -113,17 +113,17 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.stage}</dt><dd className="mt-1">{loc(band.stageNeeds, lang)}</dd></div>
               <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{b.compact}</dt><dd className="mt-1">{band.compactSetup ? loc(band.compactSetup, lang) : b.no}</dd></div>
             </dl>
-            <a href={band.techRiderUrl} download className="mt-6 flex items-center gap-2 border border-accent px-4 py-2 text-sm font-bold text-accent hover:bg-accent hover:text-accent-foreground">
+            {band.techRiderUrl && <a href={band.techRiderUrl} download className="mt-6 flex items-center gap-2 border border-accent px-4 py-2 text-sm font-bold text-accent hover:bg-accent hover:text-accent-foreground">
               <Download className="h-4 w-4" aria-hidden="true" /> {b.downloadRider}
-            </a>
+            </a>}
           </aside>
         </section>
 
         <section>
           <H2 n="02">{b.videos}</H2>
           <p className="-mt-4 mb-6 text-xs text-muted-foreground">{b.privacyNote}</p>
-          <h3 className="mb-4 text-3xl text-accent">{b.liveVideos}</h3>
-          <div className="grid gap-6 md:grid-cols-2">{live.map((v) => <YouTube key={v.youtubeId} video={v} lang={lang} />)}</div>
+          {live.length > 0 && <h3 className="mb-4 text-3xl text-accent">{b.liveVideos}</h3>}
+          {live.length > 0 && <div className="grid gap-6 md:grid-cols-2">{live.map((v) => <YouTube key={v.youtubeId} video={v} lang={lang} />)}</div>}
           {studio.length > 0 && (
             <>
               <h3 className="mb-4 mt-6 md:mt-10 text-3xl text-accent">{b.studio}</h3>
@@ -132,6 +132,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
           )}
         </section>
 
+        {band.photos.length > 0 && (
         <section>
           <H2 n="03">{b.gallery}</H2>
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -165,7 +166,9 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             </DialogContent>
           </Dialog>
         </section>
+        )}
 
+        {band.availability.length > 0 && (
         <section>
           <H2 n="04">{b.availability}</H2>
           <p className="-mt-3 mb-6 text-muted-foreground">{b.availabilityIntro}</p>
@@ -184,7 +187,9 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
           </ol>
           <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><span className="inline-block h-3 w-3 bg-accent" aria-hidden="true" /> {b.available} 2027 · {b.regions}: Poland, Baltics (EE/LV/LT), DACH (DE/AT/CH)</p>
         </section>
+        )}
 
+        {(band.quotes.length > 0 || band.festivals.length > 0 || band.awards.length > 0) && (
         <section>
           <H2 n="05">{b.press}</H2>
           {band.placeholder && <p className="-mt-3 mb-6 font-mono text-[11px] uppercase tracking-widest text-accent">{d.common.placeholder}</p>}
@@ -197,11 +202,13 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             ))}
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div><h3 className="mb-2 text-2xl text-accent">{b.festivals}</h3><ul className="list-inside list-disc text-sm text-foreground/85">{band.festivals.map((f) => <li key={f}>{f}</li>)}</ul></div>
-            <div><h3 className="mb-2 text-2xl text-accent">{b.awards}</h3><ul className="list-inside list-disc text-sm text-foreground/85">{band.awards.map((a) => <li key={a}>{a}</li>)}</ul></div>
+            {band.festivals.length > 0 && <div><h3 className="mb-2 text-2xl text-accent">{b.festivals}</h3><ul className="list-inside list-disc text-sm text-foreground/85">{band.festivals.map((f) => <li key={f}>{f}</li>)}</ul></div>}
+            {band.awards.length > 0 && <div><h3 className="mb-2 text-2xl text-accent">{b.awards}</h3><ul className="list-inside list-disc text-sm text-foreground/85">{band.awards.map((a) => <li key={a}>{a}</li>)}</ul></div>}
           </div>
         </section>
+        )}
 
+        {Object.values(band.epk).some(Boolean) && (
         <section>
           <H2 n="06">{b.epk}</H2>
           <p className="-mt-3 mb-6 text-muted-foreground">{b.epkIntro}</p>
@@ -219,6 +226,7 @@ export function BandPage({ band, lang }: { band: Band; lang: Lang }) {
             })}
           </ul>
         </section>
+        )}
 
         <ShuffleDivider />
         <section className="relative overflow-hidden bg-primary p-8 text-primary-foreground md:p-14" data-reveal>

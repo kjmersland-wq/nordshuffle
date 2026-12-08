@@ -1,13 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BandPage } from "@/components/pages/BandPage";
 import { getBand } from "@/data/bands";
+import { getPublishedBands } from "@/lib/published-bands";
 import { asLang, fill, t } from "@/i18n";
 import { pageHead } from "@/lib/seo";
 import { RouteMessage } from "@/components/site/RouteMessage";
 
 export const Route = createFileRoute("/$lang/bands/$slug")({
-  loader: ({ params }) => {
-    const band = getBand(params.slug);
+  loader: async ({ params }) => {
+    const band = getBand(params.slug) ?? (await getPublishedBands()).find((b) => b.slug === params.slug);
     if (!band) throw notFound();
     return { band };
   },

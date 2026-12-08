@@ -3,19 +3,9 @@ import { t, type Dict, type Lang } from "@/i18n";
 import { BAND_FORM } from "./band-form-no";
 import { LLink } from "@/components/site/LLink";
 
-/*
- * NOTE (draft): these forms are FRONT-END ONLY. Nothing is stored or emailed yet.
- * TODO: connect submission storage / email delivery (band applications + newsletter signups).
- */
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const isUrl = (v: string) => { try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; } };
-const YT_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]);
-export const isYouTube = (v: string) => { try { const u = new URL(v); return u.protocol === "https:" && YT_HOSTS.has(u.hostname); } catch { return false; } };
-const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const MAX_IMAGE = 10 * 1024 * 1024;
-
-type Errors = Record<string, string>;
+// Bandskjemaet sendes til /api/band-innsending (lagres i D1 og vises i /admin/innsendinger).
+// Nyhetsbrevet er fortsatt bare front-end.
+import { EMAIL_RE, isUrl, validateBand, type Errors } from "@/lib/band-submission";
 
 function Field({ id, label, error, textarea, rows = 4, hint, optional, className, ...rest }: { id: string; label: string; error?: string | undefined; textarea?: boolean; rows?: number; hint?: string; optional?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   const cls = "mt-1 w-full border bg-background px-3 py-2.5 text-foreground outline-hidden focus:border-accent " + (error ? "border-destructive" : "border-input") + (className ? " " + className : "");
@@ -56,34 +46,26 @@ function validate(fd: FormData, d: Dict, fields: { name: string; required?: bool
   return e;
 }
 
-/** Validerer bandskjemaet (bare på norsk). */
-export function validateBand(fd: FormData): Errors {
-  const E = BAND_FORM.errors;
-  const e: Errors = {};
-  const get = (k: string) => String(fd.get(k) ?? "").trim();
-  for (const k of ["bandName", "region", "description", "video1", "people", "contactPerson", "email"]) if (!get(k)) e[k] = E.required;
-  for (const k of ["video1", "video2"]) if (get(k) && !isYouTube(get(k))) e[k] = E.youtube;
-  const songs = get("songs").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  if (songs.some((l) => !isYouTube(l))) e["songs"] = E.youtubeLines;
-  const n = Number(get("memberCount")) || 0;
-  let members = 0;
-  for (let i = 0; i < n; i++) {
-    const name = get(`member${i}Name`);
-    const role = get(`member${i}Role`);
-    if (name && !role) e[`member${i}Role`] = E.memberRole;
-    if (name && role) members++;
+/** Skalerer bildet ned til maks 1600 px (JPEG) før sending, så det får plass i databasen. Null hvis det ikke går. */
+async function shrinkImage(file: File): Promise<Blob | null> {
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    for (const q of [0.85, 0.7, 0.55]) {
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", q));
+      if (blob && blob.size <= 1_300_000) return blob;
+    }
+    return null;
+  } catch {
+    return null;
   }
-  if (!members && !e["member0Role"]) e["member0Name"] = E.members;
-  if (get("people") && !/^\d{1,2}$/.test(get("people"))) e["people"] = E.people;
-  if (get("email") && !EMAIL_RE.test(get("email"))) e["email"] = E.email;
-  if (get("phone") && !/^\+?[\d\s()-]{8,20}$/.test(get("phone"))) e["phone"] = E.phone;
-  const file = fd.get("photoFile");
-  const hasFile = typeof file === "object" && file !== null && (file as File).size > 0;
-  if (hasFile && (!IMAGE_TYPES.has((file as File).type) || (file as File).size > MAX_IMAGE)) e["photoFile"] = E.image;
-  if (get("photoLink") && !isUrl(get("photoLink"))) e["photoLink"] = E.url;
-  if (!hasFile && !get("photoLink")) e["photoFile"] = E.photo;
-  if ((hasFile || get("photoLink")) && !get("photographer")) e["photographer"] = E.photographer;
-  return e;
 }
 
 export function JoinPage({ lang }: { lang: Lang }) {
@@ -93,19 +75,47 @@ export function JoinPage({ lang }: { lang: Lang }) {
   const [bandErr, setBandErr] = useState<Errors>({});
   const [bandOk, setBandOk] = useState(false);
   const [members, setMembers] = useState(3);
+  const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState("");
   const [newsErr, setNewsErr] = useState<Errors>({});
   const [newsOk, setNewsOk] = useState(false);
 
-  const onBand = (ev: FormEvent<HTMLFormElement>) => {
+  const onBand = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    const fd = new FormData(ev.currentTarget);
+    if (sending) return;
+    const form = ev.currentTarget;
+    const fd = new FormData(form);
     const e = validateBand(fd);
     setBandErr(e);
+    setSendErr("");
     const first = Object.keys(e)[0];
-    if (first) document.getElementById(first)?.focus();
-    if (Object.keys(e).length === 0) {
-      // TODO: send to storage / email once a backend is connected.
-      setBandOk(true);
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
+    setSending(true);
+    try {
+      const file = fd.get("photoFile");
+      if (file instanceof File && file.size > 0) {
+        const small = await shrinkImage(file);
+        if (small) fd.set("photoFile", small, "bilde.jpg");
+      }
+      const res = await fetch("/api/band-innsending", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: Errors };
+      if (res.ok && data.ok) {
+        setBandOk(true);
+        return;
+      }
+      if (data.errors && Object.keys(data.errors).length) {
+        setBandErr(data.errors);
+        const key = Object.keys(data.errors)[0] ?? "";
+        if (key === "_form") setSendErr(data.errors["_form"] ?? F.errors.send);
+        else document.getElementById(key)?.focus();
+      } else setSendErr(res.status === 429 ? F.errors.tooMany : F.errors.send);
+    } catch {
+      setSendErr(F.errors.send);
+    } finally {
+      setSending(false);
     }
   };
 
@@ -198,7 +208,9 @@ export function JoinPage({ lang }: { lang: Lang }) {
                 <Field id="phone" type="tel" label={F.phone} optional={F.optional} error={bandErr["phone"]} autoComplete="tel" />
                 <Field id="message" textarea rows={3} label={F.message} optional={F.optional} error={bandErr["message"]} />
               </Group>
-              <button type="submit" className="bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground">{F.submit}</button>
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              {sendErr && <p role="alert" className="border-l-4 border-destructive bg-background p-4 text-sm">{sendErr}</p>}
+              <button type="submit" disabled={sending} aria-busy={sending} className="bg-primary px-6 py-3 font-display text-2xl tracking-wider text-primary-foreground hover:bg-accent hover:text-accent-foreground disabled:opacity-60">{sending ? F.sending : F.submit}</button>
             </form>
           )}
         </section>

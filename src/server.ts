@@ -55,6 +55,12 @@ function isAdminPath(request: Request): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const { pathname } = new URL(request.url);
+    // Bandskjemaet (/api/band-innsending) og bilder til publiserte band (/media/band/:id).
+    if (pathname === "/api/band-innsending" || pathname.startsWith("/media/band/")) {
+      const { handlePublic } = await import("./admin/public");
+      return handlePublic(request, (env ?? {}) as Record<string, unknown>);
+    }
     if (isAdminPath(request)) {
       const { handleAdmin } = await import("./admin/app");
       return handleAdmin(request, (env ?? {}) as Record<string, unknown>);

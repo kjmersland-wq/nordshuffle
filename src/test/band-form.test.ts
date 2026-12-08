@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isYouTube, validateBand } from "@/components/pages/JoinPage";
+import { isYouTube, validateBand } from "@/lib/band-submission";
 
 const ok = (): FormData => {
   const fd = new FormData();

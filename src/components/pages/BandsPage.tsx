@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { bands, type GenreKey } from "@/data/bands";
+import { bands as staticBands, type Band, type GenreKey } from "@/data/bands";
 import { fill, t, type Lang } from "@/i18n";
 import { filterBands, GENRES, LINEUPS, SEASONS, type LineupKey, type SeasonKey, VENUES, type VenueKey } from "@/lib/band-filters";
 import { BandCard, MoreBandsCard } from "@/components/site/BandCard";
@@ -12,7 +12,7 @@ const chip = (on: boolean) =>
     on ? "border-accent bg-accent text-accent-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
   );
 
-export function BandsPage({ lang }: { lang: Lang }) {
+export function BandsPage({ lang, bands = staticBands }: { lang: Lang; bands?: Band[] }) {
   const d = t(lang);
   const [genre, setGenre] = useState<GenreKey | undefined>();
   const [lineup, setLineup] = useState<LineupKey | undefined>();
@@ -21,7 +21,7 @@ export function BandsPage({ lang }: { lang: Lang }) {
 
   const results = useMemo(
     () => filterBands(bands, { ...(genre ? { genre } : {}), ...(lineup ? { lineup } : {}), ...(venue ? { venue } : {}), months }),
-    [genre, lineup, venue, months],
+    [bands, genre, lineup, venue, months],
   );
   const toggleMonth = (m: number) => setMonths((ms) => (ms.includes(m) ? ms.filter((x) => x !== m) : [...ms, m]));
   const seasonOn = (s: SeasonKey) => SEASONS[s].every((m) => months.includes(m));

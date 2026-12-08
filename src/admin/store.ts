@@ -14,6 +14,8 @@ export interface AppSettings {
   mailFromName: string;
   signature: string;
   dailyLimit: number;
+  /** Hvor varsel om nye bandinnsendinger sendes. Tom = ingen varsel. */
+  notifyEmail: string;
 }
 
 export async function getAppSettings(db: Db, s: Settings): Promise<AppSettings> {
@@ -27,6 +29,7 @@ export async function getAppSettings(db: Db, s: Settings): Promise<AppSettings> 
     dailyLimit: Number.isFinite(limit)
       ? Math.max(1, Math.min(DAILY_LIMIT, Math.floor(limit)))
       : DAILY_LIMIT,
+    notifyEmail: m.get("notify_email") ?? "",
   };
 }
 
