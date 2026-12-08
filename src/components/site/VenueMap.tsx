@@ -19,8 +19,8 @@ const LABEL_NUDGE: Record<string, [number, number]> = {
   CZ: [-6, 42],
   PL: [34, 18],
   CH: [20, 18],
-  AT: [30, 6],
-  SK: [12, 4],
+  AT: [-30, 20],
+  SK: [40, 22],
 };
 
 type Placed = { v: Venue; i: number; x: number; y: number };
