@@ -2,7 +2,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { handleAdmin } from "@/admin/app";
 import type { D1Like, D1Statement, Param } from "@/admin/db";
-import { hashPassword } from "@/admin/security";
 
 export const EMAIL = "admin@example.com";
 export const PASSWORD = "riktig-hest-batteri-stift";
@@ -69,16 +68,10 @@ export class FakeD1 implements D1Like {
   }
 }
 
-let cachedHash = "";
-export async function testHash(): Promise<string> {
-  cachedHash ||= await hashPassword(PASSWORD, 1000);
-  return cachedHash;
-}
-
 export async function makeEnv(
   extra: Record<string, unknown> = {},
 ): Promise<Record<string, unknown> & { DB: FakeD1 }> {
-  return { DB: new FakeD1(), ADMIN_EMAIL: EMAIL, ADMIN_PASSWORD_HASH: await testHash(), ...extra };
+  return { DB: new FakeD1(), ADMIN_EMAIL: EMAIL, ADMIN_PASSWORD: PASSWORD, ...extra };
 }
 
 export interface Res {
@@ -174,13 +167,13 @@ export async function login(c: Client, email = EMAIL, password = PASSWORD): Prom
 /** Logger inn og returnerer CSRF-token for skjemaer. */
 export async function loggedIn(
   extra: Record<string, unknown> = {},
-): Promise<{ c: Client; csrf: string; db: FakeD1 }> {
+): Promise<{ c: Client; csrf: string; db: FakeD1; env: Record<string, unknown> & { DB: FakeD1 } }> {
   const env = await makeEnv(extra);
   const c = new Client(env);
   const r = await login(c);
   if (r.status !== 303 || r.location !== "/admin")
     throw new Error(`innlogging feilet: ${r.status} ${r.location}`);
-  return { c, csrf: csrfOf((await c.get("/admin")).text), db: env.DB };
+  return { c, csrf: csrfOf((await c.get("/admin")).text), db: env.DB, env };
 }
 
 export const unescape = (s: string): string =>

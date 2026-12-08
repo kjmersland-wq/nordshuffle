@@ -15,6 +15,6 @@
       "migrations_dir": "migrations"
     }
   ]
-  // Secrets settes i Cloudflare-dashbordet (aldri i git): ADMIN_PASSWORD_HASH (påkrevd),
+  // Secrets settes i Cloudflare-dashbordet (aldri i git): ADMIN_EMAIL og ADMIN_PASSWORD (påkrevd),
   // senere RESEND_API_KEY eller SMTP_PASSWORD for å slå på e-postsending.
 }

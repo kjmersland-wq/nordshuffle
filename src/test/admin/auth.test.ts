@@ -1,17 +1,22 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { handleAdmin } from "@/admin/app";
-import { hashPassword, verifyPassword } from "@/admin/security";
+import { checkLogin, safeEqual } from "@/admin/security";
 import { Client, msgOf, EMAIL, PASSWORD, csrfOf, loggedIn, login, makeEnv } from "./helpers";
 
-describe("passord-hash", () => {
-  it("PBKDF2-hash verifiseres, feil passord avvises", async () => {
-    const h = await hashPassword("et-langt-passord-123", 1000);
-    expect(h.startsWith("pbkdf2_sha256$1000$")).toBe(true);
-    expect(await verifyPassword("et-langt-passord-123", h)).toBe(true);
-    expect(await verifyPassword("feil", h)).toBe(false);
-    expect(await verifyPassword("x", "")).toBe(false);
-    expect(await verifyPassword("x", "tull$1$2$3")).toBe(false);
+describe("passordsjekk", () => {
+  it("bare riktig e-post og riktig passord godtas", async () => {
+    const ok = (e: string, p: string) =>
+      checkLogin(e, p, "admin@example.com", "et-langt-passord-123");
+    expect(await ok("admin@example.com", "et-langt-passord-123")).toBe(true);
+    expect(await ok("  Admin@Example.com ", "et-langt-passord-123")).toBe(true); // e-post: store/små bokstaver og mellomrom
+    expect(await ok("admin@example.com", "Et-langt-passord-123")).toBe(false); // passord skiller store/små
+    expect(await ok("admin@example.com", "et-langt-passord-12")).toBe(false);
+    expect(await ok("noen@example.com", "et-langt-passord-123")).toBe(false);
+    expect(await ok("admin@example.com", "")).toBe(false);
+    expect(await checkLogin("", "", "", "")).toBe(false); // ikke satt opp: ingen slipper inn
+    expect(await checkLogin("admin@example.com", "", "admin@example.com", "")).toBe(false);
+    expect(await safeEqual("a", "")).toBe(false);
   });
 });
 
@@ -118,37 +123,83 @@ describe("innlogging", () => {
     }
   });
 
-  it("uten ADMIN_PASSWORD_HASH kan ingen logge inn", async () => {
-    const env = await makeEnv({ ADMIN_PASSWORD_HASH: "" });
-    const c = new Client(env);
-    const page = await c.get("/admin/login");
-    expect(page.text).toContain("ADMIN_PASSWORD_HASH");
-    const r = await c.post("/admin/login", {
-      email: EMAIL,
-      password: PASSWORD,
-      csrf: csrfOf(page.text),
+  for (const missing of ["ADMIN_EMAIL", "ADMIN_PASSWORD"]) {
+    it(`uten ${missing} kan ingen logge inn, og feilmeldingen er enkel`, async () => {
+      const env = await makeEnv({ [missing]: "" });
+      const c = new Client(env);
+      const page = await c.get("/admin/login");
+      expect(page.text).toContain("Innlogging er ikke satt opp ennå");
+      expect(page.text).toContain("ADMIN_EMAIL");
+      expect(page.text).toContain("ADMIN_PASSWORD");
+      expect(page.text).not.toContain("hash");
+      // heller ikke med tomt passord eller den andre verdien
+      for (const password of [PASSWORD, ""]) {
+        const r = await c.post("/admin/login", {
+          email: missing === "ADMIN_EMAIL" ? "" : EMAIL,
+          password,
+          csrf: csrfOf(page.text),
+        });
+        expect(r.location).toContain("/admin/login");
+      }
+      expect((await c.get("/admin")).location).toContain("/admin/login");
     });
+  }
+
+  it("bytter man passord, slutter gamle sesjoner å virke", async () => {
+    const { c, env } = await loggedIn();
+    expect((await c.get("/admin")).status).toBe(200);
+    env["ADMIN_PASSWORD"] = "et-helt-nytt-passord-456";
     expect((await c.get("/admin")).location).toContain("/admin/login");
-    expect(r.location).toContain("/admin/login");
+    expect((await login(c, EMAIL, PASSWORD)).location).toContain("/admin/login");
+    expect((await login(c, EMAIL, "et-helt-nytt-passord-456")).location).toBe("/admin");
+  });
+
+  it("passordet havner aldri i databasen eller cookies", async () => {
+    const { c, db } = await loggedIn();
+    const dump = JSON.stringify(
+      db
+        .all("SELECT name FROM sqlite_master WHERE type = 'table'")
+        .map((t) => db.all(`SELECT * FROM ${(t as { name: string }).name}`)),
+    );
+    expect(dump).not.toContain(PASSWORD);
+    expect([...c.cookies.values()].join(" ")).not.toContain(PASSWORD);
+    const decoded = [...c.cookies.values()].map((v) => {
+      try {
+        return atob((v.split(".")[0] ?? "").replace(/-/g, "+").replace(/_/g, "/"));
+      } catch {
+        return "";
+      }
+    });
+    expect(decoded.join(" ")).not.toContain(PASSWORD);
   });
 
   it("uten D1-binding vises en tydelig feil, ikke en krasj", async () => {
     const res = await handleAdmin(new Request("https://nordshuffle.com/admin/login"), {
-      ADMIN_PASSWORD_HASH: "x",
+      ADMIN_EMAIL: "a@b.no",
+      ADMIN_PASSWORD: "x",
     });
     expect(res.status).toBe(503);
     expect(await res.text()).toContain("D1");
   });
 
-  it("hash-generatoren og statiske filer er tilgjengelige uten database", async () => {
-    for (const p of ["/admin/passord", "/admin/admin.js", "/admin/style.css"]) {
+  it("statiske filer er tilgjengelige uten database, og /admin/passord finnes ikke lenger", async () => {
+    for (const p of ["/admin/admin.js", "/admin/style.css"]) {
       const res = await handleAdmin(new Request(`https://nordshuffle.com${p}`), {});
       expect(res.status, p).toBe(200);
       expect(res.headers.get("x-robots-tag"), p).toContain("noindex");
     }
-    const page = await (
-      await handleAdmin(new Request("https://nordshuffle.com/admin/passord"), {})
-    ).text();
-    expect(page).not.toMatch(/<form[^>]*method="post"/i); // passordet sendes aldri til serveren
+    const { c } = await loggedIn();
+    const gone = await c.get("/admin/passord");
+    expect(gone.status).toBe(404);
+    expect((await c.get("/admin/login")).text).not.toContain("/admin/passord");
+    expect((await c.get("/admin/innstillinger")).text).toContain("ADMIN_PASSWORD");
+    expect((await new Client(await makeEnv()).get("/admin/passord")).status).toBe(404);
+  });
+
+  it("det finnes ingen registrering eller andre brukere", async () => {
+    const { c } = await loggedIn();
+    for (const p of ["/admin/registrer", "/admin/brukere", "/admin/signup"]) {
+      expect((await c.get(p)).status, p).toBe(404);
+    }
   });
 });

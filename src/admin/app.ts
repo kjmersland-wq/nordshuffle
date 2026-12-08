@@ -29,7 +29,7 @@ import {
   wordCount,
 } from "./mail-templates";
 import { send as sendMail } from "./mailer";
-import { newToken, sign, unsign, verifyPassword } from "./security";
+import { checkLogin, newToken, sign, unsign } from "./security";
 import {
   getAppSettings,
   getTemplate,
@@ -418,7 +418,9 @@ async function login(c: Ctx): Promise<Response> {
   const pre = await unsign(c.cookies[PRE_COOKIE], c.s.sessionSecret || "unconfigured");
   if (!pre || form.get("csrf") !== pre["c"]) throw new CsrfError();
   if (!c.s.configured)
-    return go("/login", { err: "Innlogging er ikke satt opp (ADMIN_PASSWORD_HASH mangler)." });
+    return go("/login", {
+      err: "Innlogging er ikke satt opp ennå (ADMIN_EMAIL og ADMIN_PASSWORD).",
+    });
   const addr = ip(c.req);
   const fails = await c.db.one<{ n: number }>(
     "SELECT COUNT(*) AS n FROM login_attempts WHERE ip = ? AND ok = 0 AND at >= ?",
@@ -427,9 +429,12 @@ async function login(c: Ctx): Promise<Response> {
   if (Number(fails?.n ?? 0) >= LOGIN_MAX_FAILS) {
     return go("/login", { err: `For mange forsøk. Vent ${LOGIN_WINDOW_MIN} minutter.` });
   }
-  const email = form.get("email").trim().toLowerCase();
-  const good =
-    email === c.s.adminEmail && (await verifyPassword(form.get("password"), c.s.adminPasswordHash));
+  const good = await checkLogin(
+    form.get("email"),
+    form.get("password"),
+    c.s.adminEmail,
+    c.s.adminPassword,
+  );
   await c.db.run("INSERT INTO login_attempts (ip, at, ok) VALUES (?, ?, ?)", [
     addr,
     now(),
@@ -1411,7 +1416,7 @@ export async function handleAdmin(request: Request, env: Env): Promise<Response>
   if (sub === "/") sub = "";
   if (sub.length > 1 && sub.endsWith("/")) return go(sub.slice(0, -1));
 
-  // Statiske filer og passordhash-siden trenger verken database eller innlogging.
+  // Statiske filer trenger verken database eller innlogging.
   if (request.method === "GET" && sub === "/style.css") {
     return respond(STYLE, 200, "text/css; charset=utf-8", {
       "Cache-Control": "public, max-age=3600",
@@ -1422,8 +1427,6 @@ export async function handleAdmin(request: Request, env: Env): Promise<Response>
       "Cache-Control": "public, max-age=3600",
     });
   }
-  if (request.method === "GET" && sub === "/passord")
-    return page(V.passwordPage(BLANK_VIEW(url.pathname)));
 
   let route: Route | undefined;
   let match: RegExpExecArray | null = null;

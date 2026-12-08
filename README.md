@@ -54,8 +54,10 @@ A hidden admin for outreach to organizers. It is not linked from the site, not i
 
 - **Database:** Cloudflare D1, binding `DB`, name `nordshuffle-db` (`wrangler.jsonc`). Wrangler creates it on deploy when it does not exist. Tables (`migrations/0001_init.sql`) and the 53 seeded organizers (`seed/seed.sql`, built from `seed/organizers.csv` by `node scripts/build-seed.mjs`) are applied automatically on the first request to `/admin`.
   - Manual fallback: in the Cloudflare dashboard, go to Storage & Databases → D1 → Create, and enter the name `nordshuffle-db`.
-- **Login:** the admin email (default in `src/admin/config.ts`; override with the `ADMIN_EMAIL` variable) plus a password.
-  - The password hash goes in the secret `ADMIN_PASSWORD_HASH`. Generate it in the browser at `/admin/passord`; the password never leaves the browser.
+- **Login:** one admin user, no registration. Set two secrets in Cloudflare (Workers & Pages → nordshuffle → Settings → Variables and Secrets → Add → Type *Secret*), then press Deploy:
+  - `ADMIN_EMAIL`: the admin email address.
+  - `ADMIN_PASSWORD`: the admin password.
+  - Log in at `/admin/login`. The password is compared by SHA-256 hashes in constant time and is never stored in D1, cookies or logs. Changing `ADMIN_PASSWORD` logs out every session.
   - Optional secret: `SESSION_SECRET`.
 - **Email:** copy mode by default (preview, then copy or open in a mail client; nothing is sent by the server).
   - Add one secret to send from the server instead: `RESEND_API_KEY` (Resend) or `SMTP_PASSWORD` (Migadu SMTP, with `SMTP_USER` defaulting to the sender address).

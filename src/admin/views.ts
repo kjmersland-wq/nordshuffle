@@ -95,7 +95,7 @@ export function layout(v: View, title: string, content: Html): string {
     </html>`.s;
 }
 
-// ---------- innlogging og passordhash ----------
+// ---------- innlogging ----------
 
 export function loginPage(v: View, pre: string, configured: boolean): string {
   return layout(
@@ -107,10 +107,11 @@ export function loginPage(v: View, pre: string, configured: boolean): string {
       ${
         !configured
           ? html`<div class="flash bad">
-              <p>
-                Innlogging er ikke satt opp ennå: secreten <code>ADMIN_PASSWORD_HASH</code> mangler.
+              <p>Innlogging er ikke satt opp ennå.</p>
+              <p class="small">
+                Legg inn <code>ADMIN_EMAIL</code> og <code>ADMIN_PASSWORD</code> i Cloudflare:
+                Workers &amp; Pages → nordshuffle → Settings → Variables and Secrets.
               </p>
-              <p><a href="${A}/passord">Lag passordhash her</a> og legg den inn i Cloudflare.</p>
             </div>`
           : ""
       }
@@ -124,58 +125,6 @@ export function loginPage(v: View, pre: string, configured: boolean): string {
         /></label>
         <button class="primary big">Logg inn</button>
       </form>
-      <p class="small"><a href="${A}/passord">Nytt passord?</a></p>
-    </section>`,
-  );
-}
-
-export function passwordPage(v: View): string {
-  return layout(
-    v,
-    "Lag passordhash",
-    html`<section class="card narrow">
-      <h1>Lag passordhash</h1>
-      <p>
-        Passordet blir regnet om til en hash <b>her i nettleseren din</b>. Det sendes ikke til
-        serveren og lagres ingen steder.
-      </p>
-      <form id="hashform">
-        <label
-          >Nytt passord (minst 12 tegn)
-          <input type="password" id="pw1" minlength="12" autocomplete="new-password" required
-        /></label>
-        <label
-          >Gjenta passordet
-          <input type="password" id="pw2" minlength="12" autocomplete="new-password" required
-        /></label>
-        <button class="primary big">Lag hash</button>
-      </form>
-      <p id="hasherr" class="flash bad" hidden></p>
-      <div id="hashout" hidden>
-        <label
-          >Din hash (dette er ikke passordet) <textarea id="hash" rows="3" readonly></textarea>
-        </label>
-        <p><button type="button" class="primary" data-copy="#hash">Kopier hash</button></p>
-        <ol class="steps">
-          <li>
-            Cloudflare-dashbordet → <b>Workers &amp; Pages</b> → <b>nordshuffle</b> →
-            <b>Settings</b> → <b>Variables and Secrets</b> → <b>Add</b>.
-          </li>
-          <li>
-            Type: <b>Secret</b>. Name: <code>ADMIN_PASSWORD_HASH</code>. Value: lim inn hashen.
-            Trykk <b>Deploy</b>.
-          </li>
-          <li>
-            Logg inn på <a href="${A}/login">${A}/login</a> med admin-e-posten og passordet du
-            nettopp valgte.
-          </li>
-        </ol>
-      </div>
-      <noscript
-        ><p class="flash bad">
-          Denne siden trenger JavaScript for å regne ut hashen i nettleseren.
-        </p></noscript
-      >
     </section>`,
   );
 }
@@ -1376,8 +1325,8 @@ export function settingsPage(
           </p>
           <h3>Passord</h3>
           <p class="small">
-            Nytt passord: <a href="${A}/passord">lag ny hash</a> og bytt verdien til secreten
-            <code>ADMIN_PASSWORD_HASH</code>.
+            Nytt passord: bytt verdien til secreten <code>ADMIN_PASSWORD</code> i Cloudflare
+            (Settings → Variables and Secrets) og trykk Deploy. Da logges du ut overalt.
           </p>
         </section>
       </div>`,

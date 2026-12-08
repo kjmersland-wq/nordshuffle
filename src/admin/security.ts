@@ -1,10 +1,8 @@
-// Passordhash (PBKDF2-SHA256 via Web Crypto), signerte cookies og tilfeldige tokens.
+// Innloggingssjekk, signerte cookies og tilfeldige tokens (Web Crypto).
 //
-// Hashformat: pbkdf2_sha256$<runder>$<salt b64url>$<hash b64url>  (samme som Python-versjonen)
-// Maks 100 000 runder: det er det høyeste Cloudflare Workers tillater for PBKDF2.
-
-export const DEFAULT_ITERATIONS = 100_000;
-export const MAX_ITERATIONS = 100_000;
+// Passordet ligger som Cloudflare-secret ADMIN_PASSWORD. Ved innlogging hashes både det som
+// er skrevet inn og secreten med SHA-256, og hashene sammenlignes i konstant tid.
+// Passordet lagres aldri i databasen, i cookies eller i logger.
 
 const enc = new TextEncoder();
 
@@ -29,43 +27,30 @@ function equal(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
-async function pbkdf2(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
-  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, [
-    "deriveBits",
-  ]);
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
-    key,
-    256,
-  );
-  return new Uint8Array(bits);
+async function sha256(text: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(text)));
 }
 
-export async function hashPassword(
+/** Sammenligner to tekster i konstant tid (via SHA-256), så lengde og innhold ikke lekker. */
+export async function safeEqual(input: string, expected: string): Promise<boolean> {
+  if (!expected) return false;
+  const [a, b] = await Promise.all([sha256(input), sha256(expected)]);
+  return equal(a, b);
+}
+
+/** Riktig e-post og passord for den ene admin-brukeren. Sjekker begge, uansett om e-posten er feil. */
+export async function checkLogin(
+  email: string,
   password: string,
-  iterations = DEFAULT_ITERATIONS,
-  salt?: Uint8Array,
-): Promise<string> {
-  if (iterations > MAX_ITERATIONS)
-    throw new Error(`Maks ${MAX_ITERATIONS} runder i Cloudflare Workers`);
-  const s = salt ?? crypto.getRandomValues(new Uint8Array(16));
-  const dk = await pbkdf2(password, s, iterations);
-  return `pbkdf2_sha256$${iterations}$${b64e(s)}$${b64e(dk)}`;
-}
-
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const parts = stored.split("$");
-  if (parts.length !== 4 || parts[0] !== "pbkdf2_sha256") return false;
-  const iterations = Number(parts[1]);
-  if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_ITERATIONS) return false;
-  let salt: Uint8Array, expected: Uint8Array;
-  try {
-    salt = b64d(parts[2] ?? "");
-    expected = b64d(parts[3] ?? "");
-  } catch {
-    return false;
-  }
-  return equal(await pbkdf2(password, salt, iterations), expected);
+  adminEmail: string,
+  adminPassword: string,
+): Promise<boolean> {
+  if (!adminEmail || !adminPassword) return false;
+  const [okEmail, okPassword] = await Promise.all([
+    safeEqual(email.trim().toLowerCase(), adminEmail),
+    safeEqual(password, adminPassword),
+  ]);
+  return okEmail && okPassword;
 }
 
 // ---- signerte verdier (sesjon og CSRF-cookie) ----
