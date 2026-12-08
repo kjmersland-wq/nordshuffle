@@ -33,7 +33,7 @@ function place(): Placed[] {
   });
   const groups: Placed[][] = [];
   for (const p of pts) {
-    const g = groups.find((gr) => gr.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 22));
+    const g = groups.find((gr) => gr.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 8));
     if (g) g.push(p);
     else groups.push([p]);
   }
@@ -43,7 +43,8 @@ function place(): Placed[] {
     const cy = g.reduce((s, p) => s + p.y, 0) / g.length;
     return g.map((p, j) => {
       const a = -Math.PI / 2 + (j * 2 * Math.PI) / g.length;
-      return { ...p, x: cx + 16 * Math.cos(a), y: cy + 16 * Math.sin(a) };
+      const r = g.length === 2 ? 12 : 16;
+      return { ...p, x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
     });
   });
 }
@@ -94,7 +95,7 @@ export function VenueMap({ lang }: { lang: Lang }) {
   ).filter(([, l]) => l.length);
 
   return (
-    <div className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
       <div className="relative border-2 border-foreground bg-ink">
         <svg
           viewBox={`0 0 ${MAP.width} ${MAP.height}`}
@@ -222,13 +223,24 @@ export function VenueMap({ lang }: { lang: Lang }) {
                 <dd>{typeLabel(selected)}</dd>
                 <dt className="uppercase tracking-widest text-muted-foreground">{m.email}</dt>
                 <dd className="break-all">
-                  <a
-                    className="text-accent underline-offset-4 hover:text-primary hover:underline"
-                    href={`mailto:${venueEmail(selected)}`}
-                  >
-                    {venueEmail(selected)}
-                  </a>
+                  {venueEmail(selected) ? (
+                    <a className="text-accent underline-offset-4 hover:text-primary hover:underline" href={`mailto:${venueEmail(selected)}`}>
+                      {venueEmail(selected)}
+                    </a>
+                  ) : (
+                    <span className="text-muted-foreground">{m.noEmail}</span>
+                  )}
                 </dd>
+                {selected.web && (
+                  <>
+                    <dt className="uppercase tracking-widest text-muted-foreground">{m.web}</dt>
+                    <dd className="break-all">
+                      <a className="text-accent underline-offset-4 hover:text-primary hover:underline" href={selected.web} target="_blank" rel="noopener noreferrer">
+                        {selected.web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                      </a>
+                    </dd>
+                  </>
+                )}
               </dl>
             </>
           ) : (

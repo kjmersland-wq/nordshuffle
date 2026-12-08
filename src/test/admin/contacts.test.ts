@@ -97,14 +97,14 @@ describe("verifiserte kontakter", () => {
       email: "blues@umk.pl",
     });
     expect(org(d1, "Rawa Blues Festival").website).toBe("https://rawablues.com/");
-    expect(d1.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(71);
+    expect(d1.one<{ n: number }>("SELECT COUNT(*) AS n FROM organizers")?.n).toBe(83);
     const ev = d1.all<{ text: string }>("SELECT text FROM events WHERE organizer_id = ?", suw.id);
     expect(ev.map((e) => e.text)).toContain("Kontaktinfo oppdatert fra verifisert liste.");
     // kjøres bare én gang
     await c.get("/admin");
     expect(
       d1.one<{ value: string }>("SELECT value FROM admin_meta WHERE key = 'schema'")?.value,
-    ).toBe("4");
+    ).toBe("5");
     expect(
       d1.all(
         "SELECT * FROM events WHERE organizer_id = ? AND text LIKE 'Kontaktinfo oppdatert fra verifisert%'",
@@ -161,12 +161,12 @@ describe("intern kontaktliste", () => {
   it("viser bare konsertarrangørene, og hele registeret på forespørsel", async () => {
     const { c } = await loggedIn();
     const t = (await c.get("/admin/kontakter")).text;
-    expect((t.match(/class="contact"/g) ?? []).length).toBe(20);
+    expect((t.match(/class="contact"/g) ?? []).length).toBe(34);
     for (const n of ["Satyrblues", "Latvian Blues Band", "Blues Estonia"])
       expect(t).not.toContain(n);
     expect(t).toContain("Vis hele registeret");
     const all = (await c.get("/admin/kontakter?alle=1")).text;
-    expect((all.match(/class="contact"/g) ?? []).length).toBe(71);
+    expect((all.match(/class="contact"/g) ?? []).length).toBe(83);
     expect(all).toContain("Latvian Blues Band");
     expect(all).toContain("Bare kontaktlisten");
   });

@@ -61,7 +61,7 @@ export const pl: Dict = {
   },
   genres: { blues: "Blues", bluesrock: "Blues rock", roots: "Roots", americana: "Americana", jazz: "Jazz" },
   countries: { PL: "Polska", EE: "Estonia", LV: "Łotwa", LT: "Litwa", DE: "Niemcy", AT: "Austria", CH: "Szwajcaria", CZ: "Czechy", SK: "Słowacja" },
-  map: { kicker: "Gdzie są sceny", title: "Kluby i festiwale na mapie", intro: "Kluby i festiwale w całym regionie, od wybrzeża Bałtyku po Alpy. Kliknij znacznik, żeby zobaczyć, kto to jest i jak się z nimi skontaktować.", city: "Miasto", country: "Kraj", type: "Rodzaj", email: "E-mail", hint: "Wybierz znacznik na mapie albo nazwę z listy.", list: "Wszystkie miejsca", close: "Zamknij", label: "Mapa klubów i festiwali w Polsce, krajach bałtyckich, Niemczech, Austrii, Szwajcarii, Czechach i na Słowacji" },
+  map: { kicker: "Gdzie są sceny", title: "Kluby i festiwale na mapie", intro: "Kluby i festiwale w całym regionie, od wybrzeża Bałtyku po Alpy. Kliknij znacznik, żeby zobaczyć, kto to jest i jak się z nimi skontaktować.", city: "Miasto", country: "Kraj", type: "Rodzaj", email: "E-mail", hint: "Wybierz znacznik na mapie albo nazwę z listy.", list: "Wszystkie miejsca", close: "Zamknij", label: "Mapa klubów i festiwali w Polsce, krajach bałtyckich, Niemczech, Austrii, Szwajcarii, Czechach i na Słowacji", web: "Strona", noEmail: "Brak adresu e-mail" },
   months: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"],
   band: {
     placeholderNote: "Treść zespołu tymczasowa – tłumaczenie wkrótce",

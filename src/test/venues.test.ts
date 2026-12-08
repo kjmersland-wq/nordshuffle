@@ -4,14 +4,17 @@ import { COVERED_COUNTRIES, venueEmail, venues } from "@/data/venues";
 
 describe("konsertstedene på kartet", () => {
   it("har ett merke per sted fra kontaktlisten, med riktig e-post", () => {
-    const list = readFileSync("seed/contact-list.csv", "utf8").trim().split(/\r?\n/).slice(1);
+    const list = ["seed/contact-list.csv", "seed/contact-list-2.csv"].flatMap((f) =>
+      readFileSync(f, "utf8").trim().split(/\r?\n/).slice(1),
+    );
     expect(venues).toHaveLength(list.length);
     for (const line of list) {
-      const [country, , name, , email] = line.split(";");
+      const [country, , name, , email, , website] = line.split(";");
       const v = venues.find((x) => x.name === name);
       expect(v, name).toBeDefined();
       expect(v!.country).toBe(country);
       expect(venueEmail(v!)).toBe(email);
+      expect(v!.web).toBe(website);
     }
   });
 

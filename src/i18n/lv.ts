@@ -61,7 +61,7 @@ export const lv: Dict = {
   },
   genres: { blues: "Blūzs", bluesrock: "Blūzroks", roots: "Roots", americana: "Americana", jazz: "Džezs" },
   countries: { PL: "Polija", EE: "Igaunija", LV: "Latvija", LT: "Lietuva", DE: "Vācija", AT: "Austrija", CH: "Šveice", CZ: "Čehija", SK: "Slovākija" },
-  map: { kicker: "Kur ir skatuves", title: "Klubi un festivāli kartē", intro: "Klubi un festivāli visā reģionā, no Baltijas jūras krasta līdz Alpiem. Noklikšķini uz atzīmes, lai redzētu, kas viņi ir un kā ar viņiem sazināties.", city: "Pilsēta", country: "Valsts", type: "Veids", email: "E-pasts", hint: "Izvēlies atzīmi kartē vai nosaukumu sarakstā.", list: "Visas vietas", close: "Aizvērt", label: "Klubu un festivālu karte Polijā, Baltijā, Vācijā, Austrijā, Šveicē, Čehijā un Slovākijā" },
+  map: { kicker: "Kur ir skatuves", title: "Klubi un festivāli kartē", intro: "Klubi un festivāli visā reģionā, no Baltijas jūras krasta līdz Alpiem. Noklikšķini uz atzīmes, lai redzētu, kas viņi ir un kā ar viņiem sazināties.", city: "Pilsēta", country: "Valsts", type: "Veids", email: "E-pasts", hint: "Izvēlies atzīmi kartē vai nosaukumu sarakstā.", list: "Visas vietas", close: "Aizvērt", label: "Klubu un festivālu karte Polijā, Baltijā, Vācijā, Austrijā, Šveicē, Čehijā un Slovākijā", web: "Mājaslapa", noEmail: "E-pasta adrese vēl nav atrasta" },
   months: ["janv", "febr", "marts", "apr", "maijs", "jūn", "jūl", "aug", "sept", "okt", "nov", "dec"],
   band: {
     placeholderNote: "Grupas saturs ir pagaidu – tulkojums drīzumā",

@@ -56,7 +56,8 @@ const keep = (col, v) => `COALESCE(NULLIF(${q(v)}, ''), ${col})`;
 // verified: dato for verifiserte lister, "" for lister som ikke er sjekket (da røres ikke
 // verified-feltet på eksisterende rader).
 // exact: alternativ e-post og nettside settes nøyaktig som i CSV-en (tomt felt tømmer).
-// list: listen ER den interne kontaktlisten; alle andre tas ut av den (in_list = '').
+// list: radene settes inn i den interne kontaktlisten (in_list = '1').
+// reset: listen ER hele kontaktlisten; alle andre tas ut av den først.
 function buildContacts({
   csv,
   sql,
@@ -65,13 +66,14 @@ function buildContacts({
   addedText,
   exact = false,
   list = false,
+  reset = false,
 }) {
   const contacts = readCsv(csv);
   const out = [
     `-- Generert av scripts/build-seed.mjs fra ${csv}. Ikke rediger for hånd.`,
     `-- ${contacts.length} kontakter (${verified ? "verifisert " + verified : "ikke verifisert"}).`,
   ];
-  if (list) out.push("UPDATE organizers SET in_list = '';");
+  if (reset) out.push("UPDATE organizers SET in_list = '';");
   for (const r of contacts) {
     const c = r.country.toUpperCase();
     const match = `country = ${q(c)} AND name = ${q(r.name)}`;
@@ -146,6 +148,18 @@ buildContacts({
   verified: VERIFIED,
   updatedText: "Kontaktinfo oppdatert fra renset kontaktliste.",
   addedText: "Lagt til fra renset kontaktliste.",
+  exact: true,
+  list: true,
+  reset: true,
+});
+
+// ---- Tillegg til kontaktlisten: jazz og blues i Baltikum, Slovakia og Østerrike (ikke verifisert) ----
+buildContacts({
+  csv: "seed/contact-list-2.csv",
+  sql: "seed/contact-list-2.sql",
+  verified: "",
+  updatedText: "Kontaktinfo oppdatert fra tillegg til kontaktlisten.",
+  addedText: "Lagt til i kontaktlisten (tillegg, ikke verifisert).",
   exact: true,
   list: true,
 });

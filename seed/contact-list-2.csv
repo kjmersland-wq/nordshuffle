@@ -1,0 +1,15 @@
+country;type;name;city;email;alt_email;website;facebook
+EE;club;Philly Joe's Jazz Club;Tallinn;info@phillyjoes.com;booking@phillyjoes.com;https://phillyjoes.com/;
+LV;club;M/Darbnīca (M/House of Jazz);Rīga;mmm@mdarbnica.lv;;https://www.mdarbnica.lv/;
+LT;club;Jazz Cellar 11;Vilnius;jazzcellar11@gmail.com;info@vilniusjazzclub.lt;https://www.vilniusjazzclub.lt/;https://facebook.com/jazzcellar11
+LT;club;Užupio Džiazo Klubas;Vilnius;hello@uzupisjazz.lt;;;
+LT;festival;Kaunas Jazz;Kaunas;festival@kaunasjazz.lt;;https://www.kaunasjazz.lt/;
+LT;festival;Vilnius Jazz;Vilnius;office@vilniusjazz.lt;;https://www.vilniusjazz.lt/;
+SK;club;Jazztikot;Bratislava;production@jazztikot.sk;;https://jazztikot.sk/;
+SK;club;Blue Note Jazz and Music Club;Nové Mesto nad Váhom;info@bluenote.sk;;https://bluenote.sk/;
+SK;club;JAZZ Club Košice;Košice;info@jazzclub.sk;;https://www.jazzclub-ke.sk/;
+AT;festival;Vienna Blues Spring;Wien;kulturverein@reigen.at;;https://viennabluesspring.org/;
+AT;club;Jazzland Wien;Wien;;;https://www.jazzland.at/;
+AT;club;Porgy & Bess Wien;Wien;porgy@porgy.at;office@porgy.at;https://www.porgy.at/;
+AT;festival;Bluesfestival Falkenstein;Falkenstein;orga@bluesfestival-falkenstein.at;;https://www.bluesfestivalfalkenstein.at/;
+AT;festival;Summer Blues Festival;St. Pölten;office@summerblues.at;;https://www.summerblues.at/;

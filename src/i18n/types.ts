@@ -30,7 +30,7 @@ export type Dict = {
   };
   genres: { blues: string; bluesrock: string; americana: string; roots: string; jazz: string };
   countries: Record<"PL" | "EE" | "LV" | "LT" | "DE" | "AT" | "CH" | "CZ" | "SK", string>;
-  map: { kicker: string; title: string; intro: string; city: string; country: string; type: string; email: string; hint: string; list: string; close: string; label: string };
+  map: { kicker: string; title: string; intro: string; city: string; country: string; type: string; email: string; hint: string; list: string; close: string; label: string; web: string; noEmail: string };
   months: string[];
   band: {
     placeholderNote: string; from: string; contact: string; contactNote: string; website: string;
