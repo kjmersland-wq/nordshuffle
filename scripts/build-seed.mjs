@@ -12,7 +12,10 @@ const LANG = { PL: "pl", EE: "et", LV: "lv", LT: "lt", DE: "de", AT: "de", CH: "
 const q = (v) => "'" + String(v).replace(/'/g, "''") + "'";
 
 function readCsv(file) {
-  const lines = readFileSync(join(ROOT, file), "utf8").replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+  const lines = readFileSync(join(ROOT, file), "utf8")
+    .replace(/^\uFEFF/, "")
+    .trim()
+    .split(/\r?\n/);
   const head = lines.shift().split(";");
   return lines.map((l) => Object.fromEntries(l.split(";").map((v, i) => [head[i], v.trim()])));
 }
