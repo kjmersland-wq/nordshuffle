@@ -6,6 +6,7 @@ import { ShuffleBeat } from "@/components/site/ShuffleBeat";
 import { Kinetic, Marquee, SectionNum } from "@/components/site/Marquee";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import { PlaceholderImage } from "@/components/site/PlaceholderImage";
+import { VenueMap } from "@/components/site/VenueMap";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const d = t(lang);
@@ -109,6 +110,15 @@ export function HomePage({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="map" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-12 md:px-8 md:pb-36">
+        <SectionNum n="04" label={d.map.kicker} />
+        <div className="mb-6 grid gap-6 md:mb-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
+          <h2 className="text-6xl uppercase leading-[0.85] tracking-tight md:text-8xl" data-reveal>{d.map.title}</h2>
+          <p className="self-end text-lg text-foreground/85" data-reveal>{d.map.intro}</p>
+        </div>
+        <VenueMap lang={lang} />
       </section>
 
       <Marquee reverse outline />

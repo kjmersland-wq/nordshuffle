@@ -29,6 +29,8 @@ export type Dict = {
     moreTitle: string; moreBody: string; moreCta: string; viewProfile: string; members: string;
   };
   genres: { blues: string; bluesrock: string; americana: string; roots: string; jazz: string };
+  countries: Record<"PL" | "EE" | "LV" | "LT" | "DE" | "AT" | "CH" | "CZ" | "SK", string>;
+  map: { kicker: string; title: string; intro: string; city: string; country: string; type: string; email: string; hint: string; list: string; close: string; label: string };
   months: string[];
   band: {
     placeholderNote: string; from: string; contact: string; contactNote: string; website: string;

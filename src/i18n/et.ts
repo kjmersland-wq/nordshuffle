@@ -60,6 +60,8 @@ export const et: Dict = {
     members: "liiget",
   },
   genres: { blues: "Blues", bluesrock: "Bluesrock", roots: "Roots", americana: "Americana", jazz: "Jazz" },
+  countries: { PL: "Poola", EE: "Eesti", LV: "Läti", LT: "Leedu", DE: "Saksamaa", AT: "Austria", CH: "Šveits", CZ: "Tšehhi", SK: "Slovakkia" },
+  map: { kicker: "Kus lavad on", title: "Klubid ja festivalid kaardil", intro: "Klubid ja festivalid üle kogu piirkonna, Läänemere rannikult Alpideni. Klõpsa märgil, et näha, kes nad on ja kuidas nendega ühendust võtta.", city: "Linn", country: "Riik", type: "Tüüp", email: "E-post", hint: "Vali märk kaardilt või nimi nimekirjast.", list: "Kõik kohad", close: "Sulge", label: "Klubide ja festivalide kaart Poolas, Baltimaades, Saksamaal, Austrias, Šveitsis, Tšehhis ja Slovakkias" },
   months: ["jaan", "veebr", "märts", "apr", "mai", "juuni", "juuli", "aug", "sept", "okt", "nov", "dets"],
   band: {
     placeholderNote: "Bändi sisu on ajutine – tõlge tulekul",

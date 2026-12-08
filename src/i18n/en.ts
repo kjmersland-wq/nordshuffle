@@ -60,6 +60,8 @@ export const en: Dict = {
     members: "members",
   },
   genres: { blues: "Blues", bluesrock: "Blues rock", roots: "Roots", americana: "Americana", jazz: "Jazz" },
+  countries: { PL: "Poland", EE: "Estonia", LV: "Latvia", LT: "Lithuania", DE: "Germany", AT: "Austria", CH: "Switzerland", CZ: "Czechia", SK: "Slovakia" },
+  map: { kicker: "Where the stages are", title: "Clubs and festivals on the map", intro: "Clubs and festivals across the region, from the Baltic coast down to the Alps. Click a marker to see who they are and how to get in touch.", city: "City", country: "Country", type: "Type", email: "Email", hint: "Pick a marker on the map or a name from the list.", list: "All venues", close: "Close", label: "Map of clubs and festivals in Poland, the Baltics, Germany, Austria, Switzerland, Czechia and Slovakia" },
   months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   band: {
     placeholderNote: "Band content placeholder – translation coming",

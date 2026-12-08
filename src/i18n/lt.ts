@@ -60,6 +60,8 @@ export const lt: Dict = {
     members: "nariai",
   },
   genres: { blues: "Bliuzas", bluesrock: "Bliuzrokas", roots: "Roots", americana: "Americana", jazz: "Džiazas" },
+  countries: { PL: "Lenkija", EE: "Estija", LV: "Latvija", LT: "Lietuva", DE: "Vokietija", AT: "Austrija", CH: "Šveicarija", CZ: "Čekija", SK: "Slovakija" },
+  map: { kicker: "Kur yra scenos", title: "Klubai ir festivaliai žemėlapyje", intro: "Klubai ir festivaliai visame regione, nuo Baltijos pakrantės iki Alpių. Spustelėk žymeklį ir pamatysi, kas jie ir kaip su jais susisiekti.", city: "Miestas", country: "Šalis", type: "Tipas", email: "El. paštas", hint: "Pasirink žymeklį žemėlapyje arba pavadinimą sąraše.", list: "Visos vietos", close: "Uždaryti", label: "Klubų ir festivalių žemėlapis Lenkijoje, Baltijos šalyse, Vokietijoje, Austrijoje, Šveicarijoje, Čekijoje ir Slovakijoje" },
   months: ["saus", "vas", "kov", "bal", "geg", "birž", "liep", "rugp", "rugs", "spal", "lapkr", "gruod"],
   band: {
     placeholderNote: "Grupės turinys laikinas – vertimas netrukus",

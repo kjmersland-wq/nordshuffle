@@ -67,6 +67,8 @@ export const no: Dict = {
     members: "medlemmer",
   },
   genres: { blues: "Blues", bluesrock: "Bluesrock", roots: "Roots", americana: "Americana", jazz: "Jazz" },
+  countries: { PL: "Polen", EE: "Estland", LV: "Latvia", LT: "Litauen", DE: "Tyskland", AT: "Østerrike", CH: "Sveits", CZ: "Tsjekkia", SK: "Slovakia" },
+  map: { kicker: "Hvor scenene er", title: "Klubber og festivaler på kartet", intro: "Klubber og festivaler i hele regionen, fra Østersjøkysten ned til Alpene. Klikk på et merke for å se hvem de er og hvordan du når dem.", city: "By", country: "Land", type: "Type", email: "E-post", hint: "Velg et merke på kartet eller et navn i lista.", list: "Alle stedene", close: "Lukk", label: "Kart over klubber og festivaler i Polen, Baltikum, Tyskland, Østerrike, Sveits, Tsjekkia og Slovakia" },
   months: ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"],
   band: {
     placeholderNote: "Plassholder for bandinnhold – oversettelse kommer",
